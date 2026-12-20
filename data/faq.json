@@ -12,7 +12,7 @@
   "id": "formal-vs-de-facto",
   "question": "What is the difference between a de jure and a de facto quantum standard?",
   "answer": [
-   "A de jure, or formal, standard comes from a recognized standards body such as ISO, IEC, ITU, ETSI, IEEE or NIST. A de facto standard is one the field treats as a common reference although no standards body requires it.",
+   "A de jure, or formal, standard is developed or adopted by a recognized standards body, such as ISO, IEC, ITU, ETSI, IEEE, IETF or NIST. Most are voluntary, not legally binding. A de facto standard is one the field treats as a common reference although no standards body requires it.",
    "For example, [[fips-203]] is a formal standard and [[df-openqasm]] is a de facto one. One can become the other: the hybrid key exchange in [[rfc-10024]] was already widely deployed before the IETF published it."
   ],
   "relies_on": {

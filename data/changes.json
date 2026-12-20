@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-20",
+  "kind": "correction",
+  "text": "Added short definitions of formal and de facto standards to the home page, and explained how \"de jure\" is used."
+ },
+ {
+  "date": "2026-12-20",
   "kind": "new",
   "text": "Added a page of common questions and a page for each category."
  },

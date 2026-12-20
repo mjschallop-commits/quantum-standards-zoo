@@ -33,3 +33,4 @@ button,input,select{font:inherit;color:inherit}
 .plinks{display:flex;flex-wrap:wrap;gap:0 10px}.plinks a{padding:4px 0}.plinks a+a::before{content:"•";display:inline-block;margin-right:10px;color:var(--dim)}
 @media(max-width:560px){.person{flex-direction:column;gap:12px}}
 .clist{list-style:none;padding:0!important}.clist li{padding:14px 0;border-top:1px solid var(--zone);margin:0!important}.clist .st{margin:0 6px}.grp a{color:inherit}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin:0 0 26px}.defs p{margin:0;max-width:60ch;font-size:16px;line-height:1.5}@media(max-width:700px){.defs{grid-template-columns:1fr}}
