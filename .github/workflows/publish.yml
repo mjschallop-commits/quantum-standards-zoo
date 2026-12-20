@@ -2,25 +2,45 @@ name: Publish
 on:
   push: {branches: [main]}
   workflow_dispatch:
-permissions: {id-token: write, contents: read}
+permissions: {id-token: write, contents: read, pages: write}
 concurrency: publish
+# Publishes to AWS once deploy/aws.env exists. Until then, publishes to GitHub Pages if Pages is turned on.
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs: {host: "${{ steps.cfg.outputs.HOST }}"}
     steps:
       - uses: actions/checkout@v7
       - id: cfg
-        name: Read AWS settings
+        name: Choose where to publish
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          if [ -f deploy/aws.env ]; then grep -E '^(AWS_ROLE_ARN|BUCKET|DISTRIBUTION_ID|SITE_URL)=' deploy/aws.env >> "$GITHUB_OUTPUT"
-          else echo "::notice::AWS is not set up yet. The site was checked but not published."; fi
+          if [ -f deploy/aws.env ]; then
+            echo HOST=aws >> "$GITHUB_OUTPUT"
+            grep -E '^(AWS_ROLE_ARN|BUCKET|DISTRIBUTION_ID|SITE_URL)=' deploy/aws.env >> "$GITHUB_OUTPUT"
+          elif gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
+            echo HOST=pages >> "$GITHUB_OUTPUT"
+            echo SITE_URL=https://quantumstandardszoo.org >> "$GITHUB_OUTPUT"
+            echo FORM=--no-form >> "$GITHUB_OUTPUT"
+          else echo "::notice::Neither AWS nor GitHub Pages is turned on. The site was checked but not published."; fi
       - name: Check and build
-        run: python3 build.py "${{ steps.cfg.outputs.SITE_URL }}"
+        run: python3 build.py ${{ steps.cfg.outputs.SITE_URL }} ${{ steps.cfg.outputs.FORM }}
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.cfg.outputs.HOST == 'pages'
+        with: {path: dist}
       - uses: aws-actions/configure-aws-credentials@v6
-        if: steps.cfg.outputs.AWS_ROLE_ARN != ''
+        if: steps.cfg.outputs.HOST == 'aws'
         with: {role-to-assume: "${{ steps.cfg.outputs.AWS_ROLE_ARN }}", aws-region: us-east-1}
-      - name: Publish
-        if: steps.cfg.outputs.AWS_ROLE_ARN != ''
+      - name: Publish to AWS
+        if: steps.cfg.outputs.HOST == 'aws'
         run: |
           aws s3 sync dist "s3://${{ steps.cfg.outputs.BUCKET }}" --delete --cache-control "public,max-age=300"
           aws cloudfront create-invalidation --distribution-id "${{ steps.cfg.outputs.DISTRIBUTION_ID }}" --paths '/*'
+  pages:
+    needs: publish
+    if: needs.publish.outputs.host == 'pages'
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v5

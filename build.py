@@ -1,11 +1,16 @@
 """Build the public site into dist/. Python 3.9+, no packages needed.
-   python3 build.py [https://your-domain]"""
+   python3 build.py [https://your-domain] [--no-form]
+   --no-form: for hosts that cannot receive the contact form; shows a notice in its place."""
 import json,shutil,subprocess,sys,pathlib,csv
 from html import escape as E
-R=pathlib.Path(__file__).resolve().parent;D=R/'dist';base=(sys.argv[1] if len(sys.argv)>1 else '').rstrip('/')
+R=pathlib.Path(__file__).resolve().parent;D=R/'dist';args=[x for x in sys.argv[1:] if x!='--no-form'];base=(args[0] if args else '').rstrip('/')
 subprocess.run([sys.executable,R/'tools/validate.py'],check=True)
 shutil.rmtree(D,ignore_errors=True);(D/'s').mkdir(parents=True)
 shutil.copytree(R/'data',D/'data',ignore=shutil.ignore_patterns('proposals.json','watchlist.json'));shutil.copy(R/'src/index.html',D);shutil.copy(R/'src/style.css',D)
+if '--no-form' in sys.argv:
+    h=(D/'index.html').read_text();n=h.replace('<form id="fb"','<p><strong>The submission form is not open yet.</strong> It will be available here soon.</p><form style="display:none" id="fb"',1)
+    if n==h:sys.exit('contact form not found in index.html')
+    (D/'index.html').write_text(n)
 a=json.loads((R/'data/standards.json').read_text());c=json.loads((R/'data/categories.json').read_text())
 N={x[0]:x[1] for t in c.values() for g in t for x in g[1]}
 for e in a:

@@ -2,7 +2,7 @@
 
 `data/standards.json` in this repository is the single source of truth. It holds one entry per line.
 
-Work from a clone of the `main` branch. After an edit, run `python3 tools/validate.py`, commit with a short message that says what changed, and push to `main`. Every push rebuilds the public site once AWS is set up, so never push something that fails validation. Never force-push or rewrite history.
+Work from a clone of the `main` branch. After an edit, run `python3 tools/validate.py`, commit with a short message that says what changed, and push to `main`. Every push rebuilds the public site, so never push something that fails validation. Never force-push or rewrite history.
 
 The private Claude artifact "Quantum Standards Zoo" is a preview copy. After a push, copy any changed `data/*.json` file and this file to it. Its `submissions` database also holds forms sent from the preview.
 
@@ -43,4 +43,4 @@ Open each `daily` page in `data/watchlist.json`. Compare it with the entries it 
 Formal status: Published, In development, Withdrawn, Status unconfirmed. De facto status: Established, Widely used, Emerging. Categories are in `data/categories.json`.
 
 ## Publish
-Pushing to `main` publishes the site through `.github/workflows/publish.yml`, once `deploy/aws.env` exists. To preview locally: `python3 build.py && python3 -m http.server -d dist 8000`. Proposals and the watchlist are left out of the public site.
+Pushing to `main` runs `.github/workflows/publish.yml`. It publishes to AWS once `deploy/aws.env` exists. Until then it publishes to GitHub Pages at https://quantumstandardszoo.org, if Pages is turned on in the repository settings. GitHub Pages cannot receive the contact form, so that version shows a notice in its place. To preview locally: `python3 build.py && python3 -m http.server -d dist 8000`. Proposals and the watchlist are left out of the public site.
