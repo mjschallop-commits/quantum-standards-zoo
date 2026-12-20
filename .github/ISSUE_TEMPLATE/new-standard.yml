@@ -1,0 +1,17 @@
+name: New standard
+description: Suggest a quantum standard that should be listed
+title: "New standard: "
+body:
+  - type: markdown
+    attributes: {value: "Issues are public. Please leave out personal or confidential information."}
+  - type: input
+    id: standard
+    attributes: {label: Name or number of the standard}
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes: {label: Details, description: "What does it cover, who maintains it, and why should it be listed? For a de facto standard, say who uses it."}
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes: {label: Link to a source, description: "An official page if there is one"}

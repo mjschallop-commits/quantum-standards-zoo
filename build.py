@@ -1,32 +1,87 @@
 """Build the public site into dist/. Python 3.9+, no packages needed.
-   python3 build.py [https://your-domain] [--no-form]
-   --no-form: for hosts that cannot receive the contact form; shows a notice in its place."""
+   python3 build.py [https://your-domain] [--api-form]
+   --api-form: for AWS, where the contact form is sent to the site's own /api/feedback.
+   Without it, the form opens a filled-in GitHub issue for the visitor to submit."""
 import json,shutil,subprocess,sys,pathlib,csv
 from html import escape as E
-R=pathlib.Path(__file__).resolve().parent;D=R/'dist';args=[x for x in sys.argv[1:] if x!='--no-form'];base=(args[0] if args else '').rstrip('/')
+R=pathlib.Path(__file__).resolve().parent;D=R/'dist'
+API='--api-form' in sys.argv;args=[x for x in sys.argv[1:] if not x.startswith('--')]
+base=(args[0] if args else 'https://quantumstandardszoo.org').rstrip('/');REPO='https://github.com/mjschallop-commits/quantum-standards-zoo'
 subprocess.run([sys.executable,R/'tools/validate.py'],check=True)
 shutil.rmtree(D,ignore_errors=True);(D/'s').mkdir(parents=True)
-shutil.copytree(R/'data',D/'data',ignore=shutil.ignore_patterns('proposals.json','watchlist.json'));shutil.copy(R/'src/index.html',D);shutil.copy(R/'src/style.css',D)
-if '--no-form' in sys.argv:
-    h=(D/'index.html').read_text();n=h.replace('<form id="fb"','<p><strong>The submission form is not open yet.</strong> It will be available here soon.</p><form style="display:none" id="fb"',1)
-    if n==h:sys.exit('contact form not found in index.html')
-    (D/'index.html').write_text(n)
-a=json.loads((R/'data/standards.json').read_text());c=json.loads((R/'data/categories.json').read_text())
-N={x[0]:x[1] for t in c.values() for g in t for x in g[1]}
+shutil.copytree(R/'data',D/'data',ignore=shutil.ignore_patterns('proposals.json','watchlist.json'))
+shutil.copy(R/'schema/standards.schema.json',D/'data');shutil.copytree(R/'src/fonts',D/'fonts')
+for f in('style.css','favicon.svg','favicon.ico','og.png'):shutil.copy(R/'src'/f,D)
+load=lambda f:json.loads((R/'data'/f).read_text())
+a,c,log=load('standards.json'),load('categories.json'),load('changes.json')
+cats=[(x[0],x[1],x[2],t) for t in c for g in c[t] for x in g[1]];N={x[0]:x[1] for x in cats}
+M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+def date(s):
+    if not s:return ''
+    p=s.split('-');return (f'{int(p[2])} ' if len(p)>2 else '')+(M[int(p[1])-1]+' ' if len(p)>1 else '')+p[0]
+last=max([e['checked'] for e in a]+[x['date'] for x in log])
+CLS={'Published':'p','Established':'p','Approved':'a','In development':'d','Widely used':'d','Withdrawn':'w'}
+pill=lambda e:f'<span class="st {CLS.get(e["status"],"u")}">{E(e["status"])}</span>'
+cite=f'Schallop, M. J. (2026). <em>Quantum Standards Zoo</em>. Edition of {date(last)}. {base}/'
+ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+def head(title,desc,path,up='',extra=''):
+    u=f'{base}/{path}'
+    return f'''<link rel="canonical" href="{u}"><link rel="icon" href="{up}favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}favicon.ico" sizes="32x32">
+<meta property="og:type" content="website"><meta property="og:site_name" content="QuantumStandardsZoo"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{base}/og.png"><meta property="og:image:alt" content="QuantumStandardsZoo: formal and de facto quantum standards"><meta name="twitter:card" content="summary_large_image">
+{extra}'''
+def header(h):
+    nav=[('browse','Browse'),('c-de-facto','De facto'),('changes','Changes'),('method','Method')]
+    return f'<a class="skip" href="#main">Skip to content</a>\n<header class="band"><div class="in"><a class="name" href="{h}#browse">QuantumStandardsZoo</a>\n<nav aria-label="Main">'+''.join(f'<a href="{h}#{i}">{n}</a>' for i,n in nav)+f'<a href="{h[:-10] if h else ""}about.html">About</a><a href="{h}#contact">Contact</a></nav></div></header>'
+def footer(h):
+    up=h[:-10] if h else ''
+    return f'''<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail. Not legal or compliance advice. Last updated {date(last)}.
+<p class="foot2"><a href="{h}#changes">Changes</a><a href="{h}#cite">How to cite</a><a href="{up}about.html">About and legal</a><a href="{up}about.html#privacy">Privacy</a><a href="{up}data/standards.csv" download>Download CSV</a><a href="{up}data/standards.json">JSON</a><a href="{REPO}">GitHub</a></p>
+<p class="foot"><a href="{h}#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop</span></p></div></footer>'''
+def page(title,desc,path,body,extra=''):
+    up='../' if '/' in path else '';h=up+'index.html'
+    return f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>{E(title)} | Quantum Standards Zoo</title><meta name="description" content="{E(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{up}style.css">
+{head(title,desc,path,up,extra)}</head><body>
+{header(h)}
+<main class="band" id="main" tabindex="-1"><div class="in"><article class="entry">{body}</article></div></main>
+{footer(h)}</body></html>'''
+# Entry pages
 for e in a:
-    f=e['track']=='de-facto';ttl=e['designation']+('' if e['title']==e['designation'] else ': '+e['title'])
-    cls='p' if e['status'] in('Published','Established') else 'd' if e['status'] in('In development','Widely used') else 'w' if e['status']=='Withdrawn' else 'u'
-    src=([] if f else[[f"{e['org']} {e['committee']}",e['body_url']]])+e['sources']
-    dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Date',e['date']),('Category',N[e['category']]),('Checked',e['checked'])]
-    (D/'s'/(e['id']+'.html')).write_text(f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{E(e['designation'])} | Quantum Standards Zoo</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{E(e['description'])}">{f'<link rel="canonical" href="{base}/s/{e["id"]}.html">' if base else ''}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Space+Grotesk:wght@600&amp;display=swap"><link rel="stylesheet" href="../style.css"></head><body>
-<header class="band"><div class="in"><a class="name" href="../index.html">Quantum Standards Zoo</a><nav><a href="../index.html#browse">Browse</a><a href="../index.html#method">Method</a><a href="../index.html#contact">Contact</a></nav></div></header>
-<main class="band"><div class="in"><article class="entry"><a href="../index.html#c-{e['category']}">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if e['title']==e['designation'] else f'<p class="sub">{E(e["title"])}</p>'}<span class="st {cls}">{E(e['status'])}</span><h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">Open the main reference</a><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl><h2>Sources</h2><ul>{''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in src)}</ul></article></div></main>
-<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail.<p class="foot"><a href="../index.html#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop</span></p></div></footer></body></html>''')
+    f=e['track']=='de-facto';same=e['title']==e['designation']
+    src=([] if f else [[f"{e['org']} {e['committee']}".strip(),e['body_url']]])+e['sources']
+    dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']]),('Checked',date(e['checked']))]
+    go='Open the main reference' if f else 'Open the official page' if e['status']=='Published' else 'Open the official record' if e['status']=='Withdrawn' else 'Open the project or committee page'
+    body=f'''<a href="../index.html#c-{e['category']}">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl><h2>Sources</h2><ul>{''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in src)}</ul><p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
+    t={'@context':'https://schema.org','@type':'DefinedTerm','name':e['designation'],'alternateName':e['title'],'description':e['description'],'url':f"{base}/s/{e['id']}.html",'termCode':e['id'],'sameAs':e['url'],'inDefinedTermSet':{'@type':'DefinedTermSet','name':'Quantum Standards Zoo','url':base+'/'}}
+    if same:del t['alternateName']
+    (D/'s'/(e['id']+'.html')).write_text(page(e['designation'],e['description'],f"s/{e['id']}.html",body,ld(t)))
+# About page
+priv=('''<p>The site runs on Amazon Web Services. A contact form submission, with your name and email if you give them, goes to the editor and is deleted from the site's database after 180 days. A copy stays in the editor's email. Your details are used only to ask about your submission and are never published.</p>''' if API else
+ f'''<p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains.</p><p>The contact form runs in your browser and opens a draft on GitHub. If you submit it there, your text and GitHub username are public and stay public until the issue is deleted. Submissions are read with the help of an AI assistant and checked against official sources. The catalog's files do not record who sent one.</p>''')
+(D/'about.html').write_text(page('About and legal','Who runs the Quantum Standards Zoo, its legal notices and its privacy practices.','about.html',(R/'src/about.html').read_text().replace('<!--PRIVACY-->',priv)))
+# Home page: the list is in the HTML, so it works without JavaScript
+J=[e for e in a if e['track']=='de-jure'];n=lambda s:sum(e['status']==s for e in J)
+key=[('p','Published',n('Published')),('a','Approved, not yet published',n('Approved')),('d','In development',n('In development')),('w','Withdrawn',n('Withdrawn')),('u','Status unconfirmed',n('Status unconfirmed')),('f','De facto',len(a)-len(J))]
+rows=''
+for i,nm,d,t in cats:
+    x=[e for e in a if e['category']==i]
+    if x:rows+=f'<h2 class="grp">{E(nm)}{" (de facto)" if t=="de-facto" else ""}</h2><p class="gd">{E(d)}</p>'+''.join(f'<div class="row"><a href="s/{e["id"]}.html">{E(e["designation"])}</a><div>{"" if e["title"]==e["designation"] else "<p>"+E(e["title"])+"</p>"}<p>{E(e["description"])}</p></div><div>{pill(e)}<br>{date(e["date"]) or "No date"}</div></div>' for e in x)
+desc='An independent catalog of formal and de facto quantum standards, with descriptions, status and links to official sources.'
+data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':'QuantumStandardsZoo','description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'dateModified':last,'isAccessibleForFree':True,'keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
+h=(R/'src/index.html').read_text()
+logs='';prev=''
+for x in log:
+    logs+=('' if x['date']==prev else f'<h2>{date(x["date"])}</h2>')+f'<p>{E(x["text"])}</p>';prev=x['date']
+for k,v in{'HEAD':head('Quantum Standards Zoo',desc,'',extra=ld(data)),'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
+ 'SUM':f'{len(J)} formal standards and projects, and {len(a)-len(J)} de facto standards. Last updated {date(last)}.',
+ 'KEYS':''.join(f'<span class="cells"><b class="{k}" aria-hidden="true"></b>{l} ({m})</span>' for k,l,m in key if m)}.items():
+    if f'<!--{k}-->' not in h:sys.exit('index.html is missing '+k)
+    h=h.replace(f'<!--{k}-->',v)
+if API:h=h.replace('<html lang="en">','<html lang="en" data-form="api">',1)
+(D/'index.html').write_text(h)
 with open(D/'data/standards.csv','w',newline='') as fh:
-    w=csv.writer(fh);k=['designation','title','track','org','committee','type','status','date','category','description','url','checked','id'];w.writerow(k);w.writerows([e.get(x,'') for x in k] for e in a)
-if base:
-    (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{p}</loc></url>' for p in['']+[f"s/{e['id']}.html" for e in a])+'</urlset>')
-    (D/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
-(D/'404.html').write_text('<!DOCTYPE html><meta charset="utf-8"><title>Page not found</title><link rel="stylesheet" href="/style.css"><main class="band"><h1>Page not found</h1><p><a href="/">Browse the Quantum Standards Zoo</a></p></main>')
+    w=csv.writer(fh);k=['designation','title','track','org','committee','type','status','date','category','description','basis','note','url','checked','id'];w.writerow(k);w.writerows([e.get(x,'') for x in k] for e in a)
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{p}</loc><lastmod>{m}</lastmod></url>' for p,m in[('',last),('about.html',last)]+[(f"s/{e['id']}.html",e['checked']) for e in a])+'</urlset>')
+(D/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n')
+(D/'404.html').write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Page not found | Quantum Standards Zoo</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><main class="band"><h1>Page not found</h1><p><a href="/">Browse the Quantum Standards Zoo</a></p></main></html>')
 print('Built',len(a),'entries into',D)

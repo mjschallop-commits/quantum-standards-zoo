@@ -17,11 +17,11 @@ jobs:
         run: |
           if [ -f deploy/aws.env ]; then
             echo HOST=aws >> "$GITHUB_OUTPUT"
+            echo FORM=--api-form >> "$GITHUB_OUTPUT"
             grep -E '^(AWS_ROLE_ARN|BUCKET|DISTRIBUTION_ID|SITE_URL)=' deploy/aws.env >> "$GITHUB_OUTPUT"
           elif gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
             echo HOST=pages >> "$GITHUB_OUTPUT"
             echo SITE_URL=https://quantumstandardszoo.org >> "$GITHUB_OUTPUT"
-            echo FORM=--no-form >> "$GITHUB_OUTPUT"
           else echo "::notice::Neither AWS nor GitHub Pages is turned on. The site was checked but not published."; fi
       - name: Check and build
         run: python3 build.py ${{ steps.cfg.outputs.SITE_URL }} ${{ steps.cfg.outputs.FORM }}

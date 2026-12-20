@@ -1,3 +1,6 @@
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0f1c,#eef1fb);--dim:light-dark(#4b5369,#a9b2cc);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#cdd5ee,#2b3452);--key:light-dark(#1240e0,#8ea6ff);--strip:#1240e0;--hot:light-dark(#b3261e,#ff9d94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
@@ -13,7 +16,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 20px}nav a{padding:10px 0;text-decoratio
 footer.band{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 button,input,select{font:inherit;color:inherit}
 .st{display:inline-block;font-size:13px;line-height:1.3;padding:3px 8px;border-radius:3px;border:1px solid var(--key);white-space:nowrap}
-.st.p{background:var(--strip);border-color:var(--strip);color:#fff}.st.d{color:var(--key)}.st.w{border-color:var(--hot);color:var(--hot)}.st.u{border-style:dashed;border-color:var(--dim);color:var(--dim)}
+.st.p{background:var(--strip);border-color:var(--strip);color:#fff}.st.d{color:var(--key)}.st.a{border-style:double;border-width:3px;color:var(--key)}.st.w{border-color:var(--hot);color:var(--hot)}.st.u{border-style:dashed;border-color:var(--dim);color:var(--dim)}
 .entry{max-width:760px}.entry h1{font-size:clamp(28px,4vw,42px);margin:14px 0 6px;overflow-wrap:anywhere}.entry .sub{font-size:19px;line-height:1.4;margin:0 0 18px}
 .entry h2{font-size:20px;margin:28px 0 6px}.entry p{margin:0 0 10px;max-width:68ch}
 .entry dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 18px;margin:24px 0;padding:18px;background:var(--zone)}.entry dt{color:var(--dim)}.entry dd{margin:0}
@@ -21,3 +24,7 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:560px){.entry dl{grid-template-columns:1fr;gap:2px}.entry dd{margin-bottom:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .foot{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;margin:12px 0 0}.foot a{padding:6px 0}.foot span{padding:6px 0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#1240e0;padding:12px 18px;z-index:9}.skip:focus{left:8px;top:8px}
+.foot2{display:flex;flex-wrap:wrap;gap:0 20px;margin:8px 0 0}.foot2 a{padding:8px 0}
+.cite{background:var(--zone);padding:14px 16px;overflow-wrap:anywhere}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.pen{position:relative}

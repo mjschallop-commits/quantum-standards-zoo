@@ -7,12 +7,15 @@
 {"cadence":"weekly","name":"ISO list for JSC 3A quantum computing","url":"https://www.iso.org/committee/12010875.html","look_for":"New projects and stage code changes"},
 {"cadence":"weekly","name":"CEN-CENELEC quantum technologies","url":"https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/quantum-technologies/","look_for":"Publications, numbers for unnumbered work items"},
 {"cadence":"weekly","name":"IEEE SA Standards Board approvals","url":"https://standards.ieee.org/about/sasb/sba/","look_for":"Any action naming quantum: new, approved, withdrawn"},
-{"cadence":"weekly","name":"IEEE quantum standards activities","url":"https://saforms.ieee.org/initiatives/quantum-standards-activities","look_for":"Status of P1913, P3172 and P7131, all unconfirmed"},
+{"cadence":"weekly","name":"IEEE quantum standards activities","url":"https://saforms.ieee.org/initiatives/quantum-standards-activities","look_for":"New quantum projects. P1913, P3172, P7131 and P3155 are withdrawn; P7130 was extended to 31 December 2026"},
 {"cadence":"weekly","name":"IRTF Quantum Internet Research Group","url":"https://datatracker.ietf.org/rg/qirg/documents/","look_for":"New drafts and RFCs"},
 {"cadence":"weekly","name":"IETF PQUIP working group","url":"https://datatracker.ietf.org/wg/pquip/documents/","look_for":"New RFCs on post-quantum protocols"},
 {"cadence":"weekly","name":"OpenQASM repository","url":"https://github.com/openqasm/openqasm","look_for":"New versions, governance changes"},
 {"cadence":"weekly","name":"QIR specification","url":"https://github.com/qir-alliance/qir-spec","look_for":"New versions, steering changes"},
 {"cadence":"weekly","name":"Coverage gap: IEC standards on superconducting photon detectors","url":"https://webstore.iec.ch/","look_for":"IEC TC 90 documents on superconducting strip photon detectors"},
 {"cadence":"weekly","name":"Coverage gap: ISO/IEC post-quantum algorithms","url":"https://www.iso.org/committee/45306.html","look_for":"SC 27 work adding post-quantum algorithms such as FrodoKEM and Classic McEliece"},
-{"cadence":"weekly","name":"Coverage gap: national standards","url":"https://www.itu.int/en/ITU-T/jca/qkdn/Pages/default.aspx","look_for":"Official pages for national quantum standards in China, Korea and Japan"}
+{"cadence":"weekly","name":"Coverage gap: national standards","url":"https://www.itu.int/en/ITU-T/jca/qkdn/Pages/default.aspx","look_for":"Official pages for national quantum standards in China, Korea and Japan"},
+{"cadence": "weekly", "name": "Coverage gap: 3GPP and GSMA", "url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum/", "look_for": "Post-quantum specifications and guidelines for mobile networks"},
+{"cadence": "weekly", "name": "Coverage gap: NSA CNSA 2.0", "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/", "look_for": "Commercial National Security Algorithm Suite 2.0: current version and date"},
+{"cadence": "weekly", "name": "NIST post-quantum publications", "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications", "look_for": "SP 800-230 and SP 800-133 Rev. 3 drafts, and status reports not yet listed"}
 ]

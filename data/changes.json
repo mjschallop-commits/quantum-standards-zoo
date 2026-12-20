@@ -1,6 +1,26 @@
 [
  {
   "date": "2026-12-19",
+  "kind": "new",
+  "text": "Added RFC 10073 (composite ML-DSA certificates), RFC 10042 (hybrid ML-KEM for SSH), OASIS PKCS #11 v3.2 and NIST CSWP 39upd1 (crypto agility)."
+ },
+ {
+  "date": "2026-12-19",
+  "kind": "status",
+  "text": "IEEE P1913, P3172 and P7131 moved from Status unconfirmed to Withdrawn, based on IEEE SA Standards Board records. The withdrawal of P3155 now rests on the same records instead of a secondary source."
+ },
+ {
+  "date": "2026-12-19",
+  "kind": "status",
+  "text": "draft-ietf-tls-mlkem moved to Approved: it is in the RFC Editor queue."
+ },
+ {
+  "date": "2026-12-19",
+  "kind": "correction",
+  "text": "The numbers FIPS 206 (FN-DSA) and FIPS 207 (HQC) are now marked provisional, and third-party sources for them and for eight RFCs were replaced with official ones. Fifteen ETSI documents gained dates."
+ },
+ {
+  "date": "2026-12-19",
   "kind": "launch",
   "text": "First edition: 270 formal standards and projects, 22 de facto standards."
  }

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://quantumstandardszoo.org/data/standards.schema.json",
+  "title": "Quantum Standards Zoo entries",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "track",
+      "designation",
+      "title",
+      "org",
+      "type",
+      "status",
+      "category",
+      "description",
+      "url",
+      "sources",
+      "checked"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Stable id, also the page address"
+      },
+      "track": {
+        "enum": [
+          "de-jure",
+          "de-facto"
+        ]
+      },
+      "designation": {
+        "type": "string",
+        "description": "Number or short name"
+      },
+      "title": {
+        "type": "string"
+      },
+      "org": {
+        "type": "string",
+        "description": "Standards body, or steward of a de facto standard"
+      },
+      "committee": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      },
+      "status": {
+        "enum": [
+          "Published",
+          "Approved",
+          "In development",
+          "Withdrawn",
+          "Status unconfirmed",
+          "Established",
+          "Widely used",
+          "Emerging"
+        ]
+      },
+      "date": {
+        "type": "string",
+        "pattern": "^(\\d{4}(-\\d\\d){0,2})?$",
+        "description": "Empty if not published or not confirmed"
+      },
+      "category": {
+        "type": "string",
+        "description": "An id from categories.json"
+      },
+      "description": {
+        "type": "string"
+      },
+      "basis": {
+        "type": "string",
+        "description": "De facto entries only: why it is listed"
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https://\\S+$"
+      },
+      "body_url": {
+        "type": "string"
+      },
+      "sources": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string",
+              "pattern": "^https://\\S+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "checked": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  }
+}

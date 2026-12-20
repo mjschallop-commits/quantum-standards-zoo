@@ -1,21 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Quantum Standards Zoo</title>
-<meta name="claude:search" content="A searchable catalog of quantum technology standards, formal and de facto. Browse a map with one square per standard, filter by topic, body and status, and open any entry for a short description and links to official sources. A contact form takes corrections and suggestions. Similar in spirit to the Error Correction Zoo and the Quantum Algorithm Zoo. Blue and white technical look.">
 <meta name="description" content="A catalog of formal and de facto quantum standards, with descriptions, status and links to official sources.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
+<!--HEAD-->
 </head><body>
-<header class="band"><div class="in"><a class="name" href="#browse">Quantum Standards Zoo</a>
-<nav aria-label="Main"><a href="#browse">Browse</a><a href="#c-de-facto">De facto</a><a href="#changes">Changes</a><a href="#method">Method</a><a href="#contact">Contact</a></nav></div></header>
-<main>
+<!--HEADER-->
+<main id="main" tabindex="-1">
 <section id="v-browse">
 <style>
-.lead{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:22px}.lead h1{font-size:clamp(30px,4.4vw,48px);max-width:17em}.lead p{margin:0;max-width:44ch;color:var(--dim)}
+.lead{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between;margin-bottom:22px}.lead h1{font-size:clamp(30px,4.4vw,48px);max-width:17em}.lead p{margin:0;max-width:44ch;color:var(--dim)}.lead .what{margin-top:12px;max-width:62ch;color:var(--ink);font-size:18px}
 #map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .pen{background:var(--bg);padding:12px 14px 14px;text-align:left;border:0;cursor:pointer;display:flex;flex-direction:column;gap:9px}.pen:hover{background:var(--zone)}.pen[aria-pressed=true]{background:var(--zone);box-shadow:inset 0 0 0 2px var(--key)}
 .pen span{display:flex;justify-content:space-between;gap:10px;line-height:1.3;font-weight:600;font-size:15px}.pen i{font-style:normal;color:var(--dim);font-weight:400}
-.pen .cells{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-start}.cells b{width:11px;height:11px;border:1.5px solid var(--key)}.cells .p{background:var(--key)}.cells .w{border-color:var(--hot);background:linear-gradient(45deg,transparent 42%,var(--hot) 42% 58%,transparent 58%)}.cells .u{border-style:dashed;border-color:var(--dim)}.cells .f{background:var(--ink);border-color:var(--ink);border-radius:50%}
+.pen .cells{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-start}.cells b{width:11px;height:11px;border:1.5px solid var(--key)}.cells .p{background:var(--key)}.cells .a{background:linear-gradient(90deg,var(--key) 50%,transparent 50%)}.cells .w{border-color:var(--hot);background:linear-gradient(45deg,transparent 42%,var(--hot) 42% 58%,transparent 58%)}.cells .u{border-style:dashed;border-color:var(--dim)}.cells .f{background:var(--ink);border-color:var(--ink);border-radius:50%}
 .keys{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0 0;font-size:14px;color:var(--dim)}.keys span{display:flex;align-items:center;gap:7px}
 #tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:8px}#tools label{font-size:14px;color:var(--dim);display:block}
 #tools input,#tools select,#tools button{width:100%;min-height:46px;padding:9px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:4px;font-size:16px;color:var(--ink)}#tools button{cursor:pointer}
@@ -25,91 +23,101 @@
 @media(max-width:700px){.row{grid-template-columns:1fr}.row div:last-child{text-align:left}}
 </style>
 <div class="band"><div class="in">
-<div class="lead"><h1>A catalog of formal and de facto quantum standards</h1><p id="sum">Loading the catalog…</p></div>
+<div class="lead"><div><h1>A catalog of formal and de facto quantum standards</h1><p class="what">An independent catalog of quantum computing, communications, sensing and post-quantum cryptography standards, modeled on the <a href="https://errorcorrectionzoo.org/">Error Correction Zoo</a> and the <a href="https://quantumalgorithmzoo.org/">Quantum Algorithm Zoo</a>.</p></div><p id="sum"><!--SUM--></p></div><noscript><p>Search and filters need JavaScript. The full list is below.</p></noscript>
 <div id="map" role="group" aria-label="Categories"></div>
-<div class="keys"><span class="cells"><b class="p"></b>Published</span><span class="cells"><b class="d"></b>In development</span><span class="cells"><b class="w"></b>Withdrawn</span><span class="cells"><b class="u"></b>Status unconfirmed</span><span class="cells"><b class="f"></b>De facto</span></div>
+<div class="keys" aria-label="Key to the squares"><!--KEYS--></div>
 </div></div>
 <div class="band" id="list" style="padding-top:8px"><div class="in">
 <form id="tools"><label>Search<input id="q" type="search" placeholder="ML-KEM, gravimeter, Y.3803…" autocomplete="off"></label>
 <label>Track<select id="track"><option value="">All</option><option value="de-jure">Formal (de jure)</option><option value="de-facto">De facto</option></select></label>
 <label>Body<select id="org"><option value="">All</option></select></label>
 <label>Status<select id="status"><option value="">All</option></select></label><button type="button" id="clear">Clear</button></form>
-<p id="count" aria-live="polite"></p><div id="rows"></div></div></div>
+<p id="count" aria-live="polite"></p><div id="rows"><!--ROWS--></div></div></div>
 </section>
 <section id="v-entry" hidden><div class="band"><div class="in"><article class="entry" id="entry"></article></div></div></section>
-<section id="v-changes" hidden><div class="band"><div class="in entry"><h1>Changes</h1><p>Every addition, status change and correction, newest first.</p><div id="log"></div></div></div></section>
+<section id="v-changes" hidden><div class="band"><div class="in entry"><h1>Changes</h1><p>Every addition, status change and correction, newest first.</p><div id="log"><!--LOG--></div></div></div></section>
 <section id="v-method" hidden><div class="band"><div class="in entry"><h1>How this catalog works</h1>
 <h2>What counts as a formal standard</h2><p>A document or approved project from a recognized standards body or national standards agency. Formal entries include full standards as well as technical reports, supplements and early projects, which do not carry the same weight. Each entry states its type. Focus group reports, Internet-Drafts and Informational RFCs are not standards. They are listed because they often lead to one, and their type says so.</p>
 <h2>What counts as a de facto standard</h2><p>A specification, design or method that the field treats as a common reference although no standards body requires it. Each entry gives the basis for including it, judged on three questions:</p>
 <ul><li>Do several independent organizations use or implement it?</li><li>Is there a public specification or defining paper?</li><li>Do independent sources treat it as a common reference?</li></ul>
 <p style="margin-top:10px">Entries are rated Established (strong on all three), Widely used (strong on two) or Emerging (early evidence, often from one organization). These ratings are editorial judgments.</p>
-<h2>How entries are checked</h2><p>Each entry shows the sources used and the date they were read. Many ITU-T and ETSI entries rest on the ITU database rather than on a reading of each document, and their descriptions are short summaries based mainly on title, scope and series. Read the official document before relying on any entry.</p>
-<h2>Known gaps</h2><ul><li>National standards, including those of China, Korea and Japan.</li><li>IEC standards on superconducting detectors and related components.</li><li>SEMI and other industry consortium documents.</li><li>CEN-CENELEC items that have no public project page. The committee reports more projects than are named publicly.</li><li>ISO/IEC work on post-quantum algorithms.</li></ul></div></div></section>
+<h2>Joint committees: IEC/ISO and ISO/IEC</h2><p>ISO and IEC run two joint committees that matter here, and the order of the names tells them apart. <strong>IEC/ISO JTC 3</strong> covers quantum technologies and was set up for that purpose. <strong>ISO/IEC JTC 1</strong> covers information technology. Its subcommittee SC 27 handles security, including QKD security evaluation and post-quantum algorithms. The Body filter lists them separately.</p>
+<h2>How entries are checked</h2><p>Each entry shows the sources used and the date they were read. Many ITU-T and ETSI entries rest on the ITU database rather than on a reading of each document, and their descriptions are short summaries based mainly on title, scope and series. Read the official document before relying on any entry.</p><p>Most projects in development have no date, because the bodies do not publish one or it was not confirmed. ETSI dates marked as coming from its publications server are the dates the files were posted there.</p>
+<h2>Known gaps and targets</h2><p>Target dates are goals for a first pass, not commitments.</p><ul>
+<li><strong>First quarter 2027:</strong> ISO/IEC work on post-quantum algorithms, including amendments to ISO/IEC 18033-2.</li>
+<li><strong>First quarter 2027:</strong> 3GPP and GSMA post-quantum specifications, and the NSA's CNSA 2.0 suite.</li>
+<li><strong>First quarter 2027:</strong> IEC standards on superconducting detectors and related components.</li>
+<li><strong>Second quarter 2027:</strong> national standards, including those of China, Korea and Japan.</li>
+<li><strong>Second quarter 2027:</strong> SEMI and other industry consortium documents.</li>
+<li><strong>As they are published:</strong> CEN-CENELEC items with no public project page. The committee reports more projects than are named publicly.</li></ul>
+<h2 id="cite">How to cite</h2><p class="cite"><!--CITE--></p><p>To cite one entry, use the address of its own page. Each page shows the date the entry was last checked. The full data is available as <a href="data/standards.csv">CSV</a> and <a href="data/standards.json">JSON</a>.</p></div></div></section>
 <section id="v-contact" hidden>
 <style>
 #fb input,#fb textarea{font-weight:400}#fb{display:grid;gap:18px;max-width:640px;margin-top:22px}#fb label,#fb legend{font-weight:600}#fb small{display:block;font-weight:400;color:var(--dim);font-size:14px}
 #fb input:not([type=radio]),#fb select,#fb textarea{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}#fb textarea{min-height:150px;resize:vertical}
 #fb fieldset{border:0;padding:0;margin:0}#fb fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}#fb input[type=radio]{width:20px;height:20px;accent-color:var(--strip)}#fb button{border:0;cursor:pointer;justify-self:start;min-height:46px}#fb button:disabled{opacity:.6}.hp{position:absolute;left:-9999px}#fbmsg{font-weight:600;margin:0}
 </style>
-<div class="band"><div class="in"><div class="entry"><h1>Contact</h1><p>Report an error in an entry, or suggest a quantum standard that should be listed. Submissions are checked against official sources, and the editor approves every change before it is made.</p>
+<div class="band"><div class="in"><div class="entry"><h1>Contact</h1><p>Report an error in an entry, or suggest a quantum standard that should be listed. Submissions are checked against official sources, and the editor approves every change before it is made.</p><p class="gh">This form opens a draft on GitHub with your text filled in. You need a free GitHub account, and <strong>your submission and GitHub username will be public</strong>. Nothing is sent until you press the submit button on GitHub. See <a href="about.html#privacy">Privacy</a>.</p>
 <form id="fb"><fieldset><legend>What is this about?</legend><label><input type="radio" name="kind" id="k-fix" value="correction" checked>A correction to a listed standard</label><label><input type="radio" name="kind" id="k-new" value="new-standard">A standard to add</label></fieldset>
 <label for="f-entry" id="l-entry">Standard<input id="f-entry" list="names" maxlength="200" required autocomplete="off" placeholder="Start typing a number or name"></label><datalist id="names"></datalist>
 <label for="f-text">Details<small id="h-text">What is wrong, and what should it say?</small><textarea id="f-text" minlength="10" maxlength="4000" required></textarea></label>
 <label for="f-src">Link to a source<small>An official page if there is one. Optional, but it speeds up checking.</small><input id="f-src" type="url" maxlength="500" placeholder="https://"></label>
-<label for="f-name">Your name<small>Optional</small><input id="f-name" maxlength="100" autocomplete="name"></label>
-<label for="f-mail">Your email<small>Optional. Used only to ask you about this submission.</small><input id="f-mail" type="email" maxlength="200" autocomplete="email"></label>
+<label class="api" for="f-name">Your name<small>Optional</small><input id="f-name" maxlength="100" autocomplete="name"></label>
+<label class="api" for="f-mail">Your email<small>Optional. Used only to ask you about this submission.</small><input id="f-mail" type="email" maxlength="200" autocomplete="email"></label>
 <label class="hp" aria-hidden="true">Leave this empty<input id="f-web" tabindex="-1" autocomplete="off"></label>
-<button class="go" id="fbgo">Send</button><p id="fbmsg" role="status"></p></form></div></div></div></section>
+<button class="go" id="fbgo">Continue to GitHub</button><p id="fbmsg" role="status"></p></form></div></div></div></section>
 </main>
-<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail. Data: <a href="data/standards.json">JSON</a>.<p class="foot"><a href="#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop</span></p></div></footer>
+<!--FOOTER-->
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const K={Published:'p','In development':'d',Withdrawn:'w','Status unconfirmed':'u'},k=e=>e.track=='de-facto'?'f':K[e.status]||'u';
+const K={Published:'p',Approved:'a','In development':'d',Withdrawn:'w','Status unconfirmed':'u'},k=e=>e.track=='de-facto'?'f':K[e.status]||'u';
 const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),D=s=>{const[y,m,d]=String(s||'').split('-');return!y?'':(d?+d+' ':'')+(m?M[m-1]+' ':'')+y};
 const U=u=>/^https?:/.test(u)?E(u):'#';
-const F=['f-entry','f-text','f-src','f-name','f-mail'];
+const API=document.documentElement.dataset.form=='api',REPO='https://github.com/mjschallop-commits/quantum-standards-zoo';
+if(API){document.querySelector('.gh').remove();$('fbgo').textContent='Send'}else document.querySelectorAll('.api').forEach(x=>x.remove());
 function kind(){const n=$('k-new').checked;$('l-entry').firstChild.data=n?'Name or number of the standard':'Standard';n?$('f-entry').removeAttribute('list'):$('f-entry').setAttribute('list','names');$('h-text').textContent=n?'What does it cover, who maintains it, and why should it be listed? For a de facto standard, say who uses it.':'What is wrong, and what should it say?'}
 $('k-fix').onchange=$('k-new').onchange=kind;
 $('fb').onsubmit=async ev=>{ev.preventDefault();const b=$('fbgo'),m=$('fbmsg');if(b.disabled)return;
- const d={kind:$('k-new').checked?'new-standard':'correction',standard:$('f-entry').value.trim(),details:$('f-text').value.trim(),source:$('f-src').value.trim(),name:$('f-name').value.trim(),email:$('f-mail').value.trim(),website:$('f-web').value};
+ const d={kind:$('k-new').checked?'new-standard':'correction',standard:$('f-entry').value.trim(),details:$('f-text').value.trim(),source:$('f-src').value.trim(),name:$('f-name')?.value.trim(),email:$('f-mail')?.value.trim(),website:$('f-web').value};
  if(d.details.length<10){m.textContent='Please add a little more detail.';return}
+ if(!API){const u=new URL(REPO+'/issues/new');u.search=new URLSearchParams({template:d.kind+'.yml',title:(d.kind=='correction'?'Correction: ':'New standard: ')+d.standard,standard:d.standard,details:d.details,source:d.source});
+  const w=open(u,'_blank');if(w)w.opener=null;m.innerHTML=(w?'A draft opened on GitHub. Submit it there to finish. ':'Your browser blocked the new tab. ')+`<a href="${E(u)}">Open the draft</a>`;return}
  b.disabled=true;m.textContent='Sending…';
- try{if(window.claude?.use){const db=await claude.use('db');if(!db)throw Error('no db');if(!d.website){delete d.website;await db.doc('submissions/'+Date.now().toString(36)+'-'+crypto.randomUUID()).set({...d,state:'new',at:new Date().toISOString()})}}
-  else{const r=await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw Error(r.status)}
+ try{const r=await fetch('/api/feedback',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)});if(!r.ok)throw Error(r.status);
   $('fb').reset();kind();m.textContent='Thank you. Your submission was received and will be reviewed.'}
- catch(e){console.error(e);m.textContent='This could not be sent. Your text is still here, so please try again later.'+(window.claude?' On this preview, only its owner and editors can send the form.':'')}
+ catch(e){console.error(e);m.textContent='This could not be sent. Your text is still here, so please try again later.'}
  b.disabled=false};
-window.claude?.hot?.snapshot?.(()=>({n:$('k-new').checked,v:F.map(i=>$(i).value)}));window.claude?.hot?.ready?.(d=>{if(d?.v){$('k-new').checked=!!d.n;F.forEach((i,j)=>{if(d.v[j])$(i).value=d.v[j]});kind()}});
 let all=[],C={},order=[],groups={},cat='',home=0;
 const pill=e=>`<span class="st ${e.track=='de-facto'?({Established:'p','Widely used':'d'}[e.status]||'u'):K[e.status]||'u'}">${E(e.status)}</span>`;
 function list(){const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),t=$('track').value,o=$('org').value,s=$('status').value;
  const r=all.filter(e=>(!cat||e.category==cat)&&(!t||e.track==t)&&(!o||e.org==o)&&(!s||e.status==s)&&q.every(w=>e._.includes(w)));
  $('count').textContent=r.length+(r.length==1?' entry':' entries')+(cat?' in '+C[cat][0]:'');
- $('rows').innerHTML=order.map(c=>{const x=r.filter(e=>e.category==c);return x.length?`<h2 class="grp">${E(C[c][0])}${C[c][2]=='de-facto'?' (de facto)':''}</h2><p class="gd">${E(C[c][1])}</p>`+x.map(e=>`<div class="row"><a href="#e-${e.id}">${E(e.designation)}</a><div>${e.title!=e.designation?`<p>${E(e.title)}</p>`:''}<p>${E(e.description)}</p></div><div>${pill(e)}<br>${E(D(e.date))}</div></div>`).join(''):''}).join('')||'<p>No entries match. Clear a filter or try a broader word.</p>';
+ $('rows').innerHTML=order.map(c=>{const x=r.filter(e=>e.category==c);return x.length?`<h2 class="grp">${E(C[c][0])}${C[c][2]=='de-facto'?' (de facto)':''}</h2><p class="gd">${E(C[c][1])}</p>`+x.map(e=>`<div class="row"><a href="s/${e.id}.html">${E(e.designation)}</a><div>${e.title!=e.designation?`<p>${E(e.title)}</p>`:''}<p>${E(e.description)}</p></div><div>${pill(e)}<br>${E(D(e.date))||'No date'}</div></div>`).join(''):''}).join('')||'<p>No entries match. Clear a filter or try a broader word.</p>';
  document.querySelectorAll('.pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cat))}
 function entry(id){const e=all.find(e=>e.id==id);if(!e){$('entry').innerHTML='<h1>Entry not found</h1><p><a href="#browse">Browse the catalog</a></p>';return}
  const f=e.track=='de-facto',dl=[[f?'Steward':'Body',e.org],['Committee',e.committee],['Type',e.type],[f?'Since':'Date',D(e.date)],['Category',C[e.category][0]],['Checked',D(e.checked)]].filter(x=>x[1]);
- $('entry').innerHTML=`<a href="#c-${e.category}">${E(C[e.category][0])}</a><h1>${E(e.designation)}</h1>${e.title!=e.designation?`<p class="sub">${E(e.title)}</p>`:''}${pill(e)}<h2>What it covers</h2><p>${E(e.description)}</p>${f?`<h2>Why it is listed as de facto</h2><p>${E(e.basis)}</p>`:''}${e.note?`<h2>Note</h2><p>${E(e.note)}</p>`:''}<a class="go" href="${U(e.url)}">${f?'Open the main reference':e.status=='Published'?'Open the official page':'Open the project or committee page'}</a><dl>${dl.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join('')}</dl><h2>Sources</h2><ul>${(f?[]:[[`${e.org} ${e.committee}`.trim(),e.body_url]]).concat(e.sources).map(s=>`<li><a href="${U(s[1])}">${E(s[0])}</a></li>`).join('')}</ul><p style="margin-top:26px"><a href="#contact" id="fix">Suggest a correction to this entry</a></p>`;$('fix').onclick=()=>{$('k-fix').checked=true;$('f-entry').value=e.designation;kind()}}
-function go(){const h=location.hash.slice(1)||'browse',v=h.startsWith('e-')?'entry':h=='changes'||h=='method'||h=='contact'?h:'browse';
+ $('entry').innerHTML=`<a href="#c-${e.category}">${E(C[e.category][0])}</a><h1>${E(e.designation)}</h1>${e.title!=e.designation?`<p class="sub">${E(e.title)}</p>`:''}${pill(e)}<h2>What it covers</h2><p>${E(e.description)}</p>${f?`<h2>Why it is listed as de facto</h2><p>${E(e.basis)}</p>`:''}${e.note?`<h2>Note</h2><p>${E(e.note)}</p>`:''}<a class="go" href="${U(e.url)}">${f?'Open the main reference':e.status=='Published'?'Open the official page':'Open the project or committee page'}</a><dl>${dl.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join('')}</dl><h2>Sources</h2><ul>${(f?[]:[[`${e.org} ${e.committee}`.trim(),e.body_url]]).concat(e.sources).map(s=>`<li><a href="${U(s[1])}">${E(s[0])}</a></li>`).join('')}</ul><p style="margin-top:26px"><a href="#contact-${e.id}">Suggest a correction to this entry</a></p>`;}
+function go(){const h=location.hash.slice(1)||'browse',v=h.startsWith('e-')?'entry':h=='changes'||h=='method'?h:h=='cite'?'method':h.startsWith('contact')?'contact':'browse';
  if(!$('v-browse').hidden&&v!='browse')home=scrollY;
  for(const n of['browse','entry','changes','method','contact'])$('v-'+n).hidden=n!=v;
+ document.querySelectorAll('header nav a').forEach(x=>x.getAttribute('href')=='#'+(h.startsWith('contact')?'contact':h)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+ if(h.startsWith('contact-')){const e=all.find(e=>e.id==h.slice(8));if(e){$('k-fix').checked=true;$('f-entry').value=e.designation;kind()}}
+ if(h=='cite'){$('cite').scrollIntoView();return}
  if(v=='entry'){entry(h.slice(2));scrollTo(0,0)}else if(v!='browse')scrollTo(0,0);
  
  else if(h=='c-de-facto'){cat='';$('track').value='de-facto';list();$('list').scrollIntoView()}
  else if(h.startsWith('c-')){cat=C[h.slice(2)]?h.slice(2):'';$('track').value='';list();$('list').scrollIntoView()}else{if(cat){cat='';list()}scrollTo(0,home)}}
-async function start(){const[a,c,l]=await Promise.all(['standards','categories','changes'].map(f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})));
+async function start(){const[a,c]=await Promise.all(['standards','categories'].map(f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})));
  all=a;for(const t in c)for(const[g,cs]of c[t])for(const[i,n,d]of cs){C[i]=[n,d,t];order.push(i)}
  all.forEach(e=>e._=[e.designation,e.title,e.org,e.committee,e.description,e.basis,e.type].join(' ').toLowerCase());
- const J=all.filter(e=>e.track=='de-jure'),n=s=>J.filter(e=>e.status==s).length,last=all.map(e=>e.checked).sort().pop();
- $('sum').textContent=`${J.length} formal standards and projects (${n('Published')} published, ${n('In development')} in development) and ${all.length-J.length} de facto standards. Last checked ${D(last)}.`;
- $('map').innerHTML=order.map(i=>{const x=all.filter(e=>e.category==i);return`<button class="pen" data-c="${i}" aria-pressed="false"><span>${E(C[i][0])}${C[i][2]=='de-facto'?' (de facto)':''}<i>${x.length}</i></span><span class="cells">${x.map(e=>`<b class="${k(e)}" title="${E(e.designation)}"></b>`).join('')}</span></button>`}).join('');
+ const J=all.filter(e=>e.track=='de-jure');
+ $('map').innerHTML=order.map(i=>{const x=all.filter(e=>e.category==i);const y=[...new Set(x.map(e=>e.status))].map(s=>x.filter(e=>e.status==s).length+' '+s.toLowerCase()).join(', ');return`<button class="pen" data-c="${i}" aria-pressed="false"><span>${E(C[i][0])}${C[i][2]=='de-facto'?' (de facto)':''}<i>${x.length}</i></span><span class="cells" aria-hidden="true">${x.map(e=>`<b class="${k(e)}" title="${E(e.designation)}"></b>`).join('')}</span><em class="vh"> entries: ${E(y)}</em></button>`}).join('');
  $('map').onclick=e=>{const b=e.target.closest('.pen');if(b){const h='#'+(cat==b.dataset.c?'browse':'c-'+b.dataset.c);location.hash==h?go():location.hash=h}};
  $('names').append(...all.map(e=>new Option(e.title==e.designation?'':e.title,e.designation)));
  for(const o of[...new Set(J.map(e=>e.org))])$('org').add(new Option(o,o));
  for(const s of[...new Set(all.map(e=>e.status))])$('status').add(new Option(s,s));
  for(const i of['q','track','org','status'])$(i).addEventListener('input',list);
  $('tools').onsubmit=e=>e.preventDefault();$('clear').onclick=()=>{$('tools').reset();cat='';home=scrollY;list();if(location.hash&&location.hash!='#browse')location.hash='browse'};
- $('log').innerHTML=l.map(x=>`<h2>${E(D(x.date))}</h2><p>${E(x.text)}</p>`).join('');
  list();go();addEventListener('hashchange',go)}
-start().catch(e=>{$('sum').textContent='The catalog could not be loaded. Reload the page to try again.';console.error(e)});
+start().catch(e=>{$('count').textContent='Search and filters could not be loaded. The full list is below.';console.error(e)});
 }</script></body></html>

@@ -3,7 +3,7 @@ import json,re,sys,pathlib
 R=pathlib.Path(__file__).resolve().parent.parent/'data'
 a=json.loads((R/'standards.json').read_text());c=json.loads((R/'categories.json').read_text());ch=json.loads((R/'changes.json').read_text())
 cats={t:{x[0] for g in c[t] for x in g[1]} for t in c}
-OK={'de-jure':{'Published','In development','Withdrawn','Status unconfirmed'},'de-facto':{'Established','Widely used','Emerging'}}
+OK={'de-jure':{'Published','Approved','In development','Withdrawn','Status unconfirmed'},'de-facto':{'Established','Widely used','Emerging'}}
 bad=[];seen=set()
 for e in a:
     i=e.get('id','?');p=lambda m:bad.append(f'{i}: {m}')
