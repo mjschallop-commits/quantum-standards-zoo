@@ -18,10 +18,11 @@ for e in a:
     if e['category'] not in cats[e['track']]:p('bad category '+e['category'])
     if e.get('date') and not re.fullmatch(r'\d{4}(-\d\d){0,2}',e['date']):p('bad date')
     if not re.fullmatch(r'\d{4}-\d\d-\d\d',e['checked']):p('bad checked date')
-    if e['track']=='de-facto' and (not e.get('basis') or len(e['sources'])<1):p('de facto entry needs a basis and a source')
+    if e['track']=='de-facto' and not e.get('basis'):p('de facto entry needs a basis')
     if e['track']=='de-jure' and not e.get('body_url'):p('missing body_url')
     if not isinstance(e.get('sources'),list):p('missing sources')
     if e.get('url_kind') and e['url_kind'] not in KINDS:p('unknown url_kind '+e['url_kind'])
+    if any(s[1] in(e['url'],e.get('body_url')) for s in e.get('sources',[])):p('a source repeats the main or committee link')
     for s in e.get('sources',[]):
         if len(s)>2 and s[2] not in KINDS:p('unknown link kind '+s[2])
     for u in[e['url']]+([e['body_url']] if e.get('body_url') else [])+[s[1] for s in e['sources']+e.get('related',[])]:

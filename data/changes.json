@@ -2,6 +2,11 @@
  {
   "date": "2026-12-20",
   "kind": "correction",
+  "text": "Removed 68 source links that repeated an entry's main or committee link."
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "correction",
   "text": "Linked 29 published ITU-T supplements, technical reports and focus group deliverables directly, and 50 ITU-T work items to their work-item records. Each link now says what kind of page it opens, such as an official document, work-item record, committee page or withdrawal notice."
  },
  {
