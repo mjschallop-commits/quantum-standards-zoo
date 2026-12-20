@@ -1,6 +1,6 @@
 # Contributing
 
-The easiest way to help is the [contact page](https://quantumstandardszoo.org/#contact), a new issue here, or an email to michael.schallop@berkeley.edu. Issues are public; emails are not.
+The easiest way to help is the [contact page](https://quantumstandardszoo.org/#contact), or a new issue here. Issues are public. The contact page also has an email option, which is not.
 
 - **Corrections:** say what is wrong and link to an official page that shows the right answer.
 - **New formal standards:** give the number, title, body and official link. Approved projects count, not only published documents.

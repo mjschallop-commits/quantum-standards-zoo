@@ -41,20 +41,20 @@ def page(title,desc,path,body,extra=''):
     up='../' if '/' in path else '';h=up+'index.html'
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{E(title)} | Quantum Standards Zoo</title><meta name="description" content="{E(desc)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{up}style.css">
-{head(title,desc,path,up,extra)}</head><body>
+{head(title+' | Quantum Standards Zoo',desc,path,up,extra)}</head><body>
 {header(h)}
 <main class="band" id="main" tabindex="-1"><div class="in"><article class="entry">{body}</article></div></main>
 {footer(h)}</body></html>'''
 # Entry pages
 for e in a:
     f=e['track']=='de-facto';same=e['title']==e['designation']
-    src=([] if f else [[f"{e['org']} {e['committee']}".strip(),e['body_url']]])+e['sources']
+    src=([] if f else [[e['committee'] if e['committee'].split(' ')[0] in e['org'].split('/') else f"{e['org']} {e['committee']}".strip(),e['body_url']]])+e['sources']
     dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']]),('Checked',date(e['checked']))]
     go='Open the main reference' if f else 'Open the official page' if e['status']=='Published' else 'Open the official record' if e['status']=='Withdrawn' else 'Open the project or committee page'
     body=f'''<a href="../index.html#c-{e['category']}">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl><h2>Sources</h2><ul>{''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in src)}</ul><p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
     t={'@context':'https://schema.org','@type':'DefinedTerm','name':e['designation'],'alternateName':e['title'],'description':e['description'],'url':f"{base}/s/{e['id']}.html",'termCode':e['id'],'sameAs':e['url'],'inDefinedTermSet':{'@type':'DefinedTermSet','name':'Quantum Standards Zoo','url':base+'/'}}
     if same:del t['alternateName']
-    (D/'s'/(e['id']+'.html')).write_text(page(e['designation'],e['description'],f"s/{e['id']}.html",body,ld(t)))
+    (D/'s'/(e['id']+'.html')).write_text(page(e['designation']+('' if same else ' – '+e['title']),e['description'],f"s/{e['id']}.html",body,ld(t)))
 # About page
 priv=('''<p>The site runs on Amazon Web Services. A contact form submission, with your name and email if you give them, goes to the editor and is deleted from the site's database after 180 days. A copy stays in the editor's email. Your details are used only to ask about your submission and are never published.</p>''' if API else
  f'''<p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains.</p><p>The contact form runs in your browser. It opens a draft on GitHub or in your own email program, and nothing is sent until you send it there. If you submit on GitHub, your text and GitHub username are public and stay public until the issue is deleted. Submissions are read with the help of an AI assistant and checked against official sources. If you email instead, your message goes to the editor's university mailbox and your address is not published. The catalog's files do not record who sent a submission.</p>''')
@@ -67,7 +67,8 @@ for i,nm,d,t in cats:
     x=[e for e in a if e['category']==i]
     if x:rows+=f'<h2 class="grp">{E(nm)}{" (de facto)" if t=="de-facto" else ""}</h2><p class="gd">{E(d)}</p>'+''.join(f'<div class="row"><a href="s/{e["id"]}.html">{E(e["designation"])}</a><div>{"" if e["title"]==e["designation"] else "<p>"+E(e["title"])+"</p>"}<p>{E(e["description"])}</p></div><div>{pill(e)}<br>{date(e["date"]) or "No date"}</div></div>' for e in x)
 desc='An independent catalog of formal and de facto quantum standards, with descriptions, status and links to official sources.'
-data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':'QuantumStandardsZoo','description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'dateModified':last,'isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
+dated=[e['date'] for e in a if e['date']]
+data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':'QuantumStandardsZoo','description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'datePublished':min(x['date'] for x in log),'dateModified':last,'version':last,'temporalCoverage':f"{min(dated)}/{max(dated)}",'isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
 h=(R/'src/index.html').read_text()
 logs='';prev=''
 for x in log:

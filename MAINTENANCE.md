@@ -32,7 +32,7 @@ Open each `daily` page in `data/watchlist.json`. Compare it with the entries it 
 
 ## Weekly check
 1. Open each `weekly` page in the watchlist.
-2. Re-check about 20 entries with the oldest `checked` dates, and follow their links.
+2. Read the link report in the latest Publish run, and fix dead links from official pages. Re-check about 20 entries with the oldest `checked` dates, and follow their links.
 3. Search for new formal quantum standards and for new de facto candidates. Judge candidates on the three questions on the Method page.
 4. Try to confirm every entry marked Status unconfirmed.
 
@@ -41,4 +41,6 @@ Open each `daily` page in `data/watchlist.json`. Compare it with the entries it 
 Formal status: Published, Approved (final approval given, not yet published), In development, Withdrawn, Status unconfirmed. De facto status: Established, Widely used, Emerging. Categories are in `data/categories.json`.
 
 ## Publish
+The workflow also runs `tools/check_site.py --links`. A broken page, data file or sitemap stops publishing. A dead outside link only gives a warning, listed in the run summary; the weekly check should fix those.
+
 Pushing to `main` runs `.github/workflows/publish.yml`. It publishes to AWS once `deploy/aws.env` exists. Until then it publishes to GitHub Pages at https://quantumstandardszoo.org, if Pages is turned on in the repository settings. GitHub Pages cannot receive a form, so there the contact form opens a filled-in GitHub issue for the visitor to submit. To preview locally: `python3 build.py && python3 -m http.server -d dist 8000`. Proposals and the watchlist are left out of the public site.
