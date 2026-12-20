@@ -34,3 +34,4 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:560px){.person{flex-direction:column;gap:12px}}
 .clist{list-style:none;padding:0!important}.clist li{padding:14px 0;border-top:1px solid var(--zone);margin:0!important}.clist .st{margin:0 6px}.grp a{color:inherit}
 .defs{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin:0 0 26px}.defs p{margin:0;max-width:60ch;font-size:16px;line-height:1.5}@media(max-width:700px){.defs{grid-template-columns:1fr}}
+.kindline{margin:6px 0 0;font-size:.85em;color:var(--dim)}.srcs .kind{display:inline-block;font-size:.75em;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--dim);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-right:4px;vertical-align:1px}

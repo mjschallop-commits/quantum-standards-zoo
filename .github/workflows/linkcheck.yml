@@ -1,0 +1,19 @@
+name: Weekly link check
+# Opens every outside link and fails if any is dead (404 or 410), so GitHub emails the repository owner.
+# ISO and DOI answer automated checks with 403 even when the page exists; those are listed as expected, not as failures.
+# Publishes nothing.
+on:
+  schedule: [{cron: "17 15 * * 1"}]  # Mondays, 15:17 UTC
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: python3 build.py https://quantumstandardszoo.org
+      - name: Check every outside link
+        run: |
+          pip install --quiet jsonschema
+          python3 tools/check_site.py --links --strict

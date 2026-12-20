@@ -2,6 +2,16 @@
  {
   "date": "2026-12-20",
   "kind": "correction",
+  "text": "Linked 29 published ITU-T supplements, technical reports and focus group deliverables directly, and 50 ITU-T work items to their work-item records. Each link now says what kind of page it opens, such as an official document, work-item record, committee page or withdrawal notice."
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "correction",
+  "text": "ITU-T QSTR.MP_QKDN is now listed as approved: it was agreed on 22 July 2026 but is not yet posted. Updated IEEE, ETSI and OASIS links, and noted that two CEN-CENELEC records use placeholder numbers."
+ },
+ {
+  "date": "2026-12-20",
+  "kind": "correction",
   "text": "Added short definitions of formal and de facto standards to the home page, and explained how \"de jure\" is used."
  },
  {

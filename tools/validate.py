@@ -1,5 +1,7 @@
 """Check data/standards.json before publishing. Exit code 1 if anything is wrong."""
 import json,re,sys,pathlib
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent.parent))
+from linkkind import KINDS
 R=pathlib.Path(__file__).resolve().parent.parent/'data'
 a=json.loads((R/'standards.json').read_text());c=json.loads((R/'categories.json').read_text());ch=json.loads((R/'changes.json').read_text())
 cats={t:{x[0] for g in c[t] for x in g[1]} for t in c}
@@ -7,7 +9,7 @@ OK={'de-jure':{'Published','Approved','In development','Withdrawn','Status uncon
 bad=[];seen=set()
 for e in a:
     i=e.get('id','?');p=lambda m:bad.append(f'{i}: {m}')
-    for k in('id','track','designation','title','org','type','status','category','description','url','sources','checked'):
+    for k in('id','track','designation','title','org','type','status','category','description','url','checked'):
         if not e.get(k):p('missing '+k)
     if i in seen:p('duplicate id')
     seen.add(i)
@@ -18,6 +20,10 @@ for e in a:
     if not re.fullmatch(r'\d{4}-\d\d-\d\d',e['checked']):p('bad checked date')
     if e['track']=='de-facto' and (not e.get('basis') or len(e['sources'])<1):p('de facto entry needs a basis and a source')
     if e['track']=='de-jure' and not e.get('body_url'):p('missing body_url')
+    if not isinstance(e.get('sources'),list):p('missing sources')
+    if e.get('url_kind') and e['url_kind'] not in KINDS:p('unknown url_kind '+e['url_kind'])
+    for s in e.get('sources',[]):
+        if len(s)>2 and s[2] not in KINDS:p('unknown link kind '+s[2])
     for u in[e['url']]+([e['body_url']] if e.get('body_url') else [])+[s[1] for s in e['sources']+e.get('related',[])]:
         if not u.startswith('https://') or ' ' in u:p('bad link '+u)
 S={e['id']:e['status'] for e in a};allcats=set().union(*cats.values())

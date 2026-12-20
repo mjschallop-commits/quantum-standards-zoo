@@ -1,10 +1,14 @@
 """Check the built site in dist/ before it is published. Run build.py first.
    python3 tools/check_site.py            checks the files; exit code 1 if anything is wrong
    python3 tools/check_site.py --links    also opens every outside link and lists dead ones (a warning, never a failure,
-                                          because another organization's website must not stop a correction from being published)"""
+                                          because another organization's website must not stop a correction from being published)
+   python3 tools/check_site.py --links --strict   same, but exit code 1 if any link is dead (404 or 410). Used by the weekly
+                                          link check, which publishes nothing.
+   Sites in BOT_BLOCKS refuse automated checks with 403; those are listed as expected, so real problems stand out."""
 import csv,json,os,re,sys,pathlib,html
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
+BOT_BLOCKS=('www.iso.org','iso.org','doi.org','dx.doi.org')  # answer automated checks with 403 even when the page exists
 R=pathlib.Path(__file__).resolve().parent.parent;D=R/'dist';bad=[]
 def ok(c,m):
     if not c:bad.append(m)
@@ -37,6 +41,7 @@ for p in[D/'index.html',D/'about.html',D/'faq.html',*sorted((D/'c').glob('*.html
             if 'quantumstandardszoo.org' not in u:out.add(u)
         elif not u.startswith(('#','mailto:')):ok((p.parent/u.split('#')[0]).exists(),f'{n}: broken link {u}')
 print('\n'.join(bad) or f'OK: {len(a)} entries, {len(locs)} sitemap addresses, {len(out)} outside links');
+dead=[]
 if '--links' in sys.argv and not bad:
     import urllib.request,urllib.error
     def get(u):
@@ -48,9 +53,13 @@ if '--links' in sys.argv and not bad:
             except Exception as e:err=type(e).__name__
         return u,err
     with ThreadPoolExecutor(8) as ex:res=list(ex.map(get,sorted(out)))
-    dead=[x for x in res if x[1] in(404,410)];odd=[x for x in res if x[1]!=200 and x not in dead]
-    L=[f'Outside links: {len(res)} checked, {len(dead)} dead, {len(odd)} could not be confirmed.']+[f'- DEAD {c}: {u}' for u,c in dead]+[f'- not confirmed ({c}): {u}' for u,c in odd]
+    from urllib.parse import urlparse
+    dead=[x for x in res if x[1] in(404,410)]
+    blocked=[x for x in res if x[1]==403 and urlparse(x[0]).netloc in BOT_BLOCKS]
+    odd=[x for x in res if x[1]!=200 and x not in dead and x not in blocked]
+    L=[f'Outside links: {len(res)} checked, {len(dead)} dead, {len(odd)} could not be confirmed, {len(blocked)} blocked automated checks as expected (ISO, DOI).']+[f'- DEAD {c}: {u}' for u,c in dead]+[f'- not confirmed ({c}): {u}' for u,c in odd]
     print('\n'.join(L))
     for u,c in dead:print(f'::warning::Dead link ({c}): {u}')
+    for u,c in odd:print(f'::notice::Link not confirmed ({c}): {u}')
     if os.environ.get('GITHUB_STEP_SUMMARY'):open(os.environ['GITHUB_STEP_SUMMARY'],'a').write('\n'.join(L)+'\n')
-sys.exit(bool(bad))
+sys.exit(bool(bad) or ('--strict' in sys.argv and '--links' in sys.argv and bool(dead)))

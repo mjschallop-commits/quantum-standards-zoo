@@ -37,7 +37,7 @@ Open each `daily` page in `data/watchlist.json`. Compare it with the entries it 
 4. Try to confirm every entry marked Status unconfirmed.
 
 ## Entry fields
-`id, track (de-jure | de-facto), designation, title, org, committee, type, status, date, category, description, url, body_url, sources [[name, link]], note, checked`. De facto entries also need `basis`. Optional `related [[name, link]]` is further reading, such as a page on the Error Correction Zoo or Qubit Zoo. It is never evidence for an entry, and text is never copied from it.
+`id, track (de-jure | de-facto), designation, title, org, committee, type, status, date, category, description, url, body_url, sources [[name, link]], note, checked`. De facto entries also need `basis`. Optional `url_kind`, `body_name` and a third item in a source (`[name, link, kind]`) say what kind of page a link goes to, such as an official document, work-item record, committee page or withdrawal notice. Leave them out and `linkkind.py` works the kind out from the address; set them only when that guess would be wrong. De jure entries may have no sources beyond their committee link. Optional `related [[name, link]]` is further reading, such as a page on the Error Correction Zoo or Qubit Zoo. It is never evidence for an entry, and text is never copied from it.
 Formal status: Published, Approved (final approval given, not yet published), In development, Withdrawn, Status unconfirmed. De facto status: Established, Widely used, Emerging. Categories are in `data/categories.json`.
 
 ## Questions page

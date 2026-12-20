@@ -4,6 +4,7 @@
    Without it, the form opens a filled-in GitHub issue for the visitor to submit."""
 import json,re,shutil,subprocess,sys,pathlib,csv
 from html import escape as E
+from linkkind import KINDS,main_kind,source_kind,guess
 R=pathlib.Path(__file__).resolve().parent;D=R/'dist'
 API='--api-form' in sys.argv;args=[x for x in sys.argv[1:] if not x.startswith('--')]
 base=(args[0] if args else 'https://quantumstandardszoo.org').rstrip('/');REPO='https://github.com/mjschallop-commits/quantum-standards-zoo'
@@ -48,10 +49,11 @@ def page(title,desc,path,body,extra=''):
 # Entry pages
 for e in a:
     f=e['track']=='de-facto';same=e['title']==e['designation']
-    src=([] if f else [[e['committee'] if e['committee'].split(' ')[0] in e['org'].split('/') else f"{e['org']} {e['committee']}".strip(),e['body_url']]])+e['sources']
+    src=([] if f else [[e.get('body_name') or (e['committee'] if e['committee'].split(' ')[0] in e['org'].split('/') else f"{e['org']} {e['committee']}".strip()),e['body_url'],'overview' if e.get('body_name') else 'committee']])+[[s[0],s[1],source_kind(e,s)] for s in e['sources']]
+    mk=main_kind(e);go=KINDS[mk][1]
+    if mk=='workitem' and e['org']=='ITU-T':e=dict(e,note=(e.get('note','')+' ' if e.get('note') else '')+'ITU-T drafts are open only to ITU members, so the link goes to the public work-item record, which shows the status, editors and expected timing.')
     dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']]),('Checked',date(e['checked']))]
-    go='Open the main reference' if f else 'Open the official page' if e['status']=='Published' else 'Open the official record' if e['status']=='Withdrawn' else 'Open the project or committee page'
-    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl><h2>Sources</h2><ul>{''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in src)}</ul>{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
+    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl><h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
     t={'@context':'https://schema.org','@type':'DefinedTerm','name':e['designation'],'alternateName':e['title'],'description':e['description'],'url':f"{base}/s/{e['id']}.html",'termCode':e['id'],'sameAs':e['url'],'inDefinedTermSet':{'@type':'DefinedTermSet','name':'Quantum Standards Zoo','url':base+'/'}}
     if same:del t['alternateName']
     (D/'s'/(e['id']+'.html')).write_text(page(e['designation']+('' if same else ' – '+e['title']),e['description'],f"s/{e['id']}.html",body,ld(t)))
