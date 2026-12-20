@@ -28,3 +28,7 @@ button,input,select{font:inherit;color:inherit}
 .foot2{display:flex;flex-wrap:wrap;gap:0 20px;margin:8px 0 0}.foot2 a{padding:8px 0}
 .cite{background:var(--zone);padding:14px 16px;overflow-wrap:anywhere}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.pen{position:relative}
+.entry h3{font-size:17px;margin:18px 0 4px}pre.cite{max-width:653px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;overflow-wrap:normal;margin:0 0 10px}
+.person{display:flex;gap:22px;align-items:flex-start;margin-top:12px}.person>div{min-width:0}.person img{flex:none;width:120px;height:120px;object-fit:cover;border-radius:4px}.person .who{font-size:19px;margin:0}
+.plinks{display:flex;flex-wrap:wrap;gap:0 10px}.plinks a{padding:4px 0}.plinks a+a::before{content:"•";display:inline-block;margin-right:10px;color:var(--dim)}
+@media(max-width:560px){.person{flex-direction:column;gap:12px}}

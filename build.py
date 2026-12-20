@@ -60,7 +60,18 @@ for e in a:
 PRIVEND='<p>Michael J. Schallop is responsible for this site. To ask what is held about you, or to have it corrected or deleted, use the <a href="index.html#contact">contact page</a>. Last updated December 19, 2026.</p>'
 priv=('''<p>The site runs on Amazon Web Services. A contact form submission, with your name and email if you give them, goes to the editor and is deleted from the site's database after 180 days. A copy stays in the editor's email. Your details are used only to ask about your submission and are never published.</p>''' if API else
  f'''<p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains.</p><p>The contact form runs in your browser. It opens a draft on GitHub or in your own email program, and nothing is sent until you send it there. If you submit on GitHub, your text and GitHub username are public and stay public until the issue is deleted. Submissions are read with the help of an AI assistant and checked against official sources. The catalog's files do not record who sent a submission.</p><p>If you email instead, your message goes to the editor's UC Berkeley mailbox. It may be forwarded to the editor's Gmail account and read there with the help of Claude, an AI assistant made by Anthropic. Your name and address are used only to handle your submission and are not published. Emails are deleted within 12 months after the submission is resolved.</p>''')
-(D/'about.html').write_text(page('About and legal','Who runs the Quantum Standards Zoo, its legal notices and its privacy practices.','about.html',(R/'src/about.html').read_text().replace('<!--PRIVACY-->',priv+PRIVEND)))
+# The editor's photo appears once src/editor.jpg exists
+photo=''
+if (R/'src/editor.jpg').exists():
+    shutil.copy(R/'src/editor.jpg',D);photo='<img src="editor.jpg" width="120" height="120" alt="Michael J. Schallop">'
+bib=f"""@misc{{quantumstandardszoo,
+  title  = {{Quantum Standards Zoo}},
+  author = {{Schallop, Michael J.}},
+  year   = {{2026}},
+  note   = {{Edition of {date(last)}}},
+  url    = {{{base}/}}
+}}"""
+(D/'about.html').write_text(page('About','Who edits the Quantum Standards Zoo, how it is made, how to cite it, and its legal and privacy notices.','about.html',(R/'src/about.html').read_text().replace('<!--PRIVACY-->',priv+PRIVEND).replace('<!--PHOTO-->',photo).replace('<!--CITE-->',cite).replace('<!--BIBTEX-->',E(bib))))
 # Home page: the list is in the HTML, so it works without JavaScript
 J=[e for e in a if e['track']=='de-jure'];n=lambda s:sum(e['status']==s for e in J)
 key=[('p','Published',n('Published')),('a','Approved, not yet published',n('Approved')),('d','In development',n('In development')),('w','Withdrawn',n('Withdrawn')),('u','Status unconfirmed',n('Status unconfirmed')),('f','De facto',len(a)-len(J))]
