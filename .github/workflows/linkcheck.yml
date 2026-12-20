@@ -1,6 +1,6 @@
 name: Weekly link check
 # Opens every outside link and fails if any is dead (404 or 410), so GitHub emails the repository owner.
-# ISO and DOI answer automated checks with 403 even when the page exists; those are listed as expected, not as failures.
+# ISO, DOI and LinkedIn refuse automated checks even when the page exists; those are listed as expected, not as failures.
 # Publishes nothing.
 on:
   schedule: [{cron: "17 15 * * 1"}]  # Mondays, 15:17 UTC

@@ -4,11 +4,11 @@
                                           because another organization's website must not stop a correction from being published)
    python3 tools/check_site.py --links --strict   same, but exit code 1 if any link is dead (404 or 410). Used by the weekly
                                           link check, which publishes nothing.
-   Sites in BOT_BLOCKS refuse automated checks with 403; those are listed as expected, so real problems stand out."""
+   Sites in BOT_BLOCKS refuse automated checks; those are listed as expected, so real problems stand out."""
 import csv,json,os,re,sys,pathlib,html
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-BOT_BLOCKS=('www.iso.org','iso.org','doi.org','dx.doi.org')  # answer automated checks with 403 even when the page exists
+BOT_BLOCKS=('www.iso.org','iso.org','doi.org','dx.doi.org','www.linkedin.com')  # refuse automated checks (403, or 999 and 202 at LinkedIn and DOI) even when the page exists
 R=pathlib.Path(__file__).resolve().parent.parent;D=R/'dist';bad=[]
 def ok(c,m):
     if not c:bad.append(m)
@@ -55,9 +55,9 @@ if '--links' in sys.argv and not bad:
     with ThreadPoolExecutor(8) as ex:res=list(ex.map(get,sorted(out)))
     from urllib.parse import urlparse
     dead=[x for x in res if x[1] in(404,410)]
-    blocked=[x for x in res if x[1]==403 and urlparse(x[0]).netloc in BOT_BLOCKS]
+    blocked=[x for x in res if x[1] in(403,202,999) and urlparse(x[0]).netloc in BOT_BLOCKS]
     odd=[x for x in res if x[1]!=200 and x not in dead and x not in blocked]
-    L=[f'Outside links: {len(res)} checked, {len(dead)} dead, {len(odd)} could not be confirmed, {len(blocked)} blocked automated checks as expected (ISO, DOI).']+[f'- DEAD {c}: {u}' for u,c in dead]+[f'- not confirmed ({c}): {u}' for u,c in odd]
+    L=[f'Outside links: {len(res)} checked, {len(dead)} dead, {len(odd)} could not be confirmed, {len(blocked)} blocked automated checks as expected (ISO, DOI, LinkedIn).']+[f'- DEAD {c}: {u}' for u,c in dead]+[f'- not confirmed ({c}): {u}' for u,c in odd]
     print('\n'.join(L))
     for u,c in dead:print(f'::warning::Dead link ({c}): {u}')
     for u,c in odd:print(f'::notice::Link not confirmed ({c}): {u}')
