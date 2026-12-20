@@ -1,0 +1,26 @@
+name: Publish
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {id-token: write, contents: read}
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: cfg
+        name: Read AWS settings
+        run: |
+          if [ -f deploy/aws.env ]; then grep -E '^(AWS_ROLE_ARN|BUCKET|DISTRIBUTION_ID|SITE_URL)=' deploy/aws.env >> "$GITHUB_OUTPUT"
+          else echo "::notice::AWS is not set up yet. The site was checked but not published."; fi
+      - name: Check and build
+        run: python3 build.py "${{ steps.cfg.outputs.SITE_URL }}"
+      - uses: aws-actions/configure-aws-credentials@v6
+        if: steps.cfg.outputs.AWS_ROLE_ARN != ''
+        with: {role-to-assume: "${{ steps.cfg.outputs.AWS_ROLE_ARN }}", aws-region: us-east-1}
+      - name: Publish
+        if: steps.cfg.outputs.AWS_ROLE_ARN != ''
+        run: |
+          aws s3 sync dist "s3://${{ steps.cfg.outputs.BUCKET }}" --delete --cache-control "public,max-age=300"
+          aws cloudfront create-invalidation --distribution-id "${{ steps.cfg.outputs.DISTRIBUTION_ID }}" --paths '/*'

@@ -1,0 +1,232 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Quantum Standards Zoo - private S3 bucket served by CloudFront over HTTPS. Deploy in us-east-1.
+Parameters:
+  DomainName: {Type: String, Default: 'quantumstandardszoo.org', Description: 'Your domain. Clear it to use a free cloudfront.net address.'}
+  HostedZoneId: {Type: String, Default: '', Description: 'Route 53 hosted zone ID for that domain. Required if DomainName is set.'}
+  GitHubSubject:
+    Type: String
+    Default: 'repo:mjschallop-commits@371263483/quantum-standards-zoo@1503829280:ref:refs/heads/main'
+    Description: 'The one GitHub repository and branch allowed to publish. The numbers are the owner and repository IDs. Leave as is.'
+  OwnerEmail: {Type: String, AllowedPattern: '[^@ ]+@[^@ ]+[.][^@ ]+', Description: 'Where contact form submissions are emailed. Not shown on the site.'}
+Rules:
+  DomainNeedsZone:
+    RuleCondition: !Not [!Equals [!Ref DomainName, '']]
+    Assertions:
+      - Assert: !Not [!Equals [!Ref HostedZoneId, '']]
+        AssertDescription: Set HostedZoneId when you set DomainName.
+Conditions:
+  HasDomain: !Not [!Equals [!Ref DomainName, '']]
+  HasRepo: !Not [!Equals [!Ref GitHubSubject, '']]
+Resources:
+  Bucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration: {BlockPublicAcls: true, BlockPublicPolicy: true, IgnorePublicAcls: true, RestrictPublicBuckets: true}
+      VersioningConfiguration: {Status: Enabled}
+      LifecycleConfiguration:
+        Rules: [{Id: OldVersions, Status: Enabled, NoncurrentVersionExpiration: {NoncurrentDays: 90}}]
+  AccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig: {Name: !Sub '${AWS::StackName}-oac', OriginAccessControlOriginType: s3, SigningBehavior: always, SigningProtocol: sigv4}
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Condition: HasDomain
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions: [{DomainName: !Ref DomainName, HostedZoneId: !Ref HostedZoneId}]
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: Quantum Standards Zoo
+        DefaultRootObject: index.html
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        Aliases: !If [HasDomain, [!Ref DomainName], !Ref AWS::NoValue]
+        ViewerCertificate: !If
+          - HasDomain
+          - {AcmCertificateArn: !Ref Certificate, SslSupportMethod: sni-only, MinimumProtocolVersion: TLSv1.2_2021}
+          - {CloudFrontDefaultCertificate: true}
+        Origins:
+          - Id: site
+            DomainName: !GetAtt Bucket.RegionalDomainName
+            OriginAccessControlId: !Ref AccessControl
+            S3OriginConfig: {OriginAccessIdentity: ''}
+          - Id: api
+            DomainName: !Sub '${Api}.execute-api.${AWS::Region}.amazonaws.com'
+            CustomOriginConfig: {OriginProtocolPolicy: https-only, OriginSSLProtocols: [TLSv1.2]}
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: api
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+        CustomErrorResponses:
+          - {ErrorCode: 403, ResponseCode: 404, ResponsePagePath: /404.html}
+          - {ErrorCode: 404, ResponseCode: 404, ResponsePagePath: /404.html}
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Bucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: cloudfront.amazonaws.com}
+            Action: s3:GetObject
+            Resource: !Sub '${Bucket.Arn}/*'
+            Condition: {StringEquals: {'AWS:SourceArn': !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'}}
+  DnsA:
+    Type: AWS::Route53::RecordSet
+    Condition: HasDomain
+    Properties: {HostedZoneId: !Ref HostedZoneId, Name: !Ref DomainName, Type: A, AliasTarget: {DNSName: !GetAtt Distribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2}}
+  DnsAAAA:
+    Type: AWS::Route53::RecordSet
+    Condition: HasDomain
+    Properties: {HostedZoneId: !Ref HostedZoneId, Name: !Ref DomainName, Type: AAAA, AliasTarget: {DNSName: !GetAtt Distribution.DomainName, HostedZoneId: Z2FDTNDATAQYW2}}
+  GitHubOidc:
+    Type: AWS::IAM::OIDCProvider
+    Condition: HasRepo
+    Properties: {Url: 'https://token.actions.githubusercontent.com', ClientIdList: [sts.amazonaws.com]}
+  DeployRole:
+    Type: AWS::IAM::Role
+    Condition: HasRepo
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Federated: !Ref GitHubOidc}
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: publish
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - {Effect: Allow, Action: s3:ListBucket, Resource: !GetAtt Bucket.Arn}
+              - {Effect: Allow, Action: [s3:PutObject, s3:DeleteObject], Resource: !Sub '${Bucket.Arn}/*'}
+              - {Effect: Allow, Action: cloudfront:CreateInvalidation, Resource: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'}
+  Submissions:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions: [{AttributeName: id, AttributeType: S}]
+      KeySchema: [{AttributeName: id, KeyType: HASH}]
+      TimeToLiveSpecification: {AttributeName: expires, Enabled: true}
+      SSESpecification: {SSEEnabled: true}
+  Notify:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Quantum Standards Zoo
+      Subscription: [{Protocol: email, Endpoint: !Ref OwnerEmail}]
+  FeedbackRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: sts:AssumeRole}]
+      ManagedPolicyArns: [!Sub 'arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole']
+      Policies:
+        - PolicyName: feedback
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - {Effect: Allow, Action: dynamodb:PutItem, Resource: !GetAtt Submissions.Arn}
+              - {Effect: Allow, Action: sns:Publish, Resource: !Ref Notify}
+  Feedback:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Handler: index.handler
+      Role: !GetAtt FeedbackRole.Arn
+      Timeout: 10
+      Environment: {Variables: {TABLE: !Ref Submissions, TOPIC: !Ref Notify}}
+      Code:
+        ZipFile: |
+          import base64, json, os, re, time, uuid
+          import boto3
+
+          LIMITS = {"standard": 200, "details": 4000, "source": 500, "name": 100, "email": 200}
+
+          def reply(code, text):
+              return {"statusCode": code, "headers": {"content-type": "application/json"}, "body": json.dumps({"message": text})}
+
+          def handler(event, context):
+              raw = event.get("body") or ""
+              if event.get("isBase64Encoded"):
+                  raw = base64.b64decode(raw).decode("utf-8", "replace")
+              if len(raw) > 20000:
+                  return reply(413, "Too long")
+              try:
+                  data = json.loads(raw)
+                  assert isinstance(data, dict)
+              except Exception:
+                  return reply(400, "Not valid")
+              if data.get("website"):
+                  return reply(200, "Received")
+              item = {}
+              for key, size in LIMITS.items():
+                  value = str(data.get(key) or "").strip()
+                  if key != "details":
+                      value = re.sub(r"\s+", " ", value)
+                  if len(value) > size:
+                      return reply(400, key + " is too long")
+                  item[key] = value
+              kind = data.get("kind")
+              if kind not in ("correction", "new-standard") or not item["standard"] or len(item["details"]) < 10:
+                  return reply(400, "Missing details")
+              if item["source"] and not re.match(r"https?://", item["source"]):
+                  return reply(400, "The source must be a web link")
+              ident = time.strftime("%Y%m%d-") + uuid.uuid4().hex[:8]
+              now = int(time.time())
+              item.update(id=ident, kind=kind, received=now, expires=now + 180 * 86400)
+              boto3.resource("dynamodb").Table(os.environ["TABLE"]).put_item(Item=item)
+              body = "\n".join([
+                  "New submission to the Quantum Standards Zoo. Everything below was typed by a visitor.", "",
+                  "ID: " + ident, "Kind: " + kind, "Standard: " + item["standard"], "Source: " + (item["source"] or "none"),
+                  "Name: " + (item["name"] or "not given"), "Email: " + (item["email"] or "not given"), "", "Details:", item["details"]])
+              boto3.client("sns").publish(TopicArn=os.environ["TOPIC"], Subject="[QSZ submission] " + ident, Message=body)
+              return reply(200, "Received")
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties: {Name: !Sub '${AWS::StackName}-feedback', ProtocolType: HTTP}
+  ApiStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings: {ThrottlingRateLimit: 2, ThrottlingBurstLimit: 5}
+  ApiIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties: {ApiId: !Ref Api, IntegrationType: AWS_PROXY, IntegrationUri: !GetAtt Feedback.Arn, PayloadFormatVersion: '2.0'}
+  ApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties: {ApiId: !Ref Api, RouteKey: POST /api/feedback, Target: !Sub 'integrations/${ApiIntegration}'}
+  ApiPermission:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !Ref Feedback, Action: lambda:InvokeFunction, Principal: apigateway.amazonaws.com, SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*'}
+Outputs:
+  BucketName: {Value: !Ref Bucket}
+  DistributionId: {Value: !Ref Distribution}
+  SiteUrl: {Value: !If [HasDomain, !Sub 'https://${DomainName}', !Sub 'https://${Distribution.DomainName}']}
+  DeployRoleArn: {Condition: HasRepo, Value: !GetAtt DeployRole.Arn}

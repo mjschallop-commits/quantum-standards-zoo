@@ -1,0 +1,18 @@
+[
+{"cadence":"daily","name":"ITU quantum information technology standards database","url":"https://www.itu.int/itu-t/landscape/?topic=tx467&group=g&search_text=","look_for":"Total count (196 on 2026-12-19), new entries, drafts that moved to In force"},
+{"cadence":"daily","name":"NIST post-quantum cryptography project","url":"https://csrc.nist.gov/projects/post-quantum-cryptography","look_for":"Draft or final FIPS 206 (FN-DSA) and FIPS 207 (HQC), new publications"},
+{"cadence":"daily","name":"IETF Datatracker: pure ML-KEM in TLS 1.3","url":"https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem/","look_for":"RFC number once published"},
+{"cadence":"daily","name":"ETSI QKD specifications store","url":"https://www.etsi.org/deliver/etsi_gs/QKD/001_099/","look_for":"New numbers 021 to 024, newer versions"},
+{"cadence":"weekly","name":"ISO list of IEC/ISO JTC 3 projects","url":"https://www.iso.org/committee/10138914/x/catalogue/p/0/u/1/w/0/d/0","look_for":"New projects and stage code changes"},
+{"cadence":"weekly","name":"ISO list for JSC 3A quantum computing","url":"https://www.iso.org/committee/12010875.html","look_for":"New projects and stage code changes"},
+{"cadence":"weekly","name":"CEN-CENELEC quantum technologies","url":"https://www.cencenelec.eu/areas-of-work/cen-cenelec-topics/quantum-technologies/","look_for":"Publications, numbers for unnumbered work items"},
+{"cadence":"weekly","name":"IEEE SA Standards Board approvals","url":"https://standards.ieee.org/about/sasb/sba/","look_for":"Any action naming quantum: new, approved, withdrawn"},
+{"cadence":"weekly","name":"IEEE quantum standards activities","url":"https://saforms.ieee.org/initiatives/quantum-standards-activities","look_for":"Status of P1913, P3172 and P7131, all unconfirmed"},
+{"cadence":"weekly","name":"IRTF Quantum Internet Research Group","url":"https://datatracker.ietf.org/rg/qirg/documents/","look_for":"New drafts and RFCs"},
+{"cadence":"weekly","name":"IETF PQUIP working group","url":"https://datatracker.ietf.org/wg/pquip/documents/","look_for":"New RFCs on post-quantum protocols"},
+{"cadence":"weekly","name":"OpenQASM repository","url":"https://github.com/openqasm/openqasm","look_for":"New versions, governance changes"},
+{"cadence":"weekly","name":"QIR specification","url":"https://github.com/qir-alliance/qir-spec","look_for":"New versions, steering changes"},
+{"cadence":"weekly","name":"Coverage gap: IEC standards on superconducting photon detectors","url":"https://webstore.iec.ch/","look_for":"IEC TC 90 documents on superconducting strip photon detectors"},
+{"cadence":"weekly","name":"Coverage gap: ISO/IEC post-quantum algorithms","url":"https://www.iso.org/committee/45306.html","look_for":"SC 27 work adding post-quantum algorithms such as FrodoKEM and Classic McEliece"},
+{"cadence":"weekly","name":"Coverage gap: national standards","url":"https://www.itu.int/en/ITU-T/jca/qkdn/Pages/default.aspx","look_for":"Official pages for national quantum standards in China, Korea and Japan"}
+]

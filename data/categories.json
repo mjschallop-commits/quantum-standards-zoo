@@ -1,0 +1,146 @@
+{
+ "de-jure": [
+  [
+   "Foundations",
+   [
+    [
+     "terminology",
+     "Terminology",
+     "Shared vocabulary, quantities and introductions."
+    ]
+   ]
+  ],
+  [
+   "Quantum computing",
+   [
+    [
+     "computing",
+     "Architecture and software",
+     "Layer models, programming and hybrid computing."
+    ],
+    [
+     "modular",
+     "Modular interfaces and enabling hardware",
+     "Abstraction layers, control systems, cryogenic modules, cabling and amplifiers."
+    ],
+    [
+     "qubits",
+     "Qubits",
+     "Standards for specific qubit platforms."
+    ],
+    [
+     "performance",
+     "Performance",
+     "Benchmarks and energy efficiency."
+    ]
+   ]
+  ],
+  [
+   "Measurement and sensing",
+   [
+    [
+     "measurement",
+     "Measurement, sources and sensors",
+     "Detectors, photon and electron sources, gravimeters, clocks and magnetometers."
+    ],
+    [
+     "qrng",
+     "Quantum random numbers",
+     "Random number generators and entropy sources."
+    ]
+   ]
+  ],
+  [
+   "Networking",
+   [
+    [
+     "network",
+     "Quantum networks",
+     "Networks that carry quantum states or entanglement."
+    ],
+    [
+     "qkd",
+     "QKD systems and protocols",
+     "Quantum key distribution links, devices and protocols."
+    ],
+    [
+     "qkdn-arch",
+     "QKD networks: architecture and interfaces",
+     "How QKD networks are built, controlled and connected."
+    ],
+    [
+     "qkdn-qos",
+     "QKD networks: service quality and resilience",
+     "Quality of service, dependability and recovery."
+    ],
+    [
+     "qkd-sec",
+     "QKD security and evaluation",
+     "Security requirements, proofs, testing and certification."
+    ]
+   ]
+  ],
+  [
+   "Cryptography",
+   [
+    [
+     "pqc-alg",
+     "Post-quantum algorithms",
+     "Algorithms that resist quantum attack, and guidance on implementing them."
+    ],
+    [
+     "pqc-proto",
+     "Post-quantum protocols and hybrids",
+     "Use in TLS, IPsec, certificates and other protocols."
+    ],
+    [
+     "pqc-mig",
+     "Migration and guidance",
+     "Threat assessment, planning and crypto-agility."
+    ]
+   ]
+  ]
+ ],
+ "de-facto": [
+  [
+   "De facto",
+   [
+    [
+     "df-lang",
+     "Languages and program formats",
+     "How quantum programs are written and exchanged."
+    ],
+    [
+     "df-control",
+     "Device and control interfaces",
+     "How software and classical hardware reach a quantum device."
+    ],
+    [
+     "df-qec",
+     "Error correction",
+     "Codes, experiments and file formats."
+    ],
+    [
+     "df-bench",
+     "Performance benchmarks",
+     "How machines are compared."
+    ],
+    [
+     "df-qubit",
+     "Qubits",
+     "Dominant designs and requirements."
+    ],
+    [
+     "df-net",
+     "Networking",
+     "Protocols and network programming."
+    ],
+    [
+     "df-crypto",
+     "Cryptography",
+     "Widely used implementations."
+    ]
+   ]
+  ]
+ ]
+}
