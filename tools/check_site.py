@@ -19,15 +19,15 @@ with open(D/'data/standards.csv',newline='') as fh:rows=list(csv.DictReader(fh))
 ok([r['id'] for r in rows]==[e['id'] for e in a],'CSV and JSON list different entries')
 locs=[x.text for x in ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 mods=list(ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod'))
-ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+2,'sitemap count is wrong')
+ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+3+len(list((D/'c').glob('*.html'))),'sitemap count is wrong')
 ok({p.stem for p in(D/'s').glob('*.html')}==ids,'entry pages and entries do not match')
 home=(D/'index.html').read_text();ok(home.count('<div class="row"><a href="s/')==len(a)+1,'home page list is incomplete')  # +1 is the script's template
 out={u for e in a for u in[e['url'],e.get('body_url')]+[s[1] for s in e['sources']+e.get('related',[])] if u}
-for p in[D/'index.html',D/'about.html',*sorted((D/'s').glob('*.html'))]:
+for p in[D/'index.html',D/'about.html',D/'faq.html',*sorted((D/'c').glob('*.html')),*sorted((D/'s').glob('*.html'))]:
     t=p.read_text();n=p.relative_to(D);j=re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S)
     ok(len(j)==(0 if p.name=='about.html' else 1),f'{n}: structured data missing')
     for x in j:
-        try:ok('@type' in json.loads(x),f'{n}: structured data has no type')
+        try:ok(all('@type' in y for y in(lambda z:z if isinstance(z,list) else[z])(json.loads(x))),f'{n}: structured data has no type')
         except ValueError:bad.append(f'{n}: structured data does not parse')
     ok(not re.search(r'<!--[A-Z]+-->',t),f'{n}: a placeholder was not filled')
     ok(not re.search(r'[\w.]+@berkeley\.edu',t),f'{n}: the email address is in plain text')

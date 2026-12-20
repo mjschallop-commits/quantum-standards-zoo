@@ -20,5 +20,15 @@ for e in a:
     if e['track']=='de-jure' and not e.get('body_url'):p('missing body_url')
     for u in[e['url']]+([e['body_url']] if e.get('body_url') else [])+[s[1] for s in e['sources']+e.get('related',[])]:
         if not u.startswith('https://') or ' ' in u:p('bad link '+u)
+S={e['id']:e['status'] for e in a};allcats=set().union(*cats.values())
+for f in json.loads((R/'faq.json').read_text()):
+    t=' '.join(f['answer']);ids={m.split('|')[0] for m in re.findall(r'\[\[([^\]]+)\]\]',t)}
+    for k in ids:
+        if k.startswith('c:'):
+            if k[2:] not in allcats:bad.append(f"faq {f['id']}: unknown category {k}")
+        elif k not in S:bad.append(f"faq {f['id']}: unknown entry {k}")
+        elif k not in f['relies_on']:bad.append(f"faq {f['id']}: add {k} to relies_on")
+    for k,v in f['relies_on'].items():
+        if k in S and S[k]!=v:bad.append(f"faq {f['id']}: {k} changed from {v} to {S[k]}. Re-read the answer, correct it if needed, then update relies_on")
 if [x['date'] for x in ch]!=sorted((x['date'] for x in ch),reverse=True):bad.append('changes.json: newest first')
 print('\n'.join(bad) or f'OK: {len(a)} entries');sys.exit(bool(bad))

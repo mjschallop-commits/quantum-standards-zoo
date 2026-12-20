@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-20",
+  "kind": "new",
+  "text": "Added a page of common questions and a page for each category."
+ },
+ {
   "date": "2026-12-19",
   "kind": "correction",
   "text": "Added links to related catalogs on the About page, and further reading on four entries."

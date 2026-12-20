@@ -1,0 +1,186 @@
+[
+ {
+  "id": "what-is-a-quantum-standard",
+  "question": "What is a quantum standard?",
+  "answer": [
+   "A quantum standard is an agreed document or method that lets people build, test, connect or describe quantum technology in the same way. Examples include vocabularies, interfaces, security requirements, test methods and cryptographic algorithms.",
+   "This catalog covers quantum computing, communications and sensing. It also covers post-quantum cryptography, which runs on ordinary computers but exists because of the threat from quantum ones."
+  ],
+  "relies_on": {}
+ },
+ {
+  "id": "formal-vs-de-facto",
+  "question": "What is the difference between a de jure and a de facto quantum standard?",
+  "answer": [
+   "A de jure, or formal, standard comes from a recognized standards body such as ISO, IEC, ITU, ETSI, IEEE or NIST. A de facto standard is one the field treats as a common reference although no standards body requires it.",
+   "For example, [[fips-203]] is a formal standard and [[df-openqasm]] is a de facto one. One can become the other: the hybrid key exchange in [[rfc-10024]] was already widely deployed before the IETF published it."
+  ],
+  "relies_on": {
+   "fips-203": "Published",
+   "df-openqasm": "Established",
+   "rfc-10024": "Published"
+  }
+ },
+ {
+  "id": "how-many",
+  "question": "How many quantum standards are there?",
+  "answer": [
+   "As of {{date}}, this catalog lists {{formal}} formal standards and projects: {{published}} published, {{development}} in development, {{approved}} approved but not yet published, and {{withdrawn}} withdrawn. It also lists {{defacto}} de facto standards. The total includes technical reports and early projects, which carry less weight than full standards. The catalog has known gaps, such as most national standards, so the true number is higher."
+  ],
+  "relies_on": {}
+ },
+ {
+  "id": "who-makes-them",
+  "question": "Which organizations develop quantum standards?",
+  "answer": [
+   "The bodies with the most entries in this catalog are {{bodies}}. National bodies also publish quantum standards, but few are listed here yet."
+  ],
+  "relies_on": {}
+ },
+ {
+  "id": "jtc3",
+  "question": "What is IEC/ISO JTC 3?",
+  "answer": [
+   "IEC/ISO JTC 3 is the joint committee that IEC and ISO set up for quantum technologies. Its projects in this catalog include a general vocabulary ([[iec-iso-63655]]) and hardware benchmarking for quantum computers ([[iec-iso-63712]]). It is separate from ISO/IEC JTC 1, which covers information technology and whose subcommittee SC 27 handles security, including the evaluation of quantum key distribution."
+  ],
+  "relies_on": {
+   "iec-iso-63655": "In development",
+   "iec-iso-63712": "In development"
+  }
+ },
+ {
+  "id": "pqc-standards",
+  "question": "What are the NIST post-quantum cryptography standards?",
+  "answer": [
+   "NIST published three in August 2024. [[fips-203]] specifies ML-KEM for establishing shared keys. [[fips-204]] specifies ML-DSA for digital signatures. [[fips-205]] specifies SLH-DSA, a signature scheme based only on hash functions.",
+   "Two more are in development: FN-DSA, based on Falcon ([[fips-206-planned|details]]), and HQC, a backup to ML-KEM ([[fips-207-planned|details]]). NIST's approach to moving away from older algorithms is in [[nist-ir-8547]]."
+  ],
+  "relies_on": {
+   "fips-203": "Published",
+   "fips-204": "Published",
+   "fips-205": "Published",
+   "fips-206-planned": "In development",
+   "fips-207-planned": "In development",
+   "nist-ir-8547": "Published"
+  }
+ },
+ {
+  "id": "pqc-vs-qkd",
+  "question": "What is the difference between post-quantum cryptography and quantum key distribution?",
+  "answer": [
+   "Post-quantum cryptography (PQC) uses mathematical algorithms designed to resist attack by quantum computers. It runs on ordinary computers and networks. Quantum key distribution (QKD) uses quantum states of light to share keys and needs special hardware.",
+   "Their standards come from different places. NIST and the IETF lead on PQC. ITU-T and ETSI have published most of the QKD documents in this catalog."
+  ],
+  "relies_on": {}
+ },
+ {
+  "id": "qkd-standards",
+  "question": "What are the main standards for quantum key distribution (QKD)?",
+  "answer": [
+   "For QKD networks, start with [[itu-t-y-3800]], an overview, then [[itu-t-y-3801]] for requirements and [[itu-t-y-3802]] for architecture. For security, see [[itu-t-x-1710]], the two-part [[iso-iec-23837-1-2023]] and [[iso-iec-23837-2-2023]], and [[etsi-gs-qkd-016]], a Common Criteria protection profile. For delivering keys to applications, see [[etsi-gs-qkd-014]].",
+   "Browse all entries on [[c:qkd|QKD systems]], [[c:qkdn-arch|QKD networks]] and [[c:qkd-sec|QKD security]]."
+  ],
+  "relies_on": {
+   "itu-t-y-3800": "Published",
+   "itu-t-y-3801": "Published",
+   "itu-t-y-3802": "Published",
+   "itu-t-x-1710": "Published",
+   "iso-iec-23837-1-2023": "Published",
+   "iso-iec-23837-2-2023": "Published",
+   "etsi-gs-qkd-016": "Published",
+   "etsi-gs-qkd-014": "Published"
+  }
+ },
+ {
+  "id": "quantum-computing-standards",
+  "question": "Are there standards for quantum computers?",
+  "answer": [
+   "Yes, but there are far fewer than for QKD or post-quantum cryptography. Published examples are [[iso-iec-4879-2024]], a vocabulary, and [[cen-clc-tr-18202-2025]], a layer model of a gate-based quantum computer. Work in development includes [[pren-18470]] on linking quantum computers with high-performance computing.",
+   "Several IEEE projects were withdrawn before a standard was published, including [[ieee-p3120]] on architecture and [[ieee-p3185]] on hybrid computing. Much everyday practice rests on de facto standards such as [[df-openqasm]]."
+  ],
+  "relies_on": {
+   "iso-iec-4879-2024": "Published",
+   "cen-clc-tr-18202-2025": "Published",
+   "pren-18470": "In development",
+   "ieee-p3120": "Withdrawn",
+   "ieee-p3185": "Withdrawn",
+   "df-openqasm": "Established"
+  }
+ },
+ {
+  "id": "benchmarking",
+  "question": "Is there a standard way to benchmark quantum computers?",
+  "answer": [
+   "This catalog lists no published formal standard for benchmarking quantum computers. [[iec-iso-63712]] and [[prcen-clc-tr-18437]] are in development, and the IEEE project [[ieee-p7131]] was withdrawn.",
+   "In practice, people use de facto methods such as [[df-rb]], [[df-qv]] and [[df-clops]]. See all [[c:df-bench|benchmarking entries]]."
+  ],
+  "relies_on": {
+   "iec-iso-63712": "In development",
+   "prcen-clc-tr-18437": "In development",
+   "ieee-p7131": "Withdrawn",
+   "df-rb": "Established",
+   "df-qv": "Established",
+   "df-clops": "Widely used"
+  }
+ },
+ {
+  "id": "openqasm",
+  "question": "Is OpenQASM an official standard?",
+  "answer": [
+   "No standards body in this catalog has adopted OpenQASM as a formal standard. It is listed as an Established de facto standard, because several independent organizations use it and it has a public specification. See [[df-openqasm]]."
+  ],
+  "relies_on": {
+   "df-openqasm": "Established"
+  }
+ },
+ {
+  "id": "pqc-internet",
+  "question": "Which internet standards support post-quantum cryptography?",
+  "answer": [
+   "The IETF has published post-quantum RFCs for several protocols: [[rfc-10024]] for TLS 1.3, [[rfc-10042]] for SSH, [[rfc-9980]] for OpenPGP, and [[rfc-9881]] and [[rfc-9935]] for X.509 certificates. The SSH document is Informational, so it is not a formal IETF standard.",
+   "See all [[c:pqc-proto|post-quantum protocol entries]]."
+  ],
+  "relies_on": {
+   "rfc-10024": "Published",
+   "rfc-10042": "Published",
+   "rfc-9980": "Published",
+   "rfc-9881": "Published",
+   "rfc-9935": "Published"
+  }
+ },
+ {
+  "id": "qrng",
+  "question": "Are there standards for quantum random number generators?",
+  "answer": [
+   "Yes. [[itu-t-x-1702]] defines a general architecture, and [[etsi-tr-104-171]] gives implementation guidelines. IEC/ISO JTC 3 is preparing an overview, [[iec-iso-tr-63744]], and a report on testing randomness, [[iec-iso-tr-63742]]."
+  ],
+  "relies_on": {
+   "itu-t-x-1702": "Published",
+   "etsi-tr-104-171": "Published",
+   "iec-iso-tr-63744": "In development",
+   "iec-iso-tr-63742": "In development"
+  }
+ },
+ {
+  "id": "vocabulary",
+  "question": "Where can I find standard definitions of quantum terms?",
+  "answer": [
+   "For quantum computing, use [[iso-iec-4879-2024]]. For QKD, use [[etsi-gr-qkd-007]]. For hybrid post-quantum schemes, use [[rfc-9794]]. A general vocabulary for all quantum technologies, [[iec-iso-63655]], is in development."
+  ],
+  "relies_on": {
+   "iso-iec-4879-2024": "Published",
+   "etsi-gr-qkd-007": "Published",
+   "rfc-9794": "Published",
+   "iec-iso-63655": "In development"
+  }
+ },
+ {
+  "id": "how-current",
+  "question": "How current is this catalog, and can I reuse it?",
+  "answer": [
+   "Watched sources are checked daily and weekly, and each entry shows the date it was last checked. The catalog was last updated on {{date}}. Always confirm against the official source before relying on an entry.",
+   "The data and text are free to reuse with credit under [CC BY 4.0](about.html#copyright). Download them as [CSV](data/standards.csv) or [JSON](data/standards.json), and see [how to cite](about.html#citation). To report an error, use the [contact page](index.html#contact)."
+  ],
+  "relies_on": {}
+ }
+]

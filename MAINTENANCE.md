@@ -40,6 +40,9 @@ Open each `daily` page in `data/watchlist.json`. Compare it with the entries it 
 `id, track (de-jure | de-facto), designation, title, org, committee, type, status, date, category, description, url, body_url, sources [[name, link]], note, checked`. De facto entries also need `basis`. Optional `related [[name, link]]` is further reading, such as a page on the Error Correction Zoo or Qubit Zoo. It is never evidence for an entry, and text is never copied from it.
 Formal status: Published, Approved (final approval given, not yet published), In development, Withdrawn, Status unconfirmed. De facto status: Established, Widely used, Emerging. Categories are in `data/categories.json`.
 
+## Questions page
+`data/faq.json` holds the common questions. `[[entry-id]]` links an entry, `[[c:category]]` links a category, and `{{formal}}` and similar are filled in by the build. `relies_on` records the status each answer assumes. If an entry's status changes, the validator stops until the answer has been re-read, corrected if needed, and `relies_on` updated. Make only that correction without approval. New questions or other rewording are proposals.
+
 ## Publish
 The workflow also runs `tools/check_site.py --links`. A broken page, data file or sitemap stops publishing. A dead outside link only gives a warning, listed in the run summary; the weekly check should fix those.
 
