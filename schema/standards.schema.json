@@ -108,6 +108,25 @@
       "checked": {
         "type": "string",
         "format": "date"
+      },
+      "related": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string",
+              "pattern": "^https://\\S+$"
+            }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "description": "Optional further reading elsewhere. Not used as evidence for the entry."
       }
     }
   }

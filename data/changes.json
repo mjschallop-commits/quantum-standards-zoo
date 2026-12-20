@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-19",
+  "kind": "correction",
+  "text": "Added links to related catalogs on the About page, and further reading on four entries."
+ },
+ {
+  "date": "2026-12-19",
   "kind": "new",
   "text": "Added RFC 9980 (post-quantum OpenPGP) and two IETF drafts: post-quantum algorithms for HPKE, and guidance for constrained devices. RFC 10042 now links to its working group."
  },

@@ -18,7 +18,7 @@ for e in a:
     if not re.fullmatch(r'\d{4}-\d\d-\d\d',e['checked']):p('bad checked date')
     if e['track']=='de-facto' and (not e.get('basis') or len(e['sources'])<1):p('de facto entry needs a basis and a source')
     if e['track']=='de-jure' and not e.get('body_url'):p('missing body_url')
-    for u in[e['url']]+([e['body_url']] if e.get('body_url') else [])+[s[1] for s in e['sources']]:
+    for u in[e['url']]+([e['body_url']] if e.get('body_url') else [])+[s[1] for s in e['sources']+e.get('related',[])]:
         if not u.startswith('https://') or ' ' in u:p('bad link '+u)
 if [x['date'] for x in ch]!=sorted((x['date'] for x in ch),reverse=True):bad.append('changes.json: newest first')
 print('\n'.join(bad) or f'OK: {len(a)} entries');sys.exit(bool(bad))

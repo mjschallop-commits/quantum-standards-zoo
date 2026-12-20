@@ -22,7 +22,7 @@ mods=list(ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitem
 ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+2,'sitemap count is wrong')
 ok({p.stem for p in(D/'s').glob('*.html')}==ids,'entry pages and entries do not match')
 home=(D/'index.html').read_text();ok(home.count('<div class="row"><a href="s/')==len(a)+1,'home page list is incomplete')  # +1 is the script's template
-out={u for e in a for u in[e['url'],e.get('body_url')]+[s[1] for s in e['sources']] if u}
+out={u for e in a for u in[e['url'],e.get('body_url')]+[s[1] for s in e['sources']+e.get('related',[])] if u}
 for p in[D/'index.html',D/'about.html',*sorted((D/'s').glob('*.html'))]:
     t=p.read_text();n=p.relative_to(D);j=re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S)
     ok(len(j)==(0 if p.name=='about.html' else 1),f'{n}: structured data missing')

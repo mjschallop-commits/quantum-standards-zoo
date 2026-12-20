@@ -37,7 +37,7 @@ Open each `daily` page in `data/watchlist.json`. Compare it with the entries it 
 4. Try to confirm every entry marked Status unconfirmed.
 
 ## Entry fields
-`id, track (de-jure | de-facto), designation, title, org, committee, type, status, date, category, description, url, body_url, sources [[name, link]], note, checked`. De facto entries also need `basis`.
+`id, track (de-jure | de-facto), designation, title, org, committee, type, status, date, category, description, url, body_url, sources [[name, link]], note, checked`. De facto entries also need `basis`. Optional `related [[name, link]]` is further reading, such as a page on the Error Correction Zoo or Qubit Zoo. It is never evidence for an entry, and text is never copied from it.
 Formal status: Published, Approved (final approval given, not yet published), In development, Withdrawn, Status unconfirmed. De facto status: Established, Widely used, Emerging. Categories are in `data/categories.json`.
 
 ## Publish
