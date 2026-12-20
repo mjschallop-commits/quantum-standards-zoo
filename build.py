@@ -12,7 +12,8 @@ subprocess.run([sys.executable,R/'tools/validate.py'],check=True)
 shutil.rmtree(D,ignore_errors=True);(D/'s').mkdir(parents=True)
 shutil.copytree(R/'data',D/'data',ignore=shutil.ignore_patterns('proposals.json','watchlist.json','faq.json'))
 shutil.copy(R/'schema/standards.schema.json',D/'data');shutil.copytree(R/'src/fonts',D/'fonts')
-for f in('style.css','favicon.svg','favicon.ico','og.png'):shutil.copy(R/'src'/f,D)
+for f in('style.css','favicon.svg','favicon.ico','og.png','BingSiteAuth.xml'):  # BingSiteAuth.xml verifies the site with Bing Webmaster Tools; keep it
+    shutil.copy(R/'src'/f,D)
 load=lambda f:json.loads((R/'data'/f).read_text())
 a,c,log,faq=load('standards.json'),load('categories.json'),load('changes.json'),load('faq.json')
 cats=[(x[0],x[1],x[2],t) for t in c for g in c[t] for x in g[1]];N={x[0]:x[1] for x in cats}
