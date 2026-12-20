@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: If you use this catalog, please cite it as below.
 title: Quantum Standards Zoo
 type: dataset
+license: CC-BY-4.0
 authors:
   - family-names: Schallop
     given-names: Michael J.

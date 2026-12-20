@@ -57,7 +57,7 @@
 #fb input:not([type=radio]),#fb select,#fb textarea{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400}#fb textarea{min-height:150px;resize:vertical}
 #fb fieldset{border:0;padding:0;margin:0}#fb fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400}#fb input[type=radio]{width:20px;height:20px;accent-color:var(--strip)}#fb button{border:0;cursor:pointer;justify-self:start;min-height:46px}#fb button:disabled{opacity:.6}.hp{position:absolute;left:-9999px}#fbmsg{font-weight:600;margin:0}
 </style>
-<div class="band"><div class="in"><div class="entry"><h1>Contact</h1><p>Report an error in an entry, or suggest a quantum standard that should be listed. Submissions are checked against official sources, and the editor approves every change before it is made.</p><p class="gh">This form opens a draft on GitHub with your text filled in. You need a free GitHub account, and <strong>your submission and GitHub username will be public</strong>. Nothing is sent until you press the submit button on GitHub. See <a href="about.html#privacy">Privacy</a>.</p>
+<div class="band"><div class="in"><div class="entry"><h1>Contact</h1><p>Report an error in an entry, or suggest a quantum standard that should be listed. Submissions are checked against official sources, and the editor approves every change before it is made.</p><p class="gh">Fill in the form, then choose how to send it. <strong>GitHub</strong> needs a free account, and your submission and username will be public. <strong>Email</strong> opens a draft in your own email program, addressed to <a href="mailto:michael.schallop@berkeley.edu">michael.schallop@berkeley.edu</a>. Nothing is sent until you send it there. See <a href="about.html#privacy">Privacy</a>.</p>
 <form id="fb"><fieldset><legend>What is this about?</legend><label><input type="radio" name="kind" id="k-fix" value="correction" checked>A correction to a listed standard</label><label><input type="radio" name="kind" id="k-new" value="new-standard">A standard to add</label></fieldset>
 <label for="f-entry" id="l-entry">Standard<input id="f-entry" list="names" maxlength="200" required autocomplete="off" placeholder="Start typing a number or name"></label><datalist id="names"></datalist>
 <label for="f-text">Details<small id="h-text">What is wrong, and what should it say?</small><textarea id="f-text" minlength="10" maxlength="4000" required></textarea></label>
@@ -65,7 +65,7 @@
 <label class="api" for="f-name">Your name<small>Optional</small><input id="f-name" maxlength="100" autocomplete="name"></label>
 <label class="api" for="f-mail">Your email<small>Optional. Used only to ask you about this submission.</small><input id="f-mail" type="email" maxlength="200" autocomplete="email"></label>
 <label class="hp" aria-hidden="true">Leave this empty<input id="f-web" tabindex="-1" autocomplete="off"></label>
-<button class="go" id="fbgo">Continue to GitHub</button><p id="fbmsg" role="status"></p></form></div></div></div></section>
+<div class="gh" style="display:flex;flex-wrap:wrap;gap:0 12px"><button class="go" name="via" value="github">Continue on GitHub</button><button class="go" name="via" value="email">Continue by email</button></div><button class="go api" id="fbgo">Send</button><p id="fbmsg" role="status"></p></form></div></div></div></section>
 </main>
 <!--FOOTER-->
 <script>{
@@ -74,12 +74,13 @@ const K={Published:'p',Approved:'a','In development':'d',Withdrawn:'w','Status u
 const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),D=s=>{const[y,m,d]=String(s||'').split('-');return!y?'':(d?+d+' ':'')+(m?M[m-1]+' ':'')+y};
 const U=u=>/^https?:/.test(u)?E(u):'#';
 const API=document.documentElement.dataset.form=='api',REPO='https://github.com/mjschallop-commits/quantum-standards-zoo';
-if(API){document.querySelector('.gh').remove();$('fbgo').textContent='Send'}else document.querySelectorAll('.api').forEach(x=>x.remove());
+if(API){document.querySelectorAll('.gh').forEach(x=>x.remove())}else document.querySelectorAll('.api').forEach(x=>x.remove());
 function kind(){const n=$('k-new').checked;$('l-entry').firstChild.data=n?'Name or number of the standard':'Standard';n?$('f-entry').removeAttribute('list'):$('f-entry').setAttribute('list','names');$('h-text').textContent=n?'What does it cover, who maintains it, and why should it be listed? For a de facto standard, say who uses it.':'What is wrong, and what should it say?'}
 $('k-fix').onchange=$('k-new').onchange=kind;
-$('fb').onsubmit=async ev=>{ev.preventDefault();const b=$('fbgo'),m=$('fbmsg');if(b.disabled)return;
+$('fb').onsubmit=async ev=>{ev.preventDefault();const b=$('fbgo'),m=$('fbmsg');if(b?.disabled)return;
  const d={kind:$('k-new').checked?'new-standard':'correction',standard:$('f-entry').value.trim(),details:$('f-text').value.trim(),source:$('f-src').value.trim(),name:$('f-name')?.value.trim(),email:$('f-mail')?.value.trim(),website:$('f-web').value};
  if(d.details.length<10){m.textContent='Please add a little more detail.';return}
+ if(!API&&ev.submitter?.value=='email'){const u='mailto:michael.schallop@berkeley.edu?subject='+encodeURIComponent('[QSZ submission] '+(d.kind=='correction'?'Correction: ':'New standard: ')+d.standard)+'&body='+encodeURIComponent(`Standard: ${d.standard}\r\n\r\n${d.details}\r\n\r\nSource: ${d.source||'none given'}`);location.href=u;m.innerHTML=`A draft should open in your email program. If not, <a href="${E(u)}">open the draft</a> or write to michael.schallop@berkeley.edu.`;return}
  if(!API){const u=new URL(REPO+'/issues/new');u.search=new URLSearchParams({template:d.kind+'.yml',title:(d.kind=='correction'?'Correction: ':'New standard: ')+d.standard,standard:d.standard,details:d.details,source:d.source});
   const w=open(u,'_blank');if(w)w.opener=null;m.innerHTML=(w?'A draft opened on GitHub. Submit it there to finish. ':'Your browser blocked the new tab. ')+`<a href="${E(u)}">Open the draft</a>`;return}
  b.disabled=true;m.textContent='Sending…';

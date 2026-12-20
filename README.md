@@ -21,4 +21,5 @@ Use the [contact page](https://quantumstandardszoo.org/#contact) or open an issu
 
 Not affiliated with any standards body. Not legal or compliance advice. See [About and legal](https://quantumstandardszoo.org/about.html).
 
-Copyright (C) 2026 Michael J. Schallop
+## License
+Copyright (C) 2026 Michael J. Schallop. The catalog data and text (`data/`, and the words on the site) are licensed under [CC BY 4.0](LICENSE-DATA.txt). The code is licensed under the [MIT License](LICENSE). The fonts in `src/fonts/` have their own SIL Open Font License. None of these cover the standards themselves, or the names and marks of other organizations.

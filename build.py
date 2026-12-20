@@ -36,7 +36,7 @@ def footer(h):
     up=h[:-10] if h else ''
     return f'''<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail. Not legal or compliance advice. Last updated {date(last)}.
 <p class="foot2"><a href="{h}#changes">Changes</a><a href="{h}#cite">How to cite</a><a href="{up}about.html">About and legal</a><a href="{up}about.html#privacy">Privacy</a><a href="{up}data/standards.csv" download>Download CSV</a><a href="{up}data/standards.json">JSON</a><a href="{REPO}">GitHub</a></p>
-<p class="foot"><a href="{h}#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop</span></p></div></footer>'''
+<p class="foot"><a href="{h}#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop. Data and text: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p></div></footer>'''
 def page(title,desc,path,body,extra=''):
     up='../' if '/' in path else '';h=up+'index.html'
     return f'''<!DOCTYPE html>
@@ -57,7 +57,7 @@ for e in a:
     (D/'s'/(e['id']+'.html')).write_text(page(e['designation'],e['description'],f"s/{e['id']}.html",body,ld(t)))
 # About page
 priv=('''<p>The site runs on Amazon Web Services. A contact form submission, with your name and email if you give them, goes to the editor and is deleted from the site's database after 180 days. A copy stays in the editor's email. Your details are used only to ask about your submission and are never published.</p>''' if API else
- f'''<p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains.</p><p>The contact form runs in your browser and opens a draft on GitHub. If you submit it there, your text and GitHub username are public and stay public until the issue is deleted. Submissions are read with the help of an AI assistant and checked against official sources. The catalog's files do not record who sent one.</p>''')
+ f'''<p>The site is hosted on GitHub Pages. GitHub logs visitors' IP addresses for security, as its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> explains.</p><p>The contact form runs in your browser. It opens a draft on GitHub or in your own email program, and nothing is sent until you send it there. If you submit on GitHub, your text and GitHub username are public and stay public until the issue is deleted. Submissions are read with the help of an AI assistant and checked against official sources. If you email instead, your message goes to the editor's university mailbox and your address is not published. The catalog's files do not record who sent a submission.</p>''')
 (D/'about.html').write_text(page('About and legal','Who runs the Quantum Standards Zoo, its legal notices and its privacy practices.','about.html',(R/'src/about.html').read_text().replace('<!--PRIVACY-->',priv)))
 # Home page: the list is in the HTML, so it works without JavaScript
 J=[e for e in a if e['track']=='de-jure'];n=lambda s:sum(e['status']==s for e in J)
@@ -67,7 +67,7 @@ for i,nm,d,t in cats:
     x=[e for e in a if e['category']==i]
     if x:rows+=f'<h2 class="grp">{E(nm)}{" (de facto)" if t=="de-facto" else ""}</h2><p class="gd">{E(d)}</p>'+''.join(f'<div class="row"><a href="s/{e["id"]}.html">{E(e["designation"])}</a><div>{"" if e["title"]==e["designation"] else "<p>"+E(e["title"])+"</p>"}<p>{E(e["description"])}</p></div><div>{pill(e)}<br>{date(e["date"]) or "No date"}</div></div>' for e in x)
 desc='An independent catalog of formal and de facto quantum standards, with descriptions, status and links to official sources.'
-data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':'QuantumStandardsZoo','description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'dateModified':last,'isAccessibleForFree':True,'keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
+data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':'QuantumStandardsZoo','description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'dateModified':last,'isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
 h=(R/'src/index.html').read_text()
 logs='';prev=''
 for x in log:

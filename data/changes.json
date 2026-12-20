@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-19",
+  "kind": "correction",
+  "text": "The catalog data and text are now licensed under CC BY 4.0, and the code under the MIT License. Submissions can also be sent by email."
+ },
+ {
+  "date": "2026-12-19",
   "kind": "new",
   "text": "Added RFC 10073 (composite ML-DSA certificates), RFC 10042 (hybrid ML-KEM for SSH), OASIS PKCS #11 v3.2 and NIST CSWP 39upd1 (crypto agility)."
  },
