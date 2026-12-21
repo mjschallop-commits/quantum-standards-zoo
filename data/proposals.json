@@ -1,1 +1,261 @@
-[]
+[
+ {
+  "id": "P-2026-001",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "",
+   "sources": [
+    [
+     "IETF Datatracker record",
+     "https://datatracker.ietf.org/doc/rfc10033/"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "id": "rfc-10033",
+   "designation": "RFC 10033",
+   "title": "Hash-Based Signatures: State and Backup Management",
+   "org": "IETF/IRTF",
+   "committee": "IETF PQUIP",
+   "type": "RFC",
+   "status": "Published",
+   "date": "2026-09",
+   "category": "pqc-alg",
+   "description": "Informational guidance on keeping track of the one-time keys used by stateful hash-based signature schemes such as LMS and XMSS, including how to back them up without reusing a key.",
+   "url": "https://www.rfc-editor.org/info/rfc10033",
+   "body_url": "https://datatracker.ietf.org/wg/pquip/about/"
+  },
+  "reason": "Published as an Informational RFC in September 2026 by the PQUIP working group (formerly draft-ietf-pquip-hbs-state). It is not yet listed. Category could also be pqc-mig.",
+  "source": "https://datatracker.ietf.org/doc/rfc10033/",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-002",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "Adopted by the IRTF Quantum Internet Research Group; revision 02 of July 2026. IRTF documents have no formal standing in the IETF standards process.",
+   "sources": [],
+   "checked": "2026-12-21",
+   "id": "draft-irtf-qirg-qi-multiplane-arch",
+   "designation": "draft-irtf-qirg-qi-multiplane-arch",
+   "title": "A Multiplane Architecture Proposal for the Quantum Internet",
+   "org": "IETF/IRTF",
+   "committee": "IRTF QIRG",
+   "type": "Internet-Draft",
+   "status": "In development",
+   "date": "2026-07",
+   "category": "network",
+   "description": "Research group draft that proposes a reference model for the Quantum Internet built from separate planes, as a frame for placing its protocols and applications.",
+   "url": "https://datatracker.ietf.org/doc/draft-irtf-qirg-qi-multiplane-arch/",
+   "body_url": "https://datatracker.ietf.org/rg/qirg/about/"
+  },
+  "reason": "Listed on the QIRG documents page as an IRTF-stream draft (replacing draft-lopez-qirg-qi-multiplane-arch), last updated 3 July 2026. Not yet listed. Two individual QIRG drafts on the same page (draft-cacciapuoti-qirg-quantum-native-architecture, draft-chen-qirg-srv6-qkd-relay-framework) were not proposed because they have not been adopted.",
+  "source": "https://datatracker.ietf.org/rg/qirg/documents/",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-003",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "Initial public draft dated 13 April 2026.",
+   "sources": [
+    [
+     "NIST PQC publications list",
+     "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "id": "sp-800-230",
+   "designation": "SP 800-230 (initial public draft)",
+   "title": "Additional SLH-DSA Parameter Sets for Limited Signature Use Cases",
+   "org": "NIST",
+   "committee": "ITL / CSRC",
+   "type": "Special Publication",
+   "status": "In development",
+   "date": "2026-04",
+   "category": "pqc-alg",
+   "description": "Draft NIST guidance adding SLH-DSA parameter sets for uses where a key signs only a limited number of messages.",
+   "url": "https://csrc.nist.gov/pubs/sp/800/230/ipd",
+   "body_url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+  },
+  "reason": "Shown as a draft on NIST's post-quantum publications list (13 April 2026); named on the watchlist as not yet listed.",
+  "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-004",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "Initial public draft dated 17 April 2026.",
+   "sources": [
+    [
+     "NIST PQC publications list",
+     "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "id": "sp-800-133r3",
+   "designation": "SP 800-133 Rev. 3 (initial public draft)",
+   "title": "Recommendation for Cryptographic Key Generation",
+   "org": "NIST",
+   "committee": "ITL / CSRC",
+   "type": "Special Publication",
+   "status": "In development",
+   "date": "2026-04",
+   "category": "pqc-mig",
+   "description": "Draft revision of NIST's guidance on generating cryptographic keys, listed by NIST among its post-quantum publications.",
+   "url": "https://csrc.nist.gov/pubs/sp/800/133/r3/ipd",
+   "body_url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+  },
+  "reason": "Shown as a draft on NIST's post-quantum publications list (17 April 2026); named on the watchlist as not yet listed. Owner may prefer to leave it out if general key-generation guidance is out of scope.",
+  "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-005",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "Final version dated 14 May 2026.",
+   "sources": [
+    [
+     "NIST PQC publications list",
+     "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "id": "nist-ir-8610",
+   "designation": "NIST IR 8610",
+   "title": "Status Report on the Second Round of the Additional Digital Signature Schemes for the NIST Post-Quantum Cryptography Standardization Process",
+   "org": "NIST",
+   "committee": "ITL / CSRC",
+   "type": "Interagency Report",
+   "status": "Published",
+   "date": "2026-05",
+   "category": "pqc-alg",
+   "description": "NIST's report explaining which additional signature candidates advanced past the second round and why.",
+   "url": "https://csrc.nist.gov/pubs/ir/8610/final",
+   "body_url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+  },
+  "reason": "Final status report on NIST's post-quantum publications list (14 May 2026), not yet listed. Supports the existing nist-additional-signatures entry.",
+  "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-006",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "Final version dated 11 March 2025.",
+   "sources": [
+    [
+     "NIST PQC publications list",
+     "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications"
+    ]
+   ],
+   "checked": "2026-12-21",
+   "id": "nist-ir-8545",
+   "designation": "NIST IR 8545",
+   "title": "Status Report on the Fourth Round of the NIST Post-Quantum Cryptography Standardization Process",
+   "org": "NIST",
+   "committee": "ITL / CSRC",
+   "type": "Interagency Report",
+   "status": "Published",
+   "date": "2025-03",
+   "category": "pqc-alg",
+   "description": "NIST's report on the fourth round of its post-quantum key establishment process, which selected HQC for standardization.",
+   "url": "https://csrc.nist.gov/pubs/ir/8545/final",
+   "body_url": "https://csrc.nist.gov/projects/post-quantum-cryptography"
+  },
+  "reason": "Final status report on NIST's post-quantum publications list (11 March 2025), not yet listed. Supports the existing fips-207-planned (HQC) entry.",
+  "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-007",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "",
+   "sources": [],
+   "checked": "2026-12-21",
+   "id": "gsma-pq-03",
+   "designation": "GSMA PQ.03 v2.0",
+   "title": "Post-Quantum Cryptography – Guidelines for Telecom Use Cases",
+   "org": "GSMA",
+   "committee": "GSMA Post-Quantum Telco Network Task Force",
+   "type": "GSMA Official Document",
+   "status": "Published",
+   "date": "2024-10",
+   "category": "pqc-mig",
+   "description": "Industry guidelines that go through mobile network use cases one by one and say how each should move to post-quantum cryptography.",
+   "url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
+   "body_url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-telco-network-task-force/"
+  },
+  "reason": "Known gap (first quarter 2027): 3GPP and GSMA post-quantum specifications. GSMA lists PQ.03 (Oct 2024) on its post-quantum documents page; the download link points to version 2.0. GSMA is an industry association, so the owner should decide whether its Official Documents belong in the formal track or need a note. A direct PDF link could replace the list page as the main link.",
+  "source": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-008",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "",
+   "sources": [],
+   "checked": "2026-12-21",
+   "id": "gsma-pq-02",
+   "designation": "GSMA PQ.02",
+   "title": "Guidelines for Quantum Risk Management for Telco",
+   "org": "GSMA",
+   "committee": "GSMA Post-Quantum Telco Network Task Force",
+   "type": "GSMA Official Document",
+   "status": "Published",
+   "date": "2023-09",
+   "category": "pqc-mig",
+   "description": "Industry guidelines for operators on assessing their exposure to quantum attacks and planning the move to post-quantum cryptography.",
+   "url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
+   "body_url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-telco-network-task-force/"
+  },
+  "reason": "Same gap as gsma-pq-03; GSMA lists PQ.02 as September 2023 on its post-quantum documents page.",
+  "source": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-009",
+  "date": "2026-12-21",
+  "kind": "new",
+  "suggested": {
+   "track": "de-jure",
+   "note": "",
+   "sources": [],
+   "checked": "2026-12-21",
+   "id": "gsma-pq-05",
+   "designation": "GSMA PQ.05",
+   "title": "Quantum-safe Cryptography for 4G and 5G Roaming",
+   "org": "GSMA",
+   "committee": "GSMA Post-Quantum Telco Network Task Force",
+   "type": "GSMA Official Document",
+   "status": "Published",
+   "date": "2025-07",
+   "category": "pqc-proto",
+   "description": "Looks at how the interfaces used for 4G and 5G roaming between operators can be made safe against quantum attack.",
+   "url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
+   "body_url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-telco-network-task-force/"
+  },
+  "reason": "Same gap as gsma-pq-03; GSMA lists PQ.05 as July 2025. Other GSMA PQ documents (PQ.01 whitepaper, PQ.04 IoT, PQ.06 hybrid key exchange prototype, PQ.07 non-terrestrial networks, PQ.08 automotive) look more like reports than guidelines and were not proposed; the owner may want some of them too.",
+  "source": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
+  "state": "awaiting approval"
+ }
+]
