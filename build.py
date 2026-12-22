@@ -33,7 +33,7 @@ def head(title,desc,path,up='',extra=''):
 {extra}'''
 def header(h):
     nav=[('browse','Browse'),('c-de-facto','De facto'),('changes','Changes'),('method','Method')]
-    return f'<a class="skip" href="#main">Skip to content</a>\n<header class="band"><div class="in"><a class="name" href="{h}#browse">QuantumStandardsZoo</a>\n<nav aria-label="Main">'+''.join(f'<a href="{h}#{i}">{n}</a>' for i,n in nav)+f'<a href="{h[:-10] if h else ""}faq.html">Questions</a><a href="{h[:-10] if h else ""}about.html">About</a><a href="{h}#contact">Contact</a></nav></div></header>'
+    return f'<a class="skip" href="#main">Skip to content</a>\n<header class="band"><div class="in"><a class="name" href="{h}#browse">QSZ<span class="full"> · QuantumStandardsZoo</span></a>\n<nav aria-label="Main">'+''.join(f'<a href="{h}#{i}">{n}</a>' for i,n in nav)+f'<a href="{h[:-10] if h else ""}faq.html">Questions</a><a href="{h[:-10] if h else ""}about.html">About</a><a href="{h}#contact">Contact</a></nav></div></header>'
 def footer(h):
     up=h[:-10] if h else ''
     return f'''<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail. Not legal or compliance advice. Last updated {date(last)}.

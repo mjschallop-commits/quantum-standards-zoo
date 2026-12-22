@@ -12,6 +12,8 @@ a{color:var(--key);text-underline-offset:3px;overflow-wrap:anywhere}
 header.band{background:var(--strip);color:#fff;padding-block:18px}
 header .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 header a{color:#fff}header .name{font:600 24px/1.1 "Space Grotesk",Inter,sans-serif;text-decoration:none}
+header .name .full{font-weight:400;opacity:.85}
+@media(max-width:420px){header .name .full{display:none}}
 nav{display:flex;flex-wrap:wrap;gap:4px 20px}nav a{padding:10px 0;text-decoration:none}nav a:hover,nav a[aria-current]{text-decoration:underline}
 footer.band{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 button,input,select{font:inherit;color:inherit}
