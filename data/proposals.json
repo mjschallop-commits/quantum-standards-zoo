@@ -28,9 +28,11 @@
   },
   "reason": "Published as an Informational RFC in September 2026 by the PQUIP working group (formerly draft-ietf-pquip-hbs-state). It is not yet listed. Category could also be pqc-mig.",
   "source": "https://datatracker.ietf.org/doc/rfc10033/",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-002",
@@ -56,9 +58,11 @@
   },
   "reason": "Listed on the QIRG documents page as an IRTF-stream draft (replacing draft-lopez-qirg-qi-multiplane-arch), last updated 3 July 2026. Not yet listed. Two individual QIRG drafts on the same page (draft-cacciapuoti-qirg-quantum-native-architecture, draft-chen-qirg-srv6-qkd-relay-framework) were not proposed because they have not been adopted.",
   "source": "https://datatracker.ietf.org/rg/qirg/documents/",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-003",
@@ -89,9 +93,11 @@
   },
   "reason": "Shown as a draft on NIST's post-quantum publications list (13 April 2026); named on the watchlist as not yet listed.",
   "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-004",
@@ -122,9 +128,11 @@
   },
   "reason": "Shown as a draft on NIST's post-quantum publications list (17 April 2026); named on the watchlist as not yet listed. Owner may prefer to leave it out if general key-generation guidance is out of scope.",
   "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-005",
@@ -155,9 +163,11 @@
   },
   "reason": "Final status report on NIST's post-quantum publications list (14 May 2026), not yet listed. Supports the existing nist-additional-signatures entry.",
   "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-006",
@@ -188,9 +198,11 @@
   },
   "reason": "Final status report on NIST's post-quantum publications list (11 March 2025), not yet listed. Supports the existing fips-207-planned (HQC) entry.",
   "source": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-007",
@@ -216,9 +228,11 @@
   },
   "reason": "Known gap (first quarter 2027): 3GPP and GSMA post-quantum specifications. GSMA lists PQ.03 (Oct 2024) on its post-quantum documents page; the download link points to version 2.0. GSMA is an industry association, so the owner should decide whether its Official Documents belong in the formal track or need a note. A direct PDF link could replace the list page as the main link.",
   "source": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-008",
@@ -244,9 +258,11 @@
   },
   "reason": "Same gap as gsma-pq-03; GSMA lists PQ.02 as September 2023 on its post-quantum documents page.",
   "source": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  },
  {
   "id": "P-2026-009",
@@ -272,8 +288,10 @@
   },
   "reason": "Same gap as gsma-pq-03; GSMA lists PQ.05 as July 2025. Other GSMA PQ documents (PQ.01 whitepaper, PQ.04 IoT, PQ.06 hybrid key exchange prototype, PQ.07 non-terrestrial networks, PQ.08 automotive) look more like reports than guidelines and were not proposed; the owner may want some of them too.",
   "source": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum-cryptography-documents/",
-  "state": "awaiting approval",
+  "state": "applied",
   "emailed": "2026-12-22",
-  "gmail_thread": "1a29fba5c10e29eb"
+  "gmail_thread": "1a29fba5c10e29eb",
+  "applied": "2026-12-22",
+  "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
  }
 ]

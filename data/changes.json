@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-22",
+  "kind": "new",
+  "text": "Added nine entries: RFC 10033 on managing state for hash-based signatures; the IRTF draft on a multiplane architecture for the Quantum Internet; NIST SP 800-230 and SP 800-133 Rev. 3 (both drafts); NIST status reports IR 8610 and IR 8545; and GSMA guidelines PQ.02, PQ.03 and PQ.05 on post-quantum cryptography for mobile networks."
+ },
+ {
+  "date": "2026-12-22",
   "kind": "correction",
   "text": "Added 19 links between related standards, such as the RFCs that use FIPS 203, FIPS 204 and FIPS 205. Each link comes from a statement on an official page, which the entry names."
  },
