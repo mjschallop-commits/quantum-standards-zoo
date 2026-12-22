@@ -23,11 +23,12 @@ with open(D/'data/standards.csv',newline='') as fh:rows=list(csv.DictReader(fh))
 ok([r['id'] for r in rows]==[e['id'] for e in a],'CSV and JSON list different entries')
 locs=[x.text for x in ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 mods=list(ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod'))
-ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+3+len(list((D/'c').glob('*.html'))),'sitemap count is wrong')
+ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+3+len(list((D/'c').glob('*.html')))+len(list((D/'v').glob('*.html'))),'sitemap count is wrong')
 ok({p.stem for p in(D/'s').glob('*.html')}==ids,'entry pages and entries do not match')
+ok({p.stem for p in(D/'v').glob('*.html')}=={v['id'] for v in json.loads((D/'data/views.json').read_text())},'role pages and views.json do not match')
 home=(D/'index.html').read_text();ok(home.count('<div class="row"><a href="s/')==len(a)+1,'home page list is incomplete')  # +1 is the script's template
-out={u for e in a for u in[e['url'],e.get('body_url')]+[s[1] for s in e['sources']+e.get('related',[])] if u}
-for p in[D/'index.html',D/'about.html',D/'faq.html',*sorted((D/'c').glob('*.html')),*sorted((D/'s').glob('*.html'))]:
+out={u for e in a for u in[e['url'],e.get('body_url')]+[s[1] for s in e['sources']+e.get('related',[])+[r[::2] for r in e.get('relations',[])]] if u}
+for p in[D/'index.html',D/'about.html',D/'faq.html',*sorted((D/'c').glob('*.html')),*sorted((D/'v').glob('*.html')),*sorted((D/'s').glob('*.html'))]:
     t=p.read_text();n=p.relative_to(D);j=re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S)
     ok(len(j)==(0 if p.name=='about.html' else 1),f'{n}: structured data missing')
     for x in j:
@@ -39,7 +40,7 @@ for p in[D/'index.html',D/'about.html',D/'faq.html',*sorted((D/'c').glob('*.html
         u=html.unescape(u)
         if u.startswith('http'):
             if 'quantumstandardszoo.org' not in u:out.add(u)
-        elif not u.startswith(('#','mailto:')):ok((p.parent/u.split('#')[0]).exists(),f'{n}: broken link {u}')
+        elif not u.startswith(('#','mailto:')):ok((p.parent/re.split('[#?]',u)[0]).exists(),f'{n}: broken link {u}')
 print('\n'.join(bad) or f'OK: {len(a)} entries, {len(locs)} sitemap addresses, {len(out)} outside links');
 dead=[]
 if '--links' in sys.argv and not bad:

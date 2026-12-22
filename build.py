@@ -15,7 +15,12 @@ shutil.copy(R/'schema/standards.schema.json',D/'data');shutil.copytree(R/'src/fo
 for f in('style.css','favicon.svg','favicon.ico','og.png','BingSiteAuth.xml'):  # BingSiteAuth.xml verifies the site with Bing Webmaster Tools; keep it
     shutil.copy(R/'src'/f,D)
 load=lambda f:json.loads((R/'data'/f).read_text())
-a,c,log,faq=load('standards.json'),load('categories.json'),load('changes.json'),load('faq.json')
+a,c,log,faq,views=load('standards.json'),load('categories.json'),load('changes.json'),load('faq.json'),load('views.json')
+BY={e['id']:e for e in a};REL={'uses':('Uses','Used by'),'extends':('Extends','Extended by'),'supersedes':('Supersedes','Superseded by'),'series':('Same series','Same series'),'related':('Related','Related')}
+links={e['id']:[] for e in a}  # each entry's related standards, both directions: (label, other id, source)
+for e in a:
+    for o,k,u in e.get('relations',[]):links[e['id']].append((REL[k][0],o,u));links[o].append((REL[k][1],e['id'],u))
+inview=lambda v,e:e['category'] in v['categories'] or e['id'] in v.get('ids',[])
 cats=[(x[0],x[1],x[2],t) for t in c for g in c[t] for x in g[1]];N={x[0]:x[1] for x in cats}
 M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 def date(s):
@@ -47,6 +52,7 @@ def page(title,desc,path,body,extra=''):
 {header(h)}
 <main class="band" id="main" tabindex="-1"><div class="in"><article class="entry">{body}</article></div></main>
 {footer(h)}</body></html>'''
+crumbs=lambda *ps:{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':nm,'item':f'{base}/{u}'} for n,(nm,u) in enumerate((('Quantum Standards Zoo',''),)+ps)]}
 # Entry pages
 for e in a:
     f=e['track']=='de-facto';same=e['title']==e['designation']
@@ -54,10 +60,10 @@ for e in a:
     mk=main_kind(e);go=KINDS[mk][1]
     if mk=='workitem' and e['org']=='ITU-T':e=dict(e,note=(e.get('note','')+' ' if e.get('note') else '')+'ITU-T drafts are open only to ITU members, so the link goes to the public work-item record, which shows the status, editors and expected timing.')
     dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']]),('Checked',date(e['checked']))]
-    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl><h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
+    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl>{'<h2>Related standards</h2><ul class="srcs">'+''.join(f'<li><span class="kind">{lb}</span> <a href="{o}.html">{E(BY[o]["designation"])}</a>{"" if BY[o]["title"]==BY[o]["designation"] else ": "+E(BY[o]["title"])} <a class="relsrc" href="{E(u)}">(source)</a></li>' for lb,o,u in links[e['id']])+'</ul>' if links[e['id']] else ''}<h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
     t={'@context':'https://schema.org','@type':'DefinedTerm','name':e['designation'],'alternateName':e['title'],'description':e['description'],'url':f"{base}/s/{e['id']}.html",'termCode':e['id'],'sameAs':e['url'],'inDefinedTermSet':{'@type':'DefinedTermSet','name':'Quantum Standards Zoo','url':base+'/'}}
     if same:del t['alternateName']
-    (D/'s'/(e['id']+'.html')).write_text(page(e['designation']+('' if same else ' – '+e['title']),e['description'],f"s/{e['id']}.html",body,ld(t)))
+    (D/'s'/(e['id']+'.html')).write_text(page(e['designation']+('' if same else ' – '+e['title']),e['description'],f"s/{e['id']}.html",body,ld([t,crumbs((N[e['category']],f"c/{e['category']}.html"),(e['designation'],f"s/{e['id']}.html"))])))
 # About page
 # Change the date below only when the privacy text changes
 PRIVEND='<p>Michael J. Schallop is responsible for this site. To ask what is held about you, or to have it corrected or deleted, use the <a href="index.html#contact">contact page</a>. Last updated December 19, 2026.</p>'
@@ -79,14 +85,21 @@ bib=f"""@misc{{quantumstandardszoo,
 desc='An independent catalog of formal and de facto quantum standards, with descriptions, status and links to official sources.'
 used=[(i,[e for e in a if e['category']==i]) for i,*_ in cats];used=[x for x in used if x[1]];(D/'c').mkdir()
 about={x[0]:(x[2],x[3]) for x in cats}
-crumbs=lambda n,p:{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Quantum Standards Zoo','item':base+'/'},{'@type':'ListItem','position':2,'name':n,'item':f'{base}/{p}'}]}
 for i,x in used:
     d,t=about[i];k='de facto quantum standards' if t=='de-facto' else 'quantum standards';st={}
     for e in x:st[e['status']]=st.get(e['status'],0)+1
     count=f"{len(x)} {'entry' if len(x)==1 else 'entries'}: "+', '.join(f'{v} {s.lower()}' for s,v in st.items())+'.'
     body=f'<a href="../index.html">All categories</a><h1>{E(N[i])}: {k}</h1><p class="sub">{E(d)}</p><p>{count} Last updated {date(last)}.</p><ul class="clist">'+''.join(f'<li><a href="../s/{e["id"]}.html">{E(e["designation"])}</a> {pill(e)} {date(e["date"])}<br>{"" if e["title"]==e["designation"] else E(e["title"])+". "}{E(e["description"])}</li>' for e in x)+f'</ul><p style="margin-top:22px"><a href="../index.html#c-{i}">Filter and search these entries</a></p>'
     li={'@context':'https://schema.org','@type':'ItemList','name':f'{N[i]}: {k}','numberOfItems':len(x),'itemListElement':[{'@type':'ListItem','position':n+1,'name':e['designation'],'url':f"{base}/s/{e['id']}.html"} for n,e in enumerate(x)]}
-    (D/'c'/(i+'.html')).write_text(page(f'{N[i]}: {k}',f'{d} {count}',f'c/{i}.html',body,ld([li,crumbs(N[i],f'c/{i}.html')])))
+    (D/'c'/(i+'.html')).write_text(page(f'{N[i]}: {k}',f'{d} {count}',f'c/{i}.html',body,ld([li,crumbs((N[i],f'c/{i}.html'))])))
+# Views by role: each lists the entries in its categories, plus any it names
+(D/'v').mkdir()
+for v in views:
+    x=[e for e in a if inview(v,e)];vc=[i for i,*_ in cats if any(e['category']==i for e in x)]
+    body=f'<a href="../index.html">All categories</a><h1>{E(v["name"])}: quantum standards</h1><p class="sub">{E(v["for"])}</p><p>{len(x)} entries from {len(vc)} categories. Last updated {date(last)}.</p>'+''.join(f'<h2><a href="../c/{i}.html">{E(N[i])}</a>{" (de facto)" if about[i][1]=="de-facto" else ""}</h2><ul class="clist">'+''.join(f'<li><a href="../s/{e["id"]}.html">{E(e["designation"])}</a> {pill(e)} {date(e["date"])}<br>{"" if e["title"]==e["designation"] else E(e["title"])+". "}{E(e["description"])}</li>' for e in x if e['category']==i)+'</ul>' for i in vc)+f'<p style="margin-top:22px"><a href="../index.html?view={v["id"]}#list">Filter and search these entries</a></p>'
+    li={'@context':'https://schema.org','@type':'ItemList','name':f'Quantum standards: {v["name"]}','description':v['for'],'numberOfItems':len(x),'itemListElement':[{'@type':'ListItem','position':n+1,'name':e['designation'],'url':f"{base}/s/{e['id']}.html"} for n,e in enumerate(x)]}
+    v['n']=len(x);v['mod']=max(e['checked'] for e in x)
+    (D/'v'/(v['id']+'.html')).write_text(page(f'Quantum standards: {v["name"]}',f'{v["for"]} {len(x)} entries.',f'v/{v["id"]}.html',body,ld([li,crumbs((v['name'],f'v/{v["id"]}.html'))])))
 # Questions page
 J=[e for e in a if e['track']=='de-jure'];n=lambda s:sum(e['status']==s for e in J)
 orgs={}
@@ -113,11 +126,12 @@ for i,nm,d,t in cats:
     if x:rows+=f'<h2 class="grp"><a href="c/{i}.html">{E(nm)}</a>{" (de facto)" if t=="de-facto" else ""}</h2><p class="gd">{E(d)}</p>'+''.join(f'<div class="row"><a href="s/{e["id"]}.html">{E(e["designation"])}</a><div>{"" if e["title"]==e["designation"] else "<p>"+E(e["title"])+"</p>"}<p>{E(e["description"])}</p></div><div>{pill(e)}<br>{date(e["date"]) or "No date"}</div></div>' for e in x)
 dated=[e['date'] for e in a if e['date']]
 data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':['QSZ','QuantumStandardsZoo'],'description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'datePublished':min(x['date'] for x in log),'dateModified':last,'version':last,'temporalCoverage':f"{min(dated)}/{max(dated)}",'isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
+site={'@context':'https://schema.org','@type':'WebSite','name':'Quantum Standards Zoo','alternateName':['QSZ','QuantumStandardsZoo'],'url':base+'/','potentialAction':{'@type':'SearchAction','target':{'@type':'EntryPoint','urlTemplate':base+'/?q={search_term_string}'},'query-input':'required name=search_term_string'}}
 h=(R/'src/index.html').read_text()
 logs='';prev=''
 for x in log:
     logs+=('' if x['date']==prev else f'<h2>{date(x["date"])}</h2>')+f'<p>{E(x["text"])}</p>';prev=x['date']
-for k,v in{'HEAD':head('Quantum Standards Zoo (QSZ)',desc,'',extra=ld(data)),'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
+for k,v in{'HEAD':head('Quantum Standards Zoo (QSZ)',desc,'',extra=ld([site,data])),'VIEWS':''.join(f'<a class="view" href="v/{v["id"]}.html" data-v="{v["id"]}" aria-pressed="false">{E(v["name"])} <i>{v["n"]}</i></a>' for v in views),'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
  'SUM':f'{len(J)} formal standards and projects, and {len(a)-len(J)} de facto standards. Last updated {date(last)}.',
  'KEYS':''.join(f'<span class="cells"><b class="{k}" aria-hidden="true"></b>{l} ({m})</span>' for k,l,m in key if m)}.items():
     if f'<!--{k}-->' not in h:sys.exit('index.html is missing '+k)
@@ -126,7 +140,7 @@ if API:h=h.replace('<html lang="en">','<html lang="en" data-form="api">',1)
 (D/'index.html').write_text(h)
 with open(D/'data/standards.csv','w',newline='') as fh:
     w=csv.writer(fh);k=['designation','title','track','org','committee','type','status','date','category','description','basis','note','url','checked','id'];w.writerow(k);w.writerows([e.get(x,'') for x in k] for e in a)
-(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{p}</loc><lastmod>{m}</lastmod></url>' for p,m in[('',last),('about.html',last),('faq.html',last)]+[(f'c/{i}.html',max(e['checked'] for e in x)) for i,x in used]+[(f"s/{e['id']}.html",e['checked']) for e in a])+'</urlset>')
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{p}</loc><lastmod>{m}</lastmod></url>' for p,m in[('',last),('about.html',last),('faq.html',last)]+[(f'c/{i}.html',max(e['checked'] for e in x)) for i,x in used]+[(f"v/{v['id']}.html",v['mod']) for v in views]+[(f"s/{e['id']}.html",e['checked']) for e in a])+'</urlset>')
 # Everyone may crawl everything. The named robots serve AI assistants and search; naming them makes the permission explicit
 BOTS=['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','Google-Extended','PerplexityBot','Applebot']
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\n\n'+''.join(f'User-agent: {b}\n' for b in BOTS)+f'Allow: /\n\nSitemap: {base}/sitemap.xml\n')
@@ -141,6 +155,9 @@ Each entry has its own page with a description, status, date, official link, sou
 - [All standards (CSV)]({base}/data/standards.csv)
 - [All standards (JSON)]({base}/data/standards.json)
 - [About]({base}/about.html): editor, method, license and legal notices
+
+## Views by role
+'''+''.join(f'- [{v["name"]}]({base}/v/{v["id"]}.html): {v["for"]}\n' for v in views)+'''
 
 ## Categories
 '''+''.join(f'- [{N[i]}{" (de facto)" if i.startswith("df-") else ""}]({base}/c/{i}.html): {len(x)} entries\n' for i,x in used))

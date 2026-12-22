@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-22",
+  "kind": "correction",
+  "text": "Added 19 links between related standards, such as the RFCs that use FIPS 203, FIPS 204 and FIPS 205. Each link comes from a statement on an official page, which the entry names."
+ },
+ {
   "date": "2026-12-21",
   "kind": "correction",
   "text": "RFC 9955 and RFC 9958 now show their publication months (July and June 2026). Six ITU-T QKD network Recommendations (Y.3800, Y.3802, Y.3803, Y.3805, Y.3810 and Y.3811) now note the amendments and corrigenda in force."

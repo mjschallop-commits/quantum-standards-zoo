@@ -1,0 +1,6 @@
+[
+{"id": "pqc-migration", "name": "PQC migration", "for": "Teams moving systems to post-quantum cryptography: the algorithms, how they are used in protocols and certificates, migration guidance and widely used implementations.", "categories": ["pqc-alg", "pqc-proto", "pqc-mig", "df-crypto"], "ids": []},
+{"id": "qkd-networks", "name": "QKD network operators", "for": "People who build, run or evaluate quantum key distribution networks: QKD systems, network architecture and interfaces, service quality, and security evaluation.", "categories": ["qkd", "qkdn-arch", "qkdn-qos", "qkd-sec"], "ids": ["df-decoy-bb84"]},
+{"id": "hardware-benchmarking", "name": "Quantum hardware benchmarking", "for": "People who measure and compare quantum computers: formal performance projects and the benchmarks the field uses in practice.", "categories": ["performance", "df-bench"], "ids": []},
+{"id": "quantum-software", "name": "Quantum software developers", "for": "People who write or tool quantum programs: architecture and software standards, program formats, device and control interfaces, and error-correction formats.", "categories": ["computing", "df-lang", "df-control", "df-qec"], "ids": []}
+]

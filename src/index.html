@@ -18,7 +18,8 @@
 #tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin-bottom:8px}#tools label{font-size:14px;color:var(--dim);display:block}
 #tools input,#tools select,#tools button{width:100%;min-height:46px;padding:9px 12px;background:var(--bg);border:1px solid var(--dim);border-radius:4px;font-size:16px;color:var(--ink)}#tools button{cursor:pointer}
 @media(max-width:800px){#tools{grid-template-columns:1fr 1fr}#tools>:first-child{grid-column:1/-1}}
-#count{margin:14px 0 4px;font-weight:600}.grp{font-size:22px;margin:30px 0 2px}.gd{color:var(--dim);margin:0 0 8px}
+#count{margin:14px 0 4px;font-weight:600}.cl{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}#share{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--key);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.views{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 16px}.views>span{font-size:14px;color:var(--dim);margin-right:2px}.view{display:inline-flex;gap:7px;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--dim);border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px}.view:hover{background:var(--zone)}.view[aria-pressed=true]{background:var(--zone);box-shadow:inset 0 0 0 2px var(--key);border-color:var(--key)}.view i{font-style:normal;color:var(--dim)}.grp{font-size:22px;margin:30px 0 2px}.gd{color:var(--dim);margin:0 0 8px}
 .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:4px 22px;padding:13px 0;border-top:1px solid var(--line)}.row>a{font-weight:600}.row p{margin:0}.row p+p{color:var(--dim);font-size:15px;margin-top:2px}.row div:last-child{text-align:right;font-size:14px;color:var(--dim)}
 @media(max-width:700px){.row{grid-template-columns:1fr}.row div:last-child{text-align:left}}
 </style>
@@ -29,11 +30,12 @@
 <div class="keys" aria-label="Key to the squares"><!--KEYS--></div>
 </div></div>
 <div class="band" id="list" style="padding-top:8px"><div class="in">
+<div class="views" role="group" aria-label="Start from a role"><span>Start from a role:</span><!--VIEWS--></div>
 <form id="tools"><label>Search<input id="q" type="search" placeholder="ML-KEM, gravimeter, Y.3803…" autocomplete="off"></label>
 <label>Track<select id="track"><option value="">All</option><option value="de-jure">Formal (de jure)</option><option value="de-facto">De facto</option></select></label>
 <label>Body<select id="org"><option value="">All</option></select></label>
 <label>Status<select id="status"><option value="">All</option></select></label><button type="button" id="clear">Clear</button></form>
-<p id="count" aria-live="polite"></p><div id="rows"><!--ROWS--></div></div></div>
+<div class="cl"><p id="count" aria-live="polite"></p><button type="button" id="share" hidden>Copy a link to these results</button></div><div id="rows"><!--ROWS--></div></div></div>
 </section>
 <section id="v-entry" hidden><div class="band"><div class="in"><article class="entry" id="entry"></article></div></div></section>
 <section id="v-changes" hidden><div class="band"><div class="in entry"><h1>Changes</h1><p>Every addition, status change and correction, newest first.</p><div id="log"><!--LOG--></div></div></div></section>
@@ -89,16 +91,20 @@ $('fb').onsubmit=async ev=>{ev.preventDefault();const b=$('fbgo'),m=$('fbmsg');i
   $('fb').reset();kind();m.textContent='Thank you. Your submission was received and will be reviewed.'}
  catch(e){console.error(e);m.textContent='This could not be sent. Your text is still here, so please try again later.'}
  b.disabled=false};
-let all=[],C={},order=[],groups={},cat='',home=0;
+let all=[],C={},order=[],groups={},cat='',home=0,V={},view='',L={};
+const RL={uses:['Uses','Used by'],extends:['Extends','Extended by'],supersedes:['Supersedes','Superseded by'],series:['Same series','Same series'],related:['Related','Related']};
+const F=[['q','q'],['track','track'],['org','body'],['status','status']];
+function sync(){const p=new URLSearchParams();for(const[i,n]of F){const x=$(i).value.trim();if(x)p.set(n,x)}if(view)p.set('view',view);const s=p.toString();
+ try{history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}$('share').hidden=!s&&!cat}
 const pill=e=>`<span class="st ${e.track=='de-facto'?({Established:'p','Widely used':'d'}[e.status]||'u'):K[e.status]||'u'}">${E(e.status)}</span>`;
 function list(){const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),t=$('track').value,o=$('org').value,s=$('status').value;
- const r=all.filter(e=>(!cat||e.category==cat)&&(!t||e.track==t)&&(!o||e.org==o)&&(!s||e.status==s)&&q.every(w=>e._.includes(w)));
- $('count').textContent=r.length+(r.length==1?' entry':' entries')+(cat?' in '+C[cat][0]:'');
+ const v=V[view],r=all.filter(e=>(!v||v.categories.includes(e.category)||(v.ids||[]).includes(e.id))&&(!cat||e.category==cat)&&(!t||e.track==t)&&(!o||e.org==o)&&(!s||e.status==s)&&q.every(w=>e._.includes(w)));
+ $('count').textContent=r.length+(r.length==1?' entry':' entries')+(cat?' in '+C[cat][0]:'')+(v?' for '+v.name:'');
  $('rows').innerHTML=order.map(c=>{const x=r.filter(e=>e.category==c);return x.length?`<h2 class="grp"><a href="c/${c}.html">${E(C[c][0])}</a>${C[c][2]=='de-facto'?' (de facto)':''}</h2><p class="gd">${E(C[c][1])}</p>`+x.map(e=>`<div class="row"><a href="s/${e.id}.html">${E(e.designation)}</a><div>${e.title!=e.designation?`<p>${E(e.title)}</p>`:''}<p>${E(e.description)}</p></div><div>${pill(e)}<br>${E(D(e.date))||'No date'}</div></div>`).join(''):''}).join('')||'<p>No entries match. Clear a filter or try a broader word.</p>';
- document.querySelectorAll('.pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cat))}
+ document.querySelectorAll('.pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cat));document.querySelectorAll('.view').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));sync()}
 function entry(id){const e=all.find(e=>e.id==id);if(!e){$('entry').innerHTML='<h1>Entry not found</h1><p><a href="#browse">Browse the catalog</a></p>';return}
  const f=e.track=='de-facto',dl=[[f?'Steward':'Body',e.org],['Committee',e.committee],['Type',e.type],[f?'Since':'Date',D(e.date)],['Category',C[e.category][0]],['Checked',D(e.checked)]].filter(x=>x[1]);
- $('entry').innerHTML=`<a href="#c-${e.category}">${E(C[e.category][0])}</a><h1>${E(e.designation)}</h1>${e.title!=e.designation?`<p class="sub">${E(e.title)}</p>`:''}${pill(e)}<h2>What it covers</h2><p>${E(e.description)}</p>${f?`<h2>Why it is listed as de facto</h2><p>${E(e.basis)}</p>`:''}${e.note?`<h2>Note</h2><p>${E(e.note)}</p>`:''}<a class="go" href="${U(e.url)}">${f?'Open the main reference':e.status=='Published'?'Open the official page':'Open the project or committee page'}</a><dl>${dl.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join('')}</dl><h2>Sources</h2><ul>${(f?[]:[[e.org.split('/').includes(e.committee.split(' ')[0])?e.committee:`${e.org} ${e.committee}`.trim(),e.body_url]]).concat(e.sources).map(s=>`<li><a href="${U(s[1])}">${E(s[0])}</a></li>`).join('')}</ul>${e.related?`<h2>Learn more</h2><ul>${e.related.map(s=>`<li><a href="${U(s[1])}">${E(s[0])}</a></li>`).join('')}</ul>`:''}<p style="margin-top:26px"><a href="#contact-${e.id}">Suggest a correction to this entry</a></p>`;}
+ $('entry').innerHTML=`<a href="#c-${e.category}">${E(C[e.category][0])}</a><h1>${E(e.designation)}</h1>${e.title!=e.designation?`<p class="sub">${E(e.title)}</p>`:''}${pill(e)}<h2>What it covers</h2><p>${E(e.description)}</p>${f?`<h2>Why it is listed as de facto</h2><p>${E(e.basis)}</p>`:''}${e.note?`<h2>Note</h2><p>${E(e.note)}</p>`:''}<a class="go" href="${U(e.url)}">${f?'Open the main reference':e.status=='Published'?'Open the official page':'Open the project or committee page'}</a><dl>${dl.map(x=>`<dt>${x[0]}</dt><dd>${E(x[1])}</dd>`).join('')}</dl>${(L[e.id]||[]).length?`<h2>Related standards</h2><ul>${L[e.id].map(([l,o])=>{const x=all.find(y=>y.id==o);return`<li>${E(l)}: <a href="#e-${o}">${E(x.designation)}</a></li>`}).join('')}</ul>`:''}<h2>Sources</h2><ul>${(f?[]:[[e.org.split('/').includes(e.committee.split(' ')[0])?e.committee:`${e.org} ${e.committee}`.trim(),e.body_url]]).concat(e.sources).map(s=>`<li><a href="${U(s[1])}">${E(s[0])}</a></li>`).join('')}</ul>${e.related?`<h2>Learn more</h2><ul>${e.related.map(s=>`<li><a href="${U(s[1])}">${E(s[0])}</a></li>`).join('')}</ul>`:''}<p style="margin-top:26px"><a href="#contact-${e.id}">Suggest a correction to this entry</a></p>`;}
 function go(){const h=location.hash.slice(1)||'browse',v=h.startsWith('e-')?'entry':h=='changes'||h=='method'?h:h=='cite'?'method':h.startsWith('contact')?'contact':'browse';
  if(!$('v-browse').hidden&&v!='browse')home=scrollY;
  for(const n of['browse','entry','changes','method','contact'])$('v-'+n).hidden=n!=v;
@@ -106,10 +112,13 @@ function go(){const h=location.hash.slice(1)||'browse',v=h.startsWith('e-')?'ent
  if(h.startsWith('contact-')){const e=all.find(e=>e.id==h.slice(8));if(e){$('k-fix').checked=true;$('f-entry').value=e.designation;kind()}}
  if(h=='cite'){$('cite').scrollIntoView();return}
  if(v=='entry'){entry(h.slice(2));scrollTo(0,0)}else if(v!='browse'){scrollTo(0,0)}
- else if(h=='c-de-facto'){cat='';$('track').value='de-facto';list();$('list').scrollIntoView()}
- else if(h.startsWith('c-')){cat=C[h.slice(2)]?h.slice(2):'';$('track').value='';list();$('list').scrollIntoView()}else{if(cat){cat='';list()}scrollTo(0,home)}}
-async function start(){const[a,c]=await Promise.all(['standards','categories'].map(f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})));
+ else if(h=='list'){list();$('list').scrollIntoView()}
+ else if(h=='c-de-facto'){cat='';view='';$('track').value='de-facto';list();$('list').scrollIntoView()}
+ else if(h.startsWith('c-')){cat=C[h.slice(2)]?h.slice(2):'';view='';$('track').value='';list();$('list').scrollIntoView()}else{if(cat){cat='';list()}scrollTo(0,home)}}
+async function start(){const[a,c,vs]=await Promise.all(['standards','categories','views'].map(f=>fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()})));
  all=a;for(const t in c)for(const[g,cs]of c[t])for(const[i,n,d]of cs){C[i]=[n,d,t];order.push(i)}
+ for(const v of vs)V[v.id]=v;
+ for(const e of a)for(const[o,t]of e.relations||[]){(L[e.id]=L[e.id]||[]).push([RL[t][0],o]);(L[o]=L[o]||[]).push([RL[t][1],e.id])}
  all.forEach(e=>e._=[e.designation,e.title,e.org,e.committee,e.description,e.basis,e.type].join(' ').toLowerCase());
  const J=all.filter(e=>e.track=='de-jure');
  $('map').innerHTML=order.map(i=>{const x=all.filter(e=>e.category==i);const y=[...new Set(x.map(e=>e.status))].map(s=>x.filter(e=>e.status==s).length+' '+s.toLowerCase()).join(', ');return`<button class="pen" data-c="${i}" aria-pressed="false"><span>${E(C[i][0])}${C[i][2]=='de-facto'?' (de facto)':''}<i>${x.length}</i></span><span class="cells" aria-hidden="true">${x.map(e=>`<b class="${k(e)}" title="${E(e.designation)}"></b>`).join('')}</span><em class="vh"> entries: ${E(y)}</em></button>`}).join('');
@@ -118,7 +127,10 @@ async function start(){const[a,c]=await Promise.all(['standards','categories'].m
  for(const o of[...new Set(J.map(e=>e.org))])$('org').add(new Option(o,o));
  for(const s of[...new Set(all.map(e=>e.status))])$('status').add(new Option(s,s));
  for(const i of['q','track','org','status'])$(i).addEventListener('input',list);
- $('tools').onsubmit=e=>e.preventDefault();$('clear').onclick=()=>{$('tools').reset();cat='';home=scrollY;list();if(location.hash&&location.hash!='#browse')location.hash='browse'};
+ const P=new URLSearchParams(location.search);for(const[i,n]of F)if(P.has(n))$(i).value=P.get(n);view=V[P.get('view')]?P.get('view'):'';
+ document.querySelector('.views').onclick=e=>{const b=e.target.closest('.view');if(!b)return;e.preventDefault();view=view==b.dataset.v?'':b.dataset.v;cat='';if(location.hash&&location.hash!='#browse'&&location.hash!='#list')history.replaceState(history.state,'',location.pathname+location.search);list();$('list').scrollIntoView()};
+ $('share').onclick=async()=>{const b=$('share'),t=b.textContent;try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(e){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent=t,2000)};
+ $('tools').onsubmit=e=>e.preventDefault();$('clear').onclick=()=>{$('tools').reset();cat='';view='';home=scrollY;list();if(location.hash&&location.hash!='#browse')location.hash='browse'};
  list();go();addEventListener('hashchange',go)}
 start().catch(e=>{$('count').textContent='Search and filters could not be loaded. The full list is below.';console.error(e)});
 }</script></body></html>

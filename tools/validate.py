@@ -28,6 +28,22 @@ for e in a:
     for u in[e['url']]+([e['body_url']] if e.get('body_url') else [])+[s[1] for s in e['sources']+e.get('related',[])]:
         if not u.startswith('https://') or ' ' in u:p('bad link '+u)
 S={e['id']:e['status'] for e in a};allcats=set().union(*cats.values())
+REL={'uses','extends','supersedes','series','related'}  # see MAINTENANCE.md, Entry fields
+for e in a:
+    for r in e.get('relations',[]):
+        p=lambda m:bad.append(f"{e['id']}: relation {m}")
+        if len(r)!=3:p('needs [entry id, kind, source link]');continue
+        if r[0] not in S or r[0]==e['id']:p('to unknown entry '+r[0])
+        if r[1] not in REL:p('has unknown kind '+r[1])
+        if not r[2].startswith('https://') or ' ' in r[2]:p('has bad source link '+r[2])
+for v in json.loads((R/'views.json').read_text()):
+    for k in('id','name','for'):
+        if not v.get(k):bad.append(f"views: {v.get('id','?')} missing {k}")
+    for x in v.get('categories',[]):
+        if x not in allcats:bad.append(f"views: {v['id']} unknown category {x}")
+    for x in v.get('ids',[]):
+        if x not in S:bad.append(f"views: {v['id']} unknown entry {x}")
+    if not any(e['category'] in v.get('categories',[]) or e['id'] in v.get('ids',[]) for e in a):bad.append(f"views: {v['id']} matches no entry")
 for f in json.loads((R/'faq.json').read_text()):
     t=' '.join(f['answer']);ids={m.split('|')[0] for m in re.findall(r'\[\[([^\]]+)\]\]',t)}
     for k in ids:
