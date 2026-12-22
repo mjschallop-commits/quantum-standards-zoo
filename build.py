@@ -112,12 +112,12 @@ for i,nm,d,t in cats:
     x=[e for e in a if e['category']==i]
     if x:rows+=f'<h2 class="grp"><a href="c/{i}.html">{E(nm)}</a>{" (de facto)" if t=="de-facto" else ""}</h2><p class="gd">{E(d)}</p>'+''.join(f'<div class="row"><a href="s/{e["id"]}.html">{E(e["designation"])}</a><div>{"" if e["title"]==e["designation"] else "<p>"+E(e["title"])+"</p>"}<p>{E(e["description"])}</p></div><div>{pill(e)}<br>{date(e["date"]) or "No date"}</div></div>' for e in x)
 dated=[e['date'] for e in a if e['date']]
-data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':'QuantumStandardsZoo','description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'datePublished':min(x['date'] for x in log),'dateModified':last,'version':last,'temporalCoverage':f"{min(dated)}/{max(dated)}",'isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
+data={'@context':'https://schema.org','@type':'Dataset','name':'Quantum Standards Zoo','alternateName':['QSZ','QuantumStandardsZoo'],'description':desc,'url':base+'/','creator':{'@type':'Person','name':'Michael J. Schallop'},'datePublished':min(x['date'] for x in log),'dateModified':last,'version':last,'temporalCoverage':f"{min(dated)}/{max(dated)}",'isAccessibleForFree':True,'license':'https://creativecommons.org/licenses/by/4.0/','keywords':['quantum standards','quantum computing','quantum key distribution','post-quantum cryptography'],'distribution':[{'@type':'DataDownload','encodingFormat':m,'contentUrl':f'{base}/data/standards.{x}'} for m,x in(('text/csv','csv'),('application/json','json'))]}
 h=(R/'src/index.html').read_text()
 logs='';prev=''
 for x in log:
     logs+=('' if x['date']==prev else f'<h2>{date(x["date"])}</h2>')+f'<p>{E(x["text"])}</p>';prev=x['date']
-for k,v in{'HEAD':head('Quantum Standards Zoo',desc,'',extra=ld(data)),'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
+for k,v in{'HEAD':head('Quantum Standards Zoo (QSZ)',desc,'',extra=ld(data)),'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
  'SUM':f'{len(J)} formal standards and projects, and {len(a)-len(J)} de facto standards. Last updated {date(last)}.',
  'KEYS':''.join(f'<span class="cells"><b class="{k}" aria-hidden="true"></b>{l} ({m})</span>' for k,l,m in key if m)}.items():
     if f'<!--{k}-->' not in h:sys.exit('index.html is missing '+k)
