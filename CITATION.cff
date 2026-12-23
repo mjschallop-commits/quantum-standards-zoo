@@ -1,11 +1,28 @@
 cff-version: 1.2.0
 message: If you use this catalog, please cite it as below.
-title: Quantum Standards Zoo
+title: "Quantum Standards Zoo (QSZ)"
 type: dataset
+abstract: >-
+  An independent catalog of quantum computing, quantum communications,
+  quantum sensing and post-quantum cryptography standards, formal and
+  de facto, with descriptions, status, dates and links to official sources.
 license: CC-BY-4.0
 authors:
   - family-names: Schallop
     given-names: Michael J.
+    affiliation: UC Berkeley School of Law
+keywords:
+  - quantum standards
+  - standardization
+  - post-quantum cryptography
+  - quantum key distribution
+  - quantum computing
+  - quantum communications
+  - quantum sensing
 url: https://quantumstandardszoo.org
 repository-code: https://github.com/mjschallop-commits/quantum-standards-zoo
 date-released: 2026-12-19
+# Once Zenodo has published the first version, add its concept DOI (the one
+# that always resolves to the latest version) as a top-level line, e.g.
+#   doi: 10.5281/zenodo.NNNNNNN
+# build.py then adds it to the site's How to cite text and BibTeX.

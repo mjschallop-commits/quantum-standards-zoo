@@ -1,0 +1,36 @@
+{
+  "title": "Quantum Standards Zoo (QSZ): a catalog of formal and de facto quantum standards",
+  "upload_type": "dataset",
+  "description": "<p>The Quantum Standards Zoo (QSZ) is an independent catalog of quantum computing, quantum communications, quantum sensing and post-quantum cryptography standards, both formal (de jure) and de facto. Each entry gives a short description, a status, a date, links to official sources and the date it was last checked. De facto entries also say why they are listed.</p><p>Each archived version is a snapshot of the catalog's GitHub repository: the data (data/standards.json, the source of truth, with categories and change log), the JSON Schema and the code that builds the website at https://quantumstandardszoo.org. Official documents prevail over this catalog. It is not affiliated with any standards body and is not legal or compliance advice.</p><p>Catalog data and text are licensed under CC BY 4.0. The code is licensed under the MIT License (see LICENSE in the archive).</p>",
+  "creators": [
+    {
+      "name": "Schallop, Michael J.",
+      "affiliation": "UC Berkeley School of Law"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "quantum standards",
+    "standardization",
+    "post-quantum cryptography",
+    "quantum key distribution",
+    "quantum computing",
+    "quantum communications",
+    "quantum networking",
+    "quantum sensing",
+    "de facto standards",
+    "catalog"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://quantumstandardszoo.org",
+      "relation": "isSourceOf"
+    },
+    {
+      "identifier": "https://github.com/mjschallop-commits/quantum-standards-zoo",
+      "relation": "isSupplementTo"
+    }
+  ]
+}

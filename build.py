@@ -30,6 +30,9 @@ last=max([e['checked'] for e in a]+[x['date'] for x in log])
 CLS={'Published':'p','Established':'p','Approved':'a','In development':'d','Widely used':'d','Withdrawn':'w'}
 pill=lambda e:f'<span class="st {CLS.get(e["status"],"u")}">{E(e["status"])}</span>'
 cite=f'Schallop, M. J. (2026). <em>Quantum Standards Zoo</em>. Edition of {date(last)}. {base}/'
+# Zenodo concept DOI, read from a top-level 'doi:' line in CITATION.cff once one has been published
+DOI=next((m.group(1) for m in [re.search(r'^doi:\s*"?(10\.\d{4,9}/[^\s"]+)"?\s*$',(R/'CITATION.cff').read_text(),re.M)] if m),'') if (R/'CITATION.cff').exists() else ''
+if DOI:cite+=f' <a href="https://doi.org/{DOI}">https://doi.org/{DOI}</a>'
 ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 def head(title,desc,path,up='',extra=''):
     u=f'{base}/{path}'
@@ -78,8 +81,7 @@ bib=f"""@misc{{quantumstandardszoo,
   author = {{Schallop, Michael J.}},
   year   = {{2026}},
   note   = {{Edition of {date(last)}}},
-  url    = {{{base}/}}
-}}"""
+  url    = {{{base}/}}"""+(f",\n  doi    = {{{DOI}}}" if DOI else '')+"\n}"
 (D/'about.html').write_text(page('About','Who edits the Quantum Standards Zoo, how it is made, how to cite it, and its legal and privacy notices.','about.html',(R/'src/about.html').read_text().replace('<!--PRIVACY-->',priv+PRIVEND).replace('<!--PHOTO-->',photo).replace('<!--CITE-->',cite).replace('<!--BIBTEX-->',E(bib))))
 # Category pages
 desc='An independent catalog of formal and de facto quantum standards, with descriptions, status and links to official sources.'
