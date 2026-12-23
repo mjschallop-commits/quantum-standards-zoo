@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-22",
+  "kind": "correction",
+  "text": "The Method page and the three GSMA entries now explain that official documents from industry associations such as GSMA, published through their own formal approval process, are treated as formal standards in this catalog."
+ },
+ {
+  "date": "2026-12-22",
   "kind": "new",
   "text": "Added nine entries: RFC 10033 on managing state for hash-based signatures; the IRTF draft on a multiplane architecture for the Quantum Internet; NIST SP 800-230 and SP 800-133 Rev. 3 (both drafts); NIST status reports IR 8610 and IR 8545; and GSMA guidelines PQ.02, PQ.03 and PQ.05 on post-quantum cryptography for mobile networks."
  },
