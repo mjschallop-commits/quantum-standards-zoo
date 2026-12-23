@@ -22,7 +22,5 @@ keywords:
 url: https://quantumstandardszoo.org
 repository-code: https://github.com/mjschallop-commits/quantum-standards-zoo
 date-released: 2026-12-19
-# Once Zenodo has published the first version, add its concept DOI (the one
-# that always resolves to the latest version) as a top-level line, e.g.
-#   doi: 10.5281/zenodo.NNNNNNN
-# build.py then adds it to the site's How to cite text and BibTeX.
+# Concept DOI from Zenodo: always resolves to the latest archived version.
+doi: 10.5281/zenodo.25552252
