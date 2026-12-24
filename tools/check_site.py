@@ -30,6 +30,7 @@ home=(D/'index.html').read_text();ok(home.count('<div class="row"><a href="s/')=
 out={u for e in a for u in[e['url'],e.get('body_url')]+[s[1] for s in e['sources']+e.get('related',[])+[r[::2] for r in e.get('relations',[])]] if u}
 for p in[D/'index.html',D/'about.html',D/'faq.html',*sorted((D/'c').glob('*.html')),*sorted((D/'v').glob('*.html')),*sorted((D/'s').glob('*.html'))]:
     t=p.read_text();n=p.relative_to(D);j=re.findall(r'<script type="application/ld\+json">(.*?)</script>',t,re.S)
+    ok(not re.search(r'(?:href|action)="[^":]*index\.html',t),f'{n}: links to index.html; link to the home page as ./ or ../ so search engines see one address')
     ok(len(j)==(0 if p.name=='about.html' else 1),f'{n}: structured data missing')
     for x in j:
         try:ok(all('@type' in y for y in(lambda z:z if isinstance(z,list) else[z])(json.loads(x))),f'{n}: structured data has no type')

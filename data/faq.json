@@ -179,7 +179,7 @@
   "question": "How current is this catalog, and can I reuse it?",
   "answer": [
    "Watched sources are checked daily and weekly, and each entry shows the date it was last checked. The catalog was last updated on {{date}}. Always confirm against the official source before relying on an entry.",
-   "The data and text are free to reuse with credit under [CC BY 4.0](about.html#copyright). Download them as [CSV](data/standards.csv) or [JSON](data/standards.json), and see [how to cite](about.html#citation). To report an error, use the [contact page](index.html#contact)."
+   "The data and text are free to reuse with credit under [CC BY 4.0](about.html#copyright). Download them as [CSV](data/standards.csv) or [JSON](data/standards.json), and see [how to cite](about.html#citation). To report an error, use the [contact page](./#contact)."
   ],
   "relies_on": {}
  }
