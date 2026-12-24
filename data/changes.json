@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-23",
+  "kind": "correction",
+  "text": "New logo: the top bar now shows a cage whose bars are interference fringes, beside the name written as a quantum state, |QSZ⟩. The browser tab icon shows the cage too."
+ },
+ {
   "date": "2026-12-22",
   "kind": "correction",
   "text": "The Method page and the three GSMA entries now explain that official documents from industry associations such as GSMA, published through their own formal approval process, are treated as formal standards in this catalog."
