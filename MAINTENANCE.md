@@ -47,6 +47,13 @@ Formal status: Published, Approved (final approval given, not yet published), In
 ## Questions page
 `data/faq.json` holds the common questions. `[[entry-id]]` links an entry, `[[c:category]]` links a category, and `{{formal}}` and similar are filled in by the build. `relies_on` records the status each answer assumes. If an entry's status changes, the validator stops until the answer has been re-read, corrected if needed, and `relies_on` updated. Make only that correction without approval. New questions or other rewording are proposals.
 
+## Patent policies and IPR page
+`data/ipr.json` feeds `/ipr.html` and the "Patents and IPR" or "License" section on entry pages. `bodies` holds each body's policy, a short summary and links to its records; `licenses` holds de facto project licenses; `records` holds official IPR links for single documents. IETF and IRTF links are made by the build from the RFC or draft name.
+- **Links only.** Never add patent counts, company names, patent numbers, or any view on whether a patent is essential, valid or infringed. Never write that no patents apply.
+- Apply directly: a dead link replaced by the same official page's new address, and `records` links for newly published ITU-T Recommendations. For those, open `https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=Y.3800` (with the right number), take `id_prod` from its "Patent statement(s)" link, and check that the page it opens names the right Recommendation. The link is then `https://www.itu.int/myworkspace/t-rec/related_ps?id_prod=...`. The id is not the same as the Recommendation's own id. Without a link, the entry points to the ITU-T row, which is fine.
+- Propose, do not apply: any change to a policy summary, a license or the page text, including when a policy has a new version.
+- `checked` is the date the policies and licenses were last read. Re-read them about every three months.
+
 ## Publish
 The workflow also runs `tools/check_site.py --links`. A broken page, data file or sitemap stops publishing. A dead outside link only gives a warning, listed in the run summary; the weekly check should fix those.
 

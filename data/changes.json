@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-23",
+  "kind": "new",
+  "text": "Added a page of patent policies and IPR records, with links to each standards body's official policy and records and to the licenses of de facto standards. Formal entries now link to the official IPR records for the document, or to their body's patent policy."
+ },
+ {
+  "date": "2026-12-23",
   "kind": "correction",
   "text": "Search is now in the top bar of every page. It also understands older names and abbreviations, so Kyber finds standards that use ML-KEM and PQC finds post-quantum entries. An RSS feed of these changes is available."
  },

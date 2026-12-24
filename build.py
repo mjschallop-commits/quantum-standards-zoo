@@ -10,7 +10,7 @@ API='--api-form' in sys.argv;args=[x for x in sys.argv[1:] if not x.startswith('
 base=(args[0] if args else 'https://quantumstandardszoo.org').rstrip('/');REPO='https://github.com/mjschallop-commits/quantum-standards-zoo'
 subprocess.run([sys.executable,R/'tools/validate.py'],check=True)
 shutil.rmtree(D,ignore_errors=True);(D/'s').mkdir(parents=True)
-shutil.copytree(R/'data',D/'data',ignore=shutil.ignore_patterns('proposals.json','watchlist.json','faq.json'))
+shutil.copytree(R/'data',D/'data',ignore=shutil.ignore_patterns('proposals.json','watchlist.json','faq.json','ipr.json'))
 shutil.copy(R/'schema/standards.schema.json',D/'data');shutil.copytree(R/'src/fonts',D/'fonts')
 for f in('style.css','favicon.svg','favicon.ico','og.png','BingSiteAuth.xml'):  # BingSiteAuth.xml verifies the site with Bing Webmaster Tools; keep it
     shutil.copy(R/'src'/f,D)
@@ -45,7 +45,7 @@ def header(h):
 def footer(h):
     up=h[:-10] if h else ''
     return f'''<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail. Not legal or compliance advice. Last updated {date(last)}.
-<p class="foot2"><a href="{h}#changes">Changes</a><a href="{h}#cite">How to cite</a><a href="{up}faq.html">Common questions</a><a href="{up}about.html">About and legal</a><a href="{up}about.html#related">Related catalogs</a><a href="{up}about.html#privacy">Privacy</a><a href="{up}data/standards.csv" download>Download CSV</a><a href="{up}data/standards.json">JSON</a><a href="{up}feed.xml">RSS feed</a><a href="{REPO}">GitHub</a></p>
+<p class="foot2"><a href="{h}#changes">Changes</a><a href="{h}#cite">How to cite</a><a href="{up}faq.html">Common questions</a><a href="{up}ipr.html">Patent policies and IPR</a><a href="{up}about.html">About and legal</a><a href="{up}about.html#related">Related catalogs</a><a href="{up}about.html#privacy">Privacy</a><a href="{up}data/standards.csv" download>Download CSV</a><a href="{up}data/standards.json">JSON</a><a href="{up}feed.xml">RSS feed</a><a href="{REPO}">GitHub</a></p>
 <p class="foot"><a href="{h}#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop. Data and text: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
 <p class="marks">QSZ, <span class="ket"><svg class="kb" width="0.3em" height="1.15em" viewBox="0 0 12 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6V42"/></svg>QSZ<svg class="ka" width="0.45em" height="1.15em" viewBox="0 0 19 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6L15 24L4 42"/></svg></span>, Quantum Standards Zoo and the fringe-cage logo are service marks of Michael J. Schallop.</p></div></footer>'''
 def page(title,desc,path,body,extra=''):
@@ -57,6 +57,17 @@ def page(title,desc,path,body,extra=''):
 <main class="band" id="main" tabindex="-1"><div class="in"><article class="entry">{body}</article></div></main>
 {footer(h)}</body></html>'''
 crumbs=lambda *ps:{'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':n+1,'name':nm,'item':f'{base}/{u}'} for n,(nm,u) in enumerate((('Quantum Standards Zoo',''),)+ps)]}
+# Patent policies and IPR records: data/ipr.json holds the policies, licenses and links; nothing here lists, counts or assesses patents
+IPR=json.loads((R/'data/ipr.json').read_text());BODY={o:b for b in IPR['bodies'] for o in b['orgs']};IB={b['id']:b for b in IPR['bodies']}
+def ipr(e):
+    if e['track']=='de-facto':
+        l=IPR['licenses'].get(e['id'])
+        return f'<h2 id="ipr">License</h2><p><a href="{E(l[1])}">{E(l[0])}</a>{", "+E(l[2]) if l[2] else ""}. A license covers what its project publishes, not every implementation of the idea. <a href="../ipr.html#licenses">About these licenses</a></p>' if l else ''
+    b=IB['irtf'] if e['committee'].startswith('IRTF') else BODY[e['org']];r=IPR['records'].get(e['id'])
+    if e['org']=='IETF/IRTF':
+        d=e['designation'];r=['IPR disclosures for '+d,'https://datatracker.ietf.org/ipr/search/?submit=draft&id='+(d.replace(' ','').lower() if d.startswith('RFC ') else d)]
+    nm=b['name'].split(',')[0]
+    return '<h2 id="ipr">Patents and IPR</h2><p>'+(f'See the official IPR records for this document: <a href="{E(r[1])}">{E(r[0])}</a>. ' if r else f'See the <a href="../ipr.html#{b["id"]}">patent policy and records of {E(nm)}</a>. ')+'No declaration does not mean that no patents apply.'+(f' <a href="../ipr.html#{b["id"]}">Patent policy of {E(nm)}</a>' if r else '')+'</p>'
 # Entry pages
 for e in a:
     f=e['track']=='de-facto';same=e['title']==e['designation']
@@ -64,10 +75,16 @@ for e in a:
     mk=main_kind(e);go=KINDS[mk][1]
     if mk=='workitem' and e['org']=='ITU-T':e=dict(e,note=(e.get('note','')+' ' if e.get('note') else '')+'ITU-T drafts are open only to ITU members, so the link goes to the public work-item record, which shows the status, editors and expected timing.')
     dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']]),('Checked',date(e['checked']))]
-    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl>{'<h2>Related standards</h2><ul class="srcs">'+''.join(f'<li><span class="kind">{lb}</span> <a href="{o}.html">{E(BY[o]["designation"])}</a>{"" if BY[o]["title"]==BY[o]["designation"] else ": "+E(BY[o]["title"])} <a class="relsrc" href="{E(u)}">(source)</a></li>' for lb,o,u in links[e['id']])+'</ul>' if links[e['id']] else ''}<h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
+    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl>{'<h2>Related standards</h2><ul class="srcs">'+''.join(f'<li><span class="kind">{lb}</span> <a href="{o}.html">{E(BY[o]["designation"])}</a>{"" if BY[o]["title"]==BY[o]["designation"] else ": "+E(BY[o]["title"])} <a class="relsrc" href="{E(u)}">(source)</a></li>' for lb,o,u in links[e['id']])+'</ul>' if links[e['id']] else ''}<h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{ipr(e)}{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../index.html#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
     t={'@context':'https://schema.org','@type':'DefinedTerm','name':e['designation'],'alternateName':e['title'],'description':e['description'],'url':f"{base}/s/{e['id']}.html",'termCode':e['id'],'sameAs':e['url'],'inDefinedTermSet':{'@type':'DefinedTermSet','name':'Quantum Standards Zoo','url':base+'/'}}
     if same:del t['alternateName']
     (D/'s'/(e['id']+'.html')).write_text(page(e['designation']+('' if same else ' – '+e['title']),e['description'],f"s/{e['id']}.html",body,ld([t,crumbs((N[e['category']],f"c/{e['category']}.html"),(e['designation'],f"s/{e['id']}.html"))])))
+# IPR page
+_l=lambda x:', '.join(f'<a href="{E(u)}">{E(n)}</a>' for n,u in x)
+_df=[e for e in a if e['track']=='de-facto'];_no=[e for e in _df if e['id'] not in IPR['licenses']]
+_cards=''.join(f'<h3 id="{b["id"]}">{E(b["name"])}</h3><p>{E(b["position"])}</p><ul class="srcs"><li><span class="kind">Policy</span> {_l(b["policy"])}</li><li><span class="kind">Records</span> {_l(b["records"])}</li></ul>' for b in IPR['bodies'])
+_rows=''.join(f'<tr><th scope="row"><a href="s/{i}.html">{E(BY[i]["designation"])}</a></th><td><a href="{E(l[1])}">{E(l[0])}</a>{", "+E(l[2]) if l[2] else ""}</td><td>{E(l[3])}</td></tr>' for i,l in IPR['licenses'].items())
+(D/'ipr.html').write_text(page('Patent policies and IPR records','Links to the official patent policies and IPR records of the standards bodies behind quantum standards, and to the licenses of de facto standards.','ipr.html',(R/'src/ipr.html').read_text().replace('<!--DIRECT-->',''.join(f'<li>{E(b["name"])}: {_l(b["records"])}</li>' for b in IPR['bodies'])).replace('<!--BODIES-->',_cards).replace('<!--LICENSED-->',f'{len(_df)-len(_no)} of the {len(_df)}').replace('<!--LICENSES-->',_rows).replace('<!--NOLICENSE-->',', '.join(f'<a href="s/{e["id"]}.html">{E(e["designation"])}</a>' for e in _no)).replace('<!--CHECKED-->',date(IPR['checked'])),ld(crumbs(('Patent policies and IPR records','ipr.html')))))
 # About page
 # Change the date below only when the privacy text changes
 PRIVEND='<p>Michael J. Schallop is responsible for this site. To ask what is held about you, or to have it corrected or deleted, use the <a href="index.html#contact">contact page</a>. Last updated December 19, 2026.</p>'
@@ -143,7 +160,7 @@ if API:h=h.replace('<html lang="en">','<html lang="en" data-form="api">',1)
 (D/'index.html').write_text(h)
 with open(D/'data/standards.csv','w',newline='') as fh:
     w=csv.writer(fh);k=['designation','title','track','org','committee','type','status','date','category','description','basis','note','url','checked','id'];w.writerow(k);w.writerows([e.get(x,'') for x in k] for e in a)
-(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{p}</loc><lastmod>{m}</lastmod></url>' for p,m in[('',last),('about.html',last),('faq.html',last)]+[(f'c/{i}.html',max(e['checked'] for e in x)) for i,x in used]+[(f"v/{v['id']}.html",v['mod']) for v in views]+[(f"s/{e['id']}.html",e['checked']) for e in a])+'</urlset>')
+(D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}/{p}</loc><lastmod>{m}</lastmod></url>' for p,m in[('',last),('about.html',last),('faq.html',last),('ipr.html',last)]+[(f'c/{i}.html',max(e['checked'] for e in x)) for i,x in used]+[(f"v/{v['id']}.html",v['mod']) for v in views]+[(f"s/{e['id']}.html",e['checked']) for e in a])+'</urlset>')
 # Everyone may crawl everything. The named robots serve AI assistants and search; naming them makes the permission explicit
 BOTS=['Googlebot','Bingbot','OAI-SearchBot','GPTBot','ChatGPT-User','ClaudeBot','Claude-SearchBot','Claude-User','Google-Extended','PerplexityBot','Applebot']
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\n\n'+''.join(f'User-agent: {b}\n' for b in BOTS)+f'Allow: /\n\nSitemap: {base}/sitemap.xml\n')
@@ -155,6 +172,7 @@ Each entry has its own page with a description, status, date, official link, sou
 
 ## Start here
 - [Common questions]({base}/faq.html): short answers about quantum standards, with links to entries
+- [Patent policies and IPR records]({base}/ipr.html): official patent policies, IPR records and licenses, by standards body
 - [All standards (CSV)]({base}/data/standards.csv)
 - [All standards (JSON)]({base}/data/standards.json)
 - [About]({base}/about.html): editor, method, license and legal notices

@@ -53,5 +53,15 @@ for f in json.loads((R/'faq.json').read_text()):
         elif k not in f['relies_on']:bad.append(f"faq {f['id']}: add {k} to relies_on")
     for k,v in f['relies_on'].items():
         if k in S and S[k]!=v:bad.append(f"faq {f['id']}: {k} changed from {v} to {S[k]}. Re-read the answer, correct it if needed, then update relies_on")
+ip=json.loads((R/'ipr.json').read_text());T={e['id']:e['track'] for e in a};orgs={o for b in ip['bodies'] for o in b['orgs']}
+for e in a:
+    if e['track']=='de-jure' and e['org'] not in orgs:bad.append(f"ipr: {e['org']} has no patent policy row")
+    if e['org']=='ITU-T' and e['type']=='Recommendation' and e['status']=='Published' and e['id'] not in ip['records']:print(f"Note: ipr.json has no patent statement link for {e['id']}, so its page links to the ITU-T row instead")
+for k in ip['records']:
+    if T.get(k)!='de-jure':bad.append(f'ipr records: {k} is not a formal entry')
+for k in ip['licenses']:
+    if T.get(k)!='de-facto':bad.append(f'ipr licenses: {k} is not a de facto entry')
+for n,u in [x for b in ip['bodies'] for x in b['policy']+b['records']]+list(ip['records'].values())+[v[:2] for v in ip['licenses'].values()]:
+    if not u.startswith('https://'):bad.append(f'ipr: {n} needs an https link')
 if [x['date'] for x in ch]!=sorted((x['date'] for x in ch),reverse=True):bad.append('changes.json: newest first')
 print('\n'.join(bad) or f'OK: {len(a)} entries');sys.exit(bool(bad))

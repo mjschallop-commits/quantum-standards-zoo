@@ -8,7 +8,7 @@
 import csv,json,os,re,sys,pathlib,html
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
-BOT_BLOCKS=('www.iso.org','iso.org','doi.org','dx.doi.org','www.linkedin.com')  # refuse automated checks (403, or 999 and 202 at LinkedIn and DOI) even when the page exists
+BOT_BLOCKS=('datatracker.ietf.org','www.iso.org','iso.org','doi.org','dx.doi.org','www.linkedin.com')  # refuse automated checks (403, or 999 and 202 at LinkedIn and DOI) even when the page exists
 R=pathlib.Path(__file__).resolve().parent.parent;D=R/'dist';bad=[]
 def ok(c,m):
     if not c:bad.append(m)
@@ -23,7 +23,7 @@ with open(D/'data/standards.csv',newline='') as fh:rows=list(csv.DictReader(fh))
 ok([r['id'] for r in rows]==[e['id'] for e in a],'CSV and JSON list different entries')
 locs=[x.text for x in ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 mods=list(ET.parse(D/'sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod'))
-ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+3+len(list((D/'c').glob('*.html')))+len(list((D/'v').glob('*.html'))),'sitemap count is wrong')
+ok({u.rsplit('/',1)[1][:-5] for u in locs if '/s/' in u}==ids,'sitemap and entries do not match');ok(len(locs)==len(mods)==len(a)+4+len(list((D/'c').glob('*.html')))+len(list((D/'v').glob('*.html'))),'sitemap count is wrong')
 ok({p.stem for p in(D/'s').glob('*.html')}==ids,'entry pages and entries do not match')
 ok({p.stem for p in(D/'v').glob('*.html')}=={v['id'] for v in json.loads((D/'data/views.json').read_text())},'role pages and views.json do not match')
 home=(D/'index.html').read_text();ok(home.count('<div class="row"><a href="s/')==len(a)+1,'home page list is incomplete')  # +1 is the script's template
@@ -58,7 +58,7 @@ if '--links' in sys.argv and not bad:
     dead=[x for x in res if x[1] in(404,410)]
     blocked=[x for x in res if x[1] in(403,202,999) and urlparse(x[0]).netloc in BOT_BLOCKS]
     odd=[x for x in res if x[1]!=200 and x not in dead and x not in blocked]
-    L=[f'Outside links: {len(res)} checked, {len(dead)} dead, {len(odd)} could not be confirmed, {len(blocked)} blocked automated checks as expected (ISO, DOI, LinkedIn).']+[f'- DEAD {c}: {u}' for u,c in dead]+[f'- not confirmed ({c}): {u}' for u,c in odd]
+    L=[f'Outside links: {len(res)} checked, {len(dead)} dead, {len(odd)} could not be confirmed, {len(blocked)} blocked automated checks as expected (IETF Datatracker, ISO, DOI, LinkedIn).']+[f'- DEAD {c}: {u}' for u,c in dead]+[f'- not confirmed ({c}): {u}' for u,c in odd]
     print('\n'.join(L))
     for u,c in dead:print(f'::warning::Dead link ({c}): {u}')
     for u,c in odd:print(f'::notice::Link not confirmed ({c}): {u}')
