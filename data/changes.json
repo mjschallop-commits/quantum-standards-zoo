@@ -2,6 +2,11 @@
  {
   "date": "2026-12-23",
   "kind": "correction",
+  "text": "The footer now notes that QSZ, |QSZ⟩, Quantum Standards Zoo and the fringe-cage logo are service marks of Michael J. Schallop."
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "correction",
   "text": "New logo: the top bar now shows a cage whose bars are interference fringes, beside the name written as a quantum state, |QSZ⟩. The browser tab icon and the preview image shown when the site is shared show them too."
  },
  {

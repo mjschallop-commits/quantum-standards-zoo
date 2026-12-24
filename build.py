@@ -46,7 +46,8 @@ def footer(h):
     up=h[:-10] if h else ''
     return f'''<footer class="band"><div class="in">Independent catalog, not affiliated with any standards body. Official documents prevail. Not legal or compliance advice. Last updated {date(last)}.
 <p class="foot2"><a href="{h}#changes">Changes</a><a href="{h}#cite">How to cite</a><a href="{up}faq.html">Common questions</a><a href="{up}about.html">About and legal</a><a href="{up}about.html#related">Related catalogs</a><a href="{up}about.html#privacy">Privacy</a><a href="{up}data/standards.csv" download>Download CSV</a><a href="{up}data/standards.json">JSON</a><a href="{REPO}">GitHub</a></p>
-<p class="foot"><a href="{h}#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop. Data and text: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p></div></footer>'''
+<p class="foot"><a href="{h}#contact">Contact: send a correction or suggest a standard</a><span>Copyright (C) 2026 Michael J. Schallop. Data and text: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></span></p>
+<p class="marks">QSZ, <span class="ket"><svg class="kb" viewBox="0 0 12 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6V42"/></svg>QSZ<svg class="ka" viewBox="0 0 19 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6L15 24L4 42"/></svg></span>, Quantum Standards Zoo and the fringe-cage logo are service marks of Michael J. Schallop.</p></div></footer>'''
 def page(title,desc,path,body,extra=''):
     up='../' if '/' in path else '';h=up+'index.html'
     return f'''<!DOCTYPE html>
