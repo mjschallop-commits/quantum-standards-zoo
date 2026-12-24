@@ -2,6 +2,11 @@
  {
   "date": "2026-12-23",
   "kind": "correction",
+  "text": "Search is now in the top bar of every page. It also understands older names and abbreviations, so Kyber finds standards that use ML-KEM and PQC finds post-quantum entries. An RSS feed of these changes is available."
+ },
+ {
+  "date": "2026-12-23",
+  "kind": "correction",
   "text": "The footer now notes that QSZ, |QSZ⟩, Quantum Standards Zoo and the fringe-cage logo are service marks of Michael J. Schallop."
  },
  {

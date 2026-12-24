@@ -38,7 +38,7 @@
 <div class="cl"><p id="count" aria-live="polite"></p><button type="button" id="share" hidden>Copy a link to these results</button></div><div id="rows"><!--ROWS--></div></div></div>
 </section>
 <section id="v-entry" hidden><div class="band"><div class="in"><article class="entry" id="entry"></article></div></div></section>
-<section id="v-changes" hidden><div class="band"><div class="in entry"><h1>Changes</h1><p>Every addition, status change and correction, newest first.</p><div id="log"><!--LOG--></div></div></div></section>
+<section id="v-changes" hidden><div class="band"><div class="in entry"><h1>Changes</h1><p>Every addition, status change and correction, newest first. To follow them, add the <a href="feed.xml">RSS feed</a> to a feed reader.</p><div id="log"><!--LOG--></div></div></div></section>
 <section id="v-method" hidden><div class="band"><div class="in entry"><h1>How this catalog works</h1>
 <h2>What counts as a formal standard</h2><p>A document or approved project from a recognized standards body or national standards agency. "De jure" is used here in that sense. It does not mean legally binding: most formal standards are voluntary unless a law, regulation or contract requires them. This catalog also treats official documents that industry associations publish through their own formal approval process, such as GSMA Official Documents, as formal standards, not de facto ones. Formal entries include full standards as well as technical reports, supplements and early projects, which do not carry the same weight. Each entry states its type. Focus group reports, Internet-Drafts and Informational RFCs are not standards. They are listed because they often lead to one, and their type says so.</p>
 <h2>What counts as a de facto standard</h2><p>A specification, design or method that the field treats as a common reference although no standards body requires it. Each entry gives the basis for including it, judged on three questions:</p>
@@ -97,8 +97,11 @@ const F=[['q','q'],['track','track'],['org','body'],['status','status']];
 function sync(){const p=new URLSearchParams();for(const[i,n]of F){const x=$(i).value.trim();if(x)p.set(n,x)}if(view)p.set('view',view);const s=p.toString();
  try{history.replaceState(history.state,'',location.pathname+(s?'?'+s:'')+location.hash)}catch(e){}$('share').hidden=!s&&!cat}
 const pill=e=>`<span class="st ${e.track=='de-facto'?({Established:'p','Widely used':'d'}[e.status]||'u'):K[e.status]||'u'}">${E(e.status)}</span>`;
-function list(){const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean),t=$('track').value,o=$('org').value,s=$('status').value;
- const v=V[view],r=all.filter(e=>(!v||v.categories.includes(e.category)||(v.ids||[]).includes(e.id))&&(!cat||e.category==cat)&&(!t||e.track==t)&&(!o||e.org==o)&&(!s||e.status==s)&&q.every(w=>e._.includes(w)));
+// Search words that mean the same thing: old algorithm names and common abbreviations
+const SYN=[['kyber','ml-kem','mlkem'],['dilithium','ml-dsa','mldsa'],['sphincs+','sphincs','slh-dsa','slhdsa'],['falcon','fn-dsa'],['pqc','post-quantum'],['qkd','quantum key distribution'],['qrng','quantum random number']];
+const alt=w=>[w,...SYN.filter(g=>g.includes(w.replace(/^crystals-/,''))).flat()];
+function list(){const q=$('q').value.toLowerCase().split(/\s+/).filter(Boolean).map(alt),t=$('track').value,o=$('org').value,s=$('status').value;
+ const v=V[view],r=all.filter(e=>(!v||v.categories.includes(e.category)||(v.ids||[]).includes(e.id))&&(!cat||e.category==cat)&&(!t||e.track==t)&&(!o||e.org==o)&&(!s||e.status==s)&&q.every(w=>w.some(x=>e._.includes(x))));
  $('count').textContent=r.length+(r.length==1?' entry':' entries')+(cat?' in '+C[cat][0]:'')+(v?' for '+v.name:'');
  $('rows').innerHTML=order.map(c=>{const x=r.filter(e=>e.category==c);return x.length?`<h2 class="grp"><a href="c/${c}.html">${E(C[c][0])}</a>${C[c][2]=='de-facto'?' (de facto)':''}</h2><p class="gd">${E(C[c][1])}</p>`+x.map(e=>`<div class="row"><a href="s/${e.id}.html">${E(e.designation)}</a><div>${e.title!=e.designation?`<p>${E(e.title)}</p>`:''}<p>${E(e.description)}</p></div><div>${pill(e)}<br>${E(D(e.date))||'No date'}</div></div>`).join(''):''}).join('')||'<p>No entries match. Clear a filter or try a broader word.</p>';
  document.querySelectorAll('.pen').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cat));document.querySelectorAll('.view').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==view));sync()}
@@ -127,6 +130,7 @@ async function start(){const[a,c,vs]=await Promise.all(['standards','categories'
  for(const o of[...new Set(J.map(e=>e.org))])$('org').add(new Option(o,o));
  for(const s of[...new Set(all.map(e=>e.status))])$('status').add(new Option(s,s));
  for(const i of['q','track','org','status'])$(i).addEventListener('input',list);
+ document.querySelector('.hs').onsubmit=e=>{e.preventDefault();$('q').value=$('hq').value;$('hq').value='';cat='';view='';$('track').value=$('org').value=$('status').value='';location.hash=='#list'?go():location.hash='#list'};
  const P=new URLSearchParams(location.search);for(const[i,n]of F)if(P.has(n))$(i).value=P.get(n);view=V[P.get('view')]?P.get('view'):'';
  document.querySelector('.views').onclick=e=>{const b=e.target.closest('.view');if(!b)return;e.preventDefault();view=view==b.dataset.v?'':b.dataset.v;cat='';if(location.hash&&location.hash!='#browse'&&location.hash!='#list')history.replaceState(history.state,'',location.pathname+location.search);list();$('list').scrollIntoView()};
  $('share').onclick=async()=>{const b=$('share'),t=b.textContent;try{await navigator.clipboard.writeText(location.href);b.textContent='Link copied'}catch(e){prompt('Copy this link:',location.href)}setTimeout(()=>b.textContent=t,2000)};

@@ -28,6 +28,10 @@ button,input,select{font:inherit;color:inherit}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .foot{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;margin:12px 0 0}.foot a{padding:6px 0}.foot span{padding:6px 0}
 .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#1240e0;padding:12px 18px;z-index:9}.skip:focus{left:8px;top:8px}
+.hs{display:flex;align-items:stretch;border:1px solid rgb(255 255 255/.75);border-radius:6px}
+.hs input{width:11em;min-width:0;min-height:44px;box-sizing:border-box;padding:0 4px 0 12px;border:0;background:none;color:#fff;font:inherit;border-radius:6px 0 0 6px}.hs input::placeholder{color:#fff;opacity:.85}
+.hs button{min-width:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:0 6px 6px 0}.hs :focus-visible{outline:2px solid #fff;outline-offset:2px}
+header nav{flex-basis:100%}@media(max-width:700px){.hs{flex:1 1 170px}.hs input{flex:1;width:0}}
 .marks{margin:6px 0 0;font-size:13px}.marks .ket{white-space:nowrap}.marks svg{height:1.15em;vertical-align:-.2em}.marks .kb{width:.3em}.marks .ka{width:.45em}
 .foot2{display:flex;flex-wrap:wrap;gap:0 20px;margin:8px 0 0}.foot2 a{padding:8px 0}
 .cite{background:var(--zone);padding:14px 16px;overflow-wrap:anywhere}
