@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-28",
+  "kind": "correction",
+  "text": "ITU-T Y.3814 now notes its Amendment 1 (November 2023) and Y.3818 its Corrigendum 1 (December 2025), both in force. The IRTF draft on a quantum network architecture (draft-van-meter-qirg-quantum-network-architecture) now shows its revision 02 of November 2026."
+ },
+ {
   "date": "2026-12-23",
   "kind": "new",
   "text": "Added a page of patent policies and IPR records, with links to each standards body's official policy and records and to the licenses of de facto standards. Formal entries now link to the official IPR records for the document, or to their body's patent policy."

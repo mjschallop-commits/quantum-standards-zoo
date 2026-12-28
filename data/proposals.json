@@ -293,5 +293,88 @@
   "gmail_thread": "1a29fba5c10e29eb",
   "applied": "2026-12-22",
   "approval": "Approved by email reply (\"Approve all\") on 2026-12-22 in the review thread"
+ },
+ {
+  "id": "P-2026-010",
+  "date": "2026-12-28",
+  "kind": "new",
+  "suggested": {
+   "id": "iso-iec-18033-2-2006-amd-2-2026",
+   "track": "de-jure",
+   "designation": "ISO/IEC 18033-2:2006/Amd 2:2026",
+   "title": "Information technology — Security techniques — Encryption algorithms — Part 2: Asymmetric ciphers — Amendment 2",
+   "org": "ISO/IEC",
+   "committee": "ISO/IEC JTC 1/SC 27",
+   "type": "International Standard (amendment)",
+   "status": "Published",
+   "date": "2026-06",
+   "category": "pqc-alg",
+   "description": "Amendment to the ISO/IEC standard on public-key encryption that adds further key-encapsulation mechanisms to it.",
+   "url": "https://www.iso.org/standard/86890.html",
+   "body_url": "https://www.iso.org/committee/45306.html",
+   "sources": [],
+   "note": "Published 5 June 2026 (stage 60.60). The official ISO page does not name the algorithms added.",
+   "checked": "2026-12-28"
+  },
+  "reason": "First item on the Method page's Known gaps list (ISO/IEC work on post-quantum algorithms, including amendments to ISO/IEC 18033-2). The ISO page shows the amendment as published in June 2026 by JTC 1/SC 27. News reports say it adds post-quantum KEMs such as Classic McEliece and FrodoKEM, but neither the ISO page nor the free preview names them, so the suggested description stays general. Please confirm the description, or tell me if you have the list of algorithms.",
+  "source": "https://www.iso.org/standard/86890.html",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-011",
+  "date": "2026-12-28",
+  "kind": "new",
+  "suggested": {
+   "id": "iec-61788-22-3-2022",
+   "track": "de-jure",
+   "designation": "IEC 61788-22-3:2022",
+   "title": "Superconductivity - Part 22-3: Superconducting strip photon detector - Dark count rate",
+   "org": "IEC",
+   "committee": "IEC TC 90",
+   "type": "International Standard",
+   "status": "Published",
+   "date": "2022-08",
+   "category": "measurement",
+   "description": "Sets out how to measure the dark count rate of superconducting strip (nanowire) single-photon detectors, the false counts they record with no light, and how it changes with bias current and temperature.",
+   "url": "https://webstore.iec.ch/en/publication/63471",
+   "body_url": "https://www.iec.ch/dyn/www/f?p=103:7:::::FSP_ORG_ID:1254",
+   "sources": [],
+   "note": "Edition 1.0, published 19 August 2022; stability date 2029.",
+   "checked": "2026-12-28"
+  },
+  "reason": "Known gaps list: IEC standards on superconducting detectors. The IEC webstore shows this TC 90 standard on superconducting strip photon detectors, the detectors used in many QKD and photonic quantum experiments. Note: the org 'IEC' alone has no row in data/ipr.json, so approving it also needs an IEC patent-policy row (or org set to an existing row) before the validator passes. The body_url is IEC TC 90's dashboard page and should be checked before applying. A related generic document, IEC 61788-22-1:2017 (sensors and detectors), was not proposed because it is not specific to quantum devices.",
+  "source": "https://webstore.iec.ch/en/publication/63471",
+  "state": "awaiting approval"
+ },
+ {
+  "id": "P-2026-012",
+  "date": "2026-12-28",
+  "kind": "new",
+  "suggested": {
+   "id": "nsa-cnsa-2-0",
+   "track": "de-jure",
+   "designation": "CNSA 2.0",
+   "title": "Commercial National Security Algorithm Suite 2.0",
+   "org": "NSA",
+   "committee": "NSA Cybersecurity Directorate",
+   "type": "National algorithm suite",
+   "status": "Published",
+   "date": "2022-09",
+   "category": "pqc-mig",
+   "description": "Sets the quantum-resistant algorithms that US national security systems must move to, with ML-KEM, ML-DSA and hash-based signatures, and the timelines for the move.",
+   "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
+   "body_url": "https://www.nsa.gov/Cybersecurity/",
+   "sources": [
+    [
+     "NSA announcement (September 2022)",
+     "https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/3148990/nsa-releases-future-quantum-resistant-qr-algorithm-requirements-for-national-se/"
+    ]
+   ],
+   "note": "Announced September 2022. The NSA page points to CNSS Policy 15, released 4 March 2025, and to the CNSA 2.0 FAQ for details.",
+   "checked": "2026-12-28"
+  },
+  "reason": "Known gaps list: the NSA's CNSA 2.0 suite. The NSA's post-quantum resources page names CNSA 2.0 and CNSS Policy 15 (4 March 2025). It is a national requirement rather than a standard from a standards body, so please decide whether it belongs on the formal track. NSA has no row in data/ipr.json, so one would be needed (or a decision to leave it out of IPR) before the validator passes. The algorithm list in the description should be checked against the current CNSA 2.0 FAQ, which this run could not open.",
+  "source": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
+  "state": "awaiting approval"
  }
 ]
