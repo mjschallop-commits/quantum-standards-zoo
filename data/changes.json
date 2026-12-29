@@ -2,6 +2,11 @@
  {
   "date": "2026-12-29",
   "kind": "new",
+  "text": "Added two entries: ISO/IEC 18033-2:2006/Amd 2:2026, an amendment that adds key-encapsulation mechanisms to the ISO/IEC standard on public-key encryption, and IEC 61788-22-3:2022 on measuring the dark count rate of superconducting strip photon detectors."
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "new",
   "text": "Added a page of US federal standards and requirements, which lists the 14 NIST entries together. They also stay in their subject categories. Added CNSA 2.0, the algorithms that the NSA requires for US national security systems. It is marked as a government requirement, not a standard from a standards body, and the Method page now explains the difference."
  },
  {
