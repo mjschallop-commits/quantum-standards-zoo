@@ -116,11 +116,6 @@
      "How software and classical hardware reach a quantum device."
     ],
     [
-     "df-qec",
-     "Error correction",
-     "Codes, experiments and file formats."
-    ],
-    [
      "df-bench",
      "Performance benchmarks",
      "How machines are compared."

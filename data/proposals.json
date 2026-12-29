@@ -382,5 +382,26 @@
   "state": "applied",
   "applied": "2026-12-29",
   "approval": "The owner replaced this wording with a corrected entry, reviewed it as a draft, and approved it in chat with Claude on 2026-12-29, not in an email review thread. The published entry is nsa-cnsa-2-0 in standards.json, not the suggestion above"
+ },
+ {
+  "id": "P-2026-013",
+  "date": "2026-12-29",
+  "kind": "removal",
+  "suggested": {
+   "move": {
+    "df-stim": "df-lang"
+   },
+   "remove_entries": [
+    "df-surface-code"
+   ],
+   "remove_categories": [
+    "df-qec"
+   ]
+  },
+  "reason": "The owner asked whether error correction is better left to the Error Correction Zoo. The surface code entry mostly described a code, which that site covers in depth, and pointed to no agreed test specification. Stim's file formats are program formats used to exchange data, so they stay, next to OpenQASM. Do not propose the removed entry or category again unless the owner asks.",
+  "source": "https://errorcorrectionzoo.org/c/surface",
+  "state": "applied",
+  "applied": "2026-12-29",
+  "approval": "Approved in chat with Claude on 2026-12-29"
  }
 ]

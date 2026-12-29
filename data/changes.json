@@ -1,6 +1,11 @@
 [
  {
   "date": "2026-12-29",
+  "kind": "correction",
+  "text": "Moved the Stim circuit and detector error model formats to Languages and program formats. Removed the surface code memory experiment entry and the Error correction category, because error-correcting codes are covered by the Error Correction Zoo, which the About page links to."
+ },
+ {
+  "date": "2026-12-29",
   "kind": "new",
   "text": "Added two entries: ISO/IEC 18033-2:2006/Amd 2:2026, an amendment that adds key-encapsulation mechanisms to the ISO/IEC standard on public-key encryption, and IEC 61788-22-3:2022 on measuring the dark count rate of superconducting strip photon detectors."
  },
