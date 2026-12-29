@@ -1,4 +1,4 @@
-# QuantumStandardsZoo
+# Quantum Standards Zoo (QS Zoo)
 
 An independent catalog of quantum computing, communications, sensing and post-quantum cryptography standards, formal and de facto: **https://quantumstandardszoo.org**
 

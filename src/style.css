@@ -12,9 +12,8 @@ a{color:var(--key);text-underline-offset:3px;overflow-wrap:anywhere}
 header.band{background:var(--strip);color:#fff;padding-block:18px}
 header .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between}
 header a{color:#fff}header .name{font:600 24px/1.1 "Space Grotesk",Inter,sans-serif;text-decoration:none}
-header .name .full{font-weight:400;opacity:.85}
-header .name{display:inline-flex;align-items:center}header .name svg{flex:none;height:30px}header .name .mark{width:30px;margin-right:10px}header .name .kb{width:8px}header .name .ka{width:12px}header .name .ket{display:inline-flex;align-items:center}header .name .full{margin-left:.3em}
-@media(max-width:420px){header .name .full{display:none}}
+header .name{display:inline-flex;align-items:center;gap:12px}header .name .mark{flex:none;width:42px;height:42px}header .name .word{display:grid;gap:1px}header .name .short{display:inline-flex;align-items:center;gap:.28em;font-size:28px;white-space:nowrap}
+header .name .ket{display:inline-flex;align-items:center}header .name .ket svg{flex:none;height:34px}header .name .kb{width:9px}header .name .ka{width:13px}header .name .full{font-size:14px;font-weight:400;line-height:1.2;opacity:.9;white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:4px 20px}nav a{padding:10px 0;text-decoration:none}nav a:hover,nav a[aria-current]{text-decoration:underline}
 footer.band{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 button,input,select{font:inherit;color:inherit}
@@ -32,6 +31,7 @@ button,input,select{font:inherit;color:inherit}
 .hs input{width:11em;min-width:0;min-height:44px;box-sizing:border-box;padding:0 4px 0 12px;border:0;background:none;color:#fff;font:inherit;border-radius:6px 0 0 6px}.hs input::placeholder{color:#fff;opacity:.85}
 .hs button{min-width:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;border-radius:0 6px 6px 0}.hs :focus-visible{outline:2px solid #fff;outline-offset:2px}
 header nav{flex-basis:100%}@media(max-width:700px){.hs{flex:1 1 170px}.hs input{flex:1;width:0}}
+@media(max-width:480px){header .in{column-gap:14px}header .name{gap:9px}header .name .mark{width:36px;height:36px}header .name .short{font-size:24px}header .name .ket svg{height:29px}header .name .kb{width:7.5px}header .name .ka{width:11.5px}header .name .full{font-size:12.5px}.hs{flex-basis:118px}}
 .marks{margin:6px 0 0;font-size:13px}.marks .ket{white-space:nowrap}.marks svg{height:1.15em;vertical-align:-.2em}.marks .kb{width:.3em}.marks .ka{width:.45em}
 .foot2{display:flex;flex-wrap:wrap;gap:0 20px;margin:8px 0 0}.foot2 a{padding:8px 0}
 .cite{background:var(--zone);padding:14px 16px;overflow-wrap:anywhere}

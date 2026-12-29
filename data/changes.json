@@ -2,6 +2,11 @@
  {
   "date": "2026-12-29",
   "kind": "correction",
+  "text": "New logo and short name: the top bar now shows |QS⟩ Zoo with Quantum Standards Zoo under it, and the short name in text is QS Zoo instead of QSZ. The preview image shown when the site is shared matches, and the service mark note in the footer now names QS Zoo and |QS⟩ Zoo as well as QSZ."
+ },
+ {
+  "date": "2026-12-29",
+  "kind": "correction",
   "text": "Moved the Stim circuit and detector error model formats to Languages and program formats. Removed the surface code memory experiment entry and the Error correction category, because error-correcting codes are covered by the Error Correction Zoo, which the About page links to."
  },
  {
