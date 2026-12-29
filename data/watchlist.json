@@ -16,6 +16,6 @@
 {"cadence":"weekly","name":"Coverage gap: ISO/IEC post-quantum algorithms","url":"https://www.iso.org/committee/45306.html","look_for":"SC 27 work adding post-quantum algorithms such as FrodoKEM and Classic McEliece"},
 {"cadence":"weekly","name":"Coverage gap: national standards","url":"https://www.itu.int/en/ITU-T/jca/qkdn/Pages/default.aspx","look_for":"Official pages for national quantum standards in China, Korea and Japan"},
 {"cadence": "weekly", "name": "Coverage gap: 3GPP and GSMA", "url": "https://www.gsma.com/solutions-and-impact/technologies/security/post-quantum/", "look_for": "Post-quantum specifications and guidelines for mobile networks"},
-{"cadence": "weekly", "name": "Coverage gap: NSA CNSA 2.0", "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/", "look_for": "Commercial National Security Algorithm Suite 2.0: current version and date"},
+{"cadence": "weekly", "name": "NSA CNSA 2.0", "url": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/", "look_for": "FAQ later than version 2.2 (October 2026); a revision or successor of CNSS Policy 15 (March 2025). Propose any change"},
 {"cadence": "weekly", "name": "NIST post-quantum publications", "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/publications", "look_for": "SP 800-230 and SP 800-133 Rev. 3 drafts, and status reports not yet listed"}
 ]

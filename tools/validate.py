@@ -43,7 +43,11 @@ for v in json.loads((R/'views.json').read_text()):
         if x not in allcats:bad.append(f"views: {v['id']} unknown category {x}")
     for x in v.get('ids',[]):
         if x not in S:bad.append(f"views: {v['id']} unknown entry {x}")
-    if not any(e['category'] in v.get('categories',[]) or e['id'] in v.get('ids',[]) for e in a):bad.append(f"views: {v['id']} matches no entry")
+    for x in v.get('orgs',[]):
+        if len(x)!=3 or not all(x):bad.append(f"views: {v['id']} each body needs [org, heading, text]")
+        elif not any(e['org']==x[0] for e in a):bad.append(f"views: {v['id']} no entry from {x[0]}")
+    if v.get('kind')=='national' and not(v.get('orgs') and v.get('title') and v.get('about') and v.get('country')):bad.append(f"views: {v['id']} a national view needs orgs, title, about and country")
+    if not any(e['category'] in v.get('categories',[]) or e['id'] in v.get('ids',[]) or e['org'] in [x[0] for x in v.get('orgs',[])] for e in a):bad.append(f"views: {v['id']} matches no entry")
 for f in json.loads((R/'faq.json').read_text()):
     t=' '.join(f['answer']);ids={m.split('|')[0] for m in re.findall(r'\[\[([^\]]+)\]\]',t)}
     for k in ids:

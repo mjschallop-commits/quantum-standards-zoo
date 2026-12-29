@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-29",
+  "kind": "new",
+  "text": "Added a page of US federal standards and requirements, which lists the 14 NIST entries together. They also stay in their subject categories. Added CNSA 2.0, the algorithms that the NSA requires for US national security systems. It is marked as a government requirement, not a standard from a standards body, and the Method page now explains the difference."
+ },
+ {
   "date": "2026-12-28",
   "kind": "correction",
   "text": "ITU-T Y.3814 now notes its Amendment 1 (November 2023) and Y.3818 its Corrigendum 1 (December 2025), both in force. The IRTF draft on a quantum network architecture (draft-van-meter-qirg-quantum-network-architecture) now shows its revision 02 of November 2026."

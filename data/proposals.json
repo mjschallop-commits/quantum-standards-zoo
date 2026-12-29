@@ -375,6 +375,8 @@
   },
   "reason": "Known gaps list: the NSA's CNSA 2.0 suite. The NSA's post-quantum resources page names CNSA 2.0 and CNSS Policy 15 (4 March 2025). It is a national requirement rather than a standard from a standards body, so please decide whether it belongs on the formal track. NSA has no row in data/ipr.json, so one would be needed (or a decision to leave it out of IPR) before the validator passes. The algorithm list in the description should be checked against the current CNSA 2.0 FAQ, which this run could not open.",
   "source": "https://www.nsa.gov/Cybersecurity/Post-Quantum-Cybersecurity-Resources/",
-  "state": "awaiting approval"
+  "state": "applied",
+  "applied": "2026-12-29",
+  "approval": "The owner replaced this wording with a corrected entry, reviewed it as a draft, and approved it in chat with Claude on 2026-12-29, not in an email review thread. The published entry is nsa-cnsa-2-0 in standards.json, not the suggestion above"
  }
 ]

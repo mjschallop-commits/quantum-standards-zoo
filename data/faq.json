@@ -25,15 +25,17 @@
   "id": "how-many",
   "question": "How many quantum standards are there?",
   "answer": [
-   "As of {{date}}, this catalog lists {{formal}} formal standards and projects: {{published}} published, {{development}} in development, {{approved}} approved but not yet published, and {{withdrawn}} withdrawn. It also lists {{defacto}} de facto standards. The total includes technical reports and early projects, which carry less weight than full standards. The catalog has known gaps, such as most national standards, so the true number is higher."
+   "As of {{date}}, this catalog lists {{formal}} formal standards and projects: {{published}} published, {{development}} in development, {{approved}} approved but not yet published, and {{withdrawn}} withdrawn. It also lists {{defacto}} de facto standards. The total includes technical reports and early projects, which carry less weight than full standards, and US government requirements such as [[nsa-cnsa-2-0]], which are not standards from a standards body. The catalog has known gaps, such as most national standards, so the true number is higher."
   ],
-  "relies_on": {}
+  "relies_on": {
+   "nsa-cnsa-2-0": "Published"
+  }
  },
  {
   "id": "who-makes-them",
   "question": "Which organizations develop quantum standards?",
   "answer": [
-   "The bodies with the most entries in this catalog are {{bodies}}. National bodies also publish quantum standards, but few are listed here yet."
+   "The bodies with the most entries in this catalog are {{bodies}}. National bodies also publish quantum standards. Those from the US government are listed together under [US federal standards and requirements](v/us-federal.html). Few from other countries are listed yet."
   ],
   "relies_on": {}
  },

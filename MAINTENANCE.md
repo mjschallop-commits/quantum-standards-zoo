@@ -44,11 +44,16 @@ Formal status: Published, Approved (final approval given, not yet published), In
 ## Views by role
 `data/views.json` defines the quick-filter presets on the home page, such as PQC migration, and their pages under `/v/`. Each view lists `categories`, plus optional extra entry `ids`. New entries in those categories appear in a view automatically, so routine checks need not touch this file. Adding, removing or renaming a view is a proposal.
 
+A view with `"kind": "national"` lists one country's entries by issuing body instead: `orgs [[org, heading, text]]`, plus `title`, `about` and `country`. New entries from those bodies join it automatically, and their pages say so. To add a country, propose a new row here once an official source supports at least one entry. Do not add international, regional or industry bodies, wherever they are based.
+
+## Government requirements
+A requirement from an authority that is not a standards body, such as NSA's CNSA 2.0, uses the formal track with the type "Government requirement". Always propose, never apply, a new one or any change to its description, dates or note. It must select specific quantum or post-quantum standards, apply to a whole class of systems, and have a legal basis in an official source. The note says whom it binds, under what authority, and which version was read.
+
 ## Questions page
 `data/faq.json` holds the common questions. `[[entry-id]]` links an entry, `[[c:category]]` links a category, and `{{formal}}` and similar are filled in by the build. `relies_on` records the status each answer assumes. If an entry's status changes, the validator stops until the answer has been re-read, corrected if needed, and `relies_on` updated. Make only that correction without approval. New questions or other rewording are proposals.
 
 ## Patent policies and IPR page
-`data/ipr.json` feeds `/ipr.html` and the "Patents and IPR" or "License" section on entry pages. `bodies` holds each body's policy, a short summary and links to its records; `licenses` holds de facto project licenses; `records` holds official IPR links for single documents. IETF and IRTF links are made by the build from the RFC or draft name.
+`data/ipr.json` feeds `/ipr.html` and the "Patents and IPR" or "License" section on entry pages. `bodies` holds each body's policy, a short summary and links to its records; a body with no patent policy of its own, such as NSA, has an `entry` sentence that its entry pages show instead; `licenses` holds de facto project licenses; `records` holds official IPR links for single documents. IETF and IRTF links are made by the build from the RFC or draft name.
 - **Links only.** Never add patent counts, company names, patent numbers, or any view on whether a patent is essential, valid or infringed. Never write that no patents apply.
 - Apply directly: a dead link replaced by the same official page's new address, and `records` links for newly published ITU-T Recommendations. For those, open `https://www.itu.int/ITU-T/recommendations/rec.aspx?rec=Y.3800` (with the right number), take `id_prod` from its "Patent statement(s)" link, and check that the page it opens names the right Recommendation. The link is then `https://www.itu.int/myworkspace/t-rec/related_ps?id_prod=...`. The id is not the same as the Recommendation's own id. Without a link, the entry points to the ITU-T row, which is fine.
 - Propose, do not apply: any change to a policy summary, a license or the page text, including when a policy has a new version.

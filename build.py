@@ -20,7 +20,8 @@ BY={e['id']:e for e in a};REL={'uses':('Uses','Used by'),'extends':('Extends','E
 links={e['id']:[] for e in a}  # each entry's related standards, both directions: (label, other id, source)
 for e in a:
     for o,k,u in e.get('relations',[]):links[e['id']].append((REL[k][0],o,u));links[o].append((REL[k][1],e['id'],u))
-inview=lambda v,e:e['category'] in v['categories'] or e['id'] in v.get('ids',[])
+inview=lambda v,e:e['category'] in v['categories'] or e['id'] in v.get('ids',[]) or e['org'] in [o[0] for o in v.get('orgs',[])]
+NAT={o[0]:v for v in views if v.get('kind')=='national' for o in v['orgs']}  # issuing body -> its national view
 cats=[(x[0],x[1],x[2],t) for t in c for g in c[t] for x in g[1]];N={x[0]:x[1] for x in cats}
 M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 def date(s):
@@ -67,6 +68,7 @@ def ipr(e):
     if e['org']=='IETF/IRTF':
         d=e['designation'];r=['IPR disclosures for '+d,'https://datatracker.ietf.org/ipr/search/?submit=draft&id='+(d.replace(' ','').lower() if d.startswith('RFC ') else d)]
     nm=b['name'].split(',')[0]
+    if b.get('entry'):return f'<h2 id="ipr">Patents and IPR</h2><p>{E(b["entry"])} <a href="../ipr.html#{b["id"]}">Where to look</a>. No declaration does not mean that no patents apply.</p>'
     return '<h2 id="ipr">Patents and IPR</h2><p>'+(f'See the official IPR records for this document: <a href="{E(r[1])}">{E(r[0])}</a>. ' if r else f'See the <a href="../ipr.html#{b["id"]}">patent policy and records of {E(nm)}</a>. ')+'No declaration does not mean that no patents apply.'+(f' <a href="../ipr.html#{b["id"]}">Patent policy of {E(nm)}</a>' if r else '')+'</p>'
 # Entry pages
 for e in a:
@@ -74,8 +76,8 @@ for e in a:
     src=([] if f else [[e.get('body_name') or (e['committee'] if e['committee'].split(' ')[0] in e['org'].split('/') else f"{e['org']} {e['committee']}".strip()),e['body_url'],'overview' if e.get('body_name') else 'committee']])+[[s[0],s[1],source_kind(e,s)] for s in e['sources']]
     mk=main_kind(e);go=KINDS[mk][1]
     if mk=='workitem' and e['org']=='ITU-T':e=dict(e,note=(e.get('note','')+' ' if e.get('note') else '')+'ITU-T drafts are open only to ITU members, so the link goes to the public work-item record, which shows the status, editors and expected timing.')
-    dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']]),('Checked',date(e['checked']))]
-    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl>{'<h2>Related standards</h2><ul class="srcs">'+''.join(f'<li><span class="kind">{lb}</span> <a href="{o}.html">{E(BY[o]["designation"])}</a>{"" if BY[o]["title"]==BY[o]["designation"] else ": "+E(BY[o]["title"])} <a class="relsrc" href="{E(u)}">(source)</a></li>' for lb,o,u in links[e['id']])+'</ul>' if links[e['id']] else ''}<h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{ipr(e)}{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
+    dl=[('Steward' if f else 'Body',e['org']),('Committee',e['committee']),('Type',e['type']),('Since' if f else 'Date',date(e['date']) or ('' if f else 'Not published or not confirmed')),('Category',N[e['category']])]+([('Country',NAT[e['org']]['country'])] if e['org'] in NAT else [])+[('Checked',date(e['checked']))]
+    body=f'''<a href="../c/{e['category']}.html">{E(N[e['category']])}</a><h1>{E(e['designation'])}</h1>{'' if same else f'<p class="sub">{E(e["title"])}</p>'}{pill(e)}{f'<p class="kindline">Part of <a href="../v/{NAT[e["org"]]["id"]}.html">{E(NAT[e["org"]]["title"])}</a></p>' if e['org'] in NAT else ''}<h2>What it covers</h2><p>{E(e['description'])}</p>{f"<h2>Why it is listed as de facto</h2><p>{E(e['basis'])}</p>" if f else ''}{f"<h2>Note</h2><p>{E(e['note'])}</p>" if e.get('note') else ''}<a class="go" href="{E(e['url'])}">{go}</a><p class="kindline">Link type: {E(KINDS[mk][0])}</p><dl>{''.join(f'<dt>{k}</dt><dd>{E(v)}</dd>' for k,v in dl if v)}</dl>{'<h2>Related standards</h2><ul class="srcs">'+''.join(f'<li><span class="kind">{lb}</span> <a href="{o}.html">{E(BY[o]["designation"])}</a>{"" if BY[o]["title"]==BY[o]["designation"] else ": "+E(BY[o]["title"])} <a class="relsrc" href="{E(u)}">(source)</a></li>' for lb,o,u in links[e['id']])+'</ul>' if links[e['id']] else ''}<h2>Sources</h2><ul class="srcs">{''.join(f'<li><span class="kind">{E(KINDS[k][0])}</span> <a href="{E(u)}">{E(n)}</a></li>' for n,u,k in src)}</ul>{ipr(e)}{'<h2>Learn more</h2><ul>'+''.join(f'<li><a href="{E(u)}">{E(n)}</a></li>' for n,u in e['related'])+'</ul>' if e.get('related') else ''}<p style="margin-top:26px"><a href="../#contact-{e['id']}">Suggest a correction to this entry</a></p>'''
     t={'@context':'https://schema.org','@type':'DefinedTerm','name':e['designation'],'alternateName':e['title'],'description':e['description'],'url':f"{base}/s/{e['id']}.html",'termCode':e['id'],'sameAs':e['url'],'inDefinedTermSet':{'@type':'DefinedTermSet','name':'Quantum Standards Zoo','url':base+'/'}}
     if same:del t['alternateName']
     (D/'s'/(e['id']+'.html')).write_text(page(e['designation']+('' if same else ' – '+e['title']),e['description'],f"s/{e['id']}.html",body,ld([t,crumbs((N[e['category']],f"c/{e['category']}.html"),(e['designation'],f"s/{e['id']}.html"))])))
@@ -112,14 +114,19 @@ for i,x in used:
     body=f'<a href="../">All categories</a><h1>{E(N[i])}: {k}</h1><p class="sub">{E(d)}</p><p>{count} Last updated {date(last)}.</p><ul class="clist">'+''.join(f'<li><a href="../s/{e["id"]}.html">{E(e["designation"])}</a> {pill(e)} {date(e["date"])}<br>{"" if e["title"]==e["designation"] else E(e["title"])+". "}{E(e["description"])}</li>' for e in x)+f'</ul><p style="margin-top:22px"><a href="../#c-{i}">Filter and search these entries</a></p>'
     li={'@context':'https://schema.org','@type':'ItemList','name':f'{N[i]}: {k}','numberOfItems':len(x),'itemListElement':[{'@type':'ListItem','position':n+1,'name':e['designation'],'url':f"{base}/s/{e['id']}.html"} for n,e in enumerate(x)]}
     (D/'c'/(i+'.html')).write_text(page(f'{N[i]}: {k}',f'{d} {count}',f'c/{i}.html',body,ld([li,crumbs((N[i],f'c/{i}.html'))])))
-# Views by role: each lists the entries in its categories, plus any it names
+# Views by role: each lists the entries in its categories, plus any it names. National views list the entries of their bodies, grouped by body
+row=lambda e,k='':f'<li><a href="../s/{e["id"]}.html">{E(e["designation"])}</a> {pill(e)} {date(e["date"])}<br>{"" if e["title"]==e["designation"] else E(e["title"])+". "}{E(e["description"])}{k}</li>'
 (D/'v').mkdir()
 for v in views:
     x=[e for e in a if inview(v,e)];vc=[i for i,*_ in cats if any(e['category']==i for e in x)]
     body=f'<a href="../">All categories</a><h1>{E(v["name"])}: quantum standards</h1><p class="sub">{E(v["for"])}</p><p>{len(x)} entries from {len(vc)} categories. Last updated {date(last)}.</p>'+''.join(f'<h2><a href="../c/{i}.html">{E(N[i])}</a>{" (de facto)" if about[i][1]=="de-facto" else ""}</h2><ul class="clist">'+''.join(f'<li><a href="../s/{e["id"]}.html">{E(e["designation"])}</a> {pill(e)} {date(e["date"])}<br>{"" if e["title"]==e["designation"] else E(e["title"])+". "}{E(e["description"])}</li>' for e in x if e['category']==i)+'</ul>' for i in vc)+f'<p style="margin-top:22px"><a href="../?view={v["id"]}#list">Filter and search these entries</a></p>'
-    li={'@context':'https://schema.org','@type':'ItemList','name':f'Quantum standards: {v["name"]}','description':v['for'],'numberOfItems':len(x),'itemListElement':[{'@type':'ListItem','position':n+1,'name':e['designation'],'url':f"{base}/s/{e['id']}.html"} for n,e in enumerate(x)]}
+    vt=v.get('title') or f'Quantum standards: {v["name"]}'
+    if v.get('kind')=='national':
+        sec=[(o,[e for e in x if e['org']==o[0]]) for o in v['orgs']]
+        body=f'<a href="../">All categories</a><h1>{E(vt)}</h1><p class="sub">{E(v["for"])}</p><p>{len(x)} entries. Last updated {date(last)}. <a href="../#national">How national entries are chosen</a></p>'+''.join(f'<h2 id="{o[0].lower()}">{E(o[0])}: {E(o[1][0].lower()+o[1][1:])}</h2><p>{E(o[2])}</p><ul class="clist">'+''.join(row(e,f' <span class="kindline">{E(e["type"])}. Category: <a href="../c/{e["category"]}.html">{E(N[e["category"]])}</a></span>') for e in y)+'</ul>' for o,y in sec if y)+f'<h2>A note on terms</h2><p>{E(v["about"])}</p><p style="margin-top:22px"><a href="../?view={v["id"]}#list">Filter and search these entries</a></p>'
+    li={'@context':'https://schema.org','@type':'ItemList','name':vt,'description':v['for'],'numberOfItems':len(x),'itemListElement':[{'@type':'ListItem','position':n+1,'name':e['designation'],'url':f"{base}/s/{e['id']}.html"} for n,e in enumerate(x)]}
     v['n']=len(x);v['mod']=max(e['checked'] for e in x)
-    (D/'v'/(v['id']+'.html')).write_text(page(f'Quantum standards: {v["name"]}',f'{v["for"]} {len(x)} entries.',f'v/{v["id"]}.html',body,ld([li,crumbs((v['name'],f'v/{v["id"]}.html'))])))
+    (D/'v'/(v['id']+'.html')).write_text(page(vt,f'{v["for"]} {len(x)} entries.',f'v/{v["id"]}.html',body,ld([li,crumbs((v['name'],f'v/{v["id"]}.html'))])))
 # Questions page
 J=[e for e in a if e['track']=='de-jure'];n=lambda s:sum(e['status']==s for e in J)
 orgs={}
@@ -151,7 +158,7 @@ h=(R/'src/index.html').read_text()
 logs='';prev=''
 for x in log:
     logs+=('' if x['date']==prev else f'<h2>{date(x["date"])}</h2>')+f'<p>{E(x["text"])}</p>';prev=x['date']
-for k,v in{'HEAD':head('Quantum Standards Zoo (QSZ)',desc,'',extra=ld([site,data])),'VIEWS':''.join(f'<a class="view" href="v/{v["id"]}.html" data-v="{v["id"]}" aria-pressed="false">{E(v["name"])} <i>{v["n"]}</i></a>' for v in views),'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
+for k,v in{'HEAD':head('Quantum Standards Zoo (QSZ)',desc,'',extra=ld([site,data])),**{K:''.join(f'<a class="view" href="v/{v["id"]}.html" data-v="{v["id"]}" aria-pressed="false">{E(v["name"])} <i>{v["n"]}</i></a>' for v in views if (v.get('kind')=='national')==nat) for K,nat in(('VIEWS',False),('NATIONAL',True))},'HEADER':header(''),'FOOTER':footer(''),'ROWS':rows,'LOG':logs,'CITE':cite,
  'SUM':f'{len(J)} formal standards and projects, and {len(a)-len(J)} de facto standards. Last updated {date(last)}.',
  'KEYS':''.join(f'<span class="cells"><b class="{k}" aria-hidden="true"></b>{l} ({m})</span>' for k,l,m in key if m)}.items():
     if f'<!--{k}-->' not in h:sys.exit('index.html is missing '+k)
@@ -177,8 +184,8 @@ Each entry has its own page with a description, status, date, official link, sou
 - [All standards (JSON)]({base}/data/standards.json)
 - [About]({base}/about.html): editor, method, license and legal notices
 
-## Views by role
-'''+''.join(f'- [{v["name"]}]({base}/v/{v["id"]}.html): {v["for"]}\n' for v in views)+'''
+## Views by role and country
+'''+''.join(f'- [{v.get("title",v["name"])}]({base}/v/{v["id"]}.html): {v["for"]}\n' for v in views)+'''
 
 ## Categories
 '''+''.join(f'- [{N[i]}{" (de facto)" if i.startswith("df-") else ""}]({base}/c/{i}.html): {len(x)} entries\n' for i,x in used))
